@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ambilKonteks } from '@/lib/konteks';
 import BannerModeValidasi from '@/components/BannerModeValidasi';
+import { Roboto } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const roboto = Roboto({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: 'Tapak Pikir — Belajar Tekanan Zat Padat Berbasis PBL & CT',
@@ -30,7 +34,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="id">
+    <html lang="id" className={cn("font-sans", roboto.variable)}>
       <body className="min-h-screen bg-white text-black antialiased">
         <BannerModeValidasi aktif={modeValidasiAktif} peran={peranAktif} />
         {children}
