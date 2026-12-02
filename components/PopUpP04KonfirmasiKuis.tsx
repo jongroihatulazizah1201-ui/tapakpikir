@@ -1,0 +1,110 @@
+'use client';
+
+import React from 'react';
+import { Send, AlertCircle, CheckCircle2, X } from 'lucide-react';
+
+interface PopUpP04KonfirmasiKuisProps {
+  isOpen: boolean;
+  totalSoal: number;
+  jumlahTerjawab: number;
+  loading?: boolean;
+  onKonfirmasi: () => void;
+  onBatal: () => void;
+}
+
+/**
+ * Pop-up P-04: Konfirmasi Kirim Kuis Akhir (BR-11, user-flow.md Bagian 2.1)
+ * Menampilkan ringkasan soal belum dijawab dan mengingatkan status nilai resmi penelitian.
+ */
+export default function PopUpP04KonfirmasiKuis({
+  isOpen,
+  totalSoal,
+  jumlahTerjawab,
+  loading = false,
+  onKonfirmasi,
+  onBatal,
+}: PopUpP04KonfirmasiKuisProps) {
+  if (!isOpen) return null;
+
+  const belumDijawab = Math.max(0, totalSoal - jumlahTerjawab);
+  const semuaDijawab = belumDijawab === 0;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 border border-slate-200">
+        <div className="flex items-start justify-between">
+          <div
+            className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
+              semuaDijawab
+                ? 'bg-emerald-50 border border-emerald-200 text-emerald-600'
+                : 'bg-amber-50 border border-amber-200 text-amber-600'
+            }`}
+          >
+            {semuaDijawab ? <CheckCircle2 className="w-6 h-6" /> : <AlertCircle className="w-6 h-6" />}
+          </div>
+          <button
+            type="button"
+            onClick={onBatal}
+            disabled={loading}
+            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors"
+            aria-label="Tutup Pop-up"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div>
+          <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider bg-blue-100/70 px-2 py-0.5 rounded-md">
+            P-04 · Konfirmasi Kuis
+          </span>
+          <h3 className="text-base font-extrabold text-slate-900 mt-1.5 leading-snug">
+            Kirimkan Hasil Kuis Akhir?
+          </h3>
+          <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            {semuaDijawab ? (
+              <>
+                Semua <strong>{totalSoal} soal</strong> telah berhasil kamu jawab! Pastikan kamu sudah yakin dengan semua pilihanmu.
+              </>
+            ) : (
+              <>
+                Kamu baru menjawab <strong>{jumlahTerjawab} dari {totalSoal} soal</strong>. Masih ada{' '}
+                <strong className="text-amber-700">{belumDijawab} soal yang belum terisi!</strong>
+              </>
+            )}
+          </p>
+        </div>
+
+        {/* Peringatan Data Penelitian Resmi (BR-11) */}
+        <div className="bg-amber-50/80 border border-amber-200/90 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+          <p className="font-bold flex items-center gap-1.5">
+            <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+            <span>Pemberitahuan Data Penelitian:</span>
+          </p>
+          <p className="text-[11px] text-amber-800 leading-normal font-normal pl-5">
+            Nilai dari pengiriman pertama ini akan dicatat sebagai <strong>nilai resmi penelitian</strong>. Kamu tetap dapat mengulangi kuis nanti untuk latihan.
+          </p>
+        </div>
+
+        <div className="pt-1 flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={onKonfirmasi}
+            disabled={loading}
+            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all disabled:opacity-50"
+          >
+            <Send className="w-4 h-4" />
+            <span>{loading ? 'Mengirim Jawaban...' : 'Ya, Kirim Sekarang'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onBatal}
+            disabled={loading}
+            className="w-full py-2.5 px-4 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-bold text-xs rounded-xl min-h-[44px] transition-colors"
+          >
+            Periksa Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
