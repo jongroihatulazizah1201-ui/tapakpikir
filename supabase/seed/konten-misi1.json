@@ -1,0 +1,472 @@
+{
+  "materi": [
+    {
+      "kode": "M-01",
+      "urutan": 1,
+      "judul": "[ISI KONTEKS] Pengenalan Tekanan Zat Padat",
+      "visual_utama": "ilustrasi-tekanan",
+      "terbit": true,
+      "isi_md": "[ISI KONTEKS] Layar 1: Penjelasan singkat pengantar fenomena tekanan zat padat dalam kehidupan sehari-hari (maksimal 60 kata).\n---\n[ISI KONTEKS] Layar 2: Penjelasan mengapa benda dengan berat sama dapat memberikan dampak permukaan berbeda tergantung bidang sentuhnya.",
+      "cek": {
+        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-01?",
+        "opsi": [
+          { "id": "a", "teks": "[ISI KONTEKS] Jawaban benar M-01" },
+          { "id": "b", "teks": "[ISI KONTEKS] Pengecoh 1 M-01" },
+          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-01" }
+        ],
+        "opsi_benar": "a",
+        "catatan_belajar": [
+          {
+            "opsi_id": "b",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-01.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-01."
+          },
+          {
+            "opsi_id": "c",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-01.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-01."
+          }
+        ]
+      }
+    },
+    {
+      "kode": "M-02",
+      "urutan": 2,
+      "judul": "[ISI KONTEKS] Gaya Tekan dan Bidang Sentuh",
+      "visual_utama": "perbandingan-luas",
+      "terbit": true,
+      "isi_md": "[ISI KONTEKS] Layar 1: Pengertian gaya tekan tegak lurus (F) pada permukaan benda padat.\n---\n[ISI KONTEKS] Layar 2: Pengertian luas bidang sentuh (A) yang bersentuhan langsung dengan permukaan.",
+      "cek": {
+        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-02?",
+        "opsi": [
+          { "id": "a", "teks": "[ISI KONTEKS] Pengecoh 1 M-02" },
+          { "id": "b", "teks": "[ISI KONTEKS] Jawaban benar M-02" },
+          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-02" }
+        ],
+        "opsi_benar": "b",
+        "catatan_belajar": [
+          {
+            "opsi_id": "a",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-02.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-02."
+          },
+          {
+            "opsi_id": "c",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-02.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-02."
+          }
+        ]
+      }
+    },
+    {
+      "kode": "M-03",
+      "urutan": 3,
+      "judul": "[ISI KONTEKS] Hubungan Gaya, Luas, dan Tekanan",
+      "visual_utama": "simulasi-gaya-luas",
+      "terbit": true,
+      "isi_md": "[ISI KONTEKS] Layar 1: Hubungan sebanding antara gaya tekan (F) dan tekanan (P) saat luas tetap.\n---\n[ISI KONTEKS] Layar 2: Hubungan berbanding terbalik antara luas bidang sentuh (A) dan tekanan (P) saat gaya tetap.",
+      "cek": {
+        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-03?",
+        "opsi": [
+          { "id": "a", "teks": "[ISI KONTEKS] Pengecoh 1 M-03" },
+          { "id": "b", "teks": "[ISI KONTEKS] Pengecoh 2 M-03" },
+          { "id": "c", "teks": "[ISI KONTEKS] Jawaban benar M-03" }
+        ],
+        "opsi_benar": "c",
+        "catatan_belajar": [
+          {
+            "opsi_id": "a",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-03.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-03."
+          },
+          {
+            "opsi_id": "b",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-03.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-03."
+          }
+        ]
+      }
+    },
+    {
+      "kode": "M-04",
+      "urutan": 4,
+      "judul": "[ISI KONTEKS] Persamaan Tekanan dan Konversi Satuan",
+      "visual_utama": "rumus-satuan",
+      "terbit": true,
+      "isi_md": "[ISI KONTEKS] Layar 1: Persamaan P = F / A dengan satuan SI Pascal (N/m2).\n---\n[ISI KONTEKS] Layar 2: Cara mengonversi luas dari cm2 ke m2 (dibagi sepuluh ribu) sebelum menghitung tekanan.",
+      "cek": {
+        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-04?",
+        "opsi": [
+          { "id": "a", "teks": "[ISI KONTEKS] Jawaban benar M-04" },
+          { "id": "b", "teks": "[ISI KONTEKS] Pengecoh 1 M-04" },
+          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-04" }
+        ],
+        "opsi_benar": "a",
+        "catatan_belajar": [
+          {
+            "opsi_id": "b",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-04.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-04."
+          },
+          {
+            "opsi_id": "c",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-04.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-04."
+          }
+        ]
+      }
+    },
+    {
+      "kode": "M-05",
+      "urutan": 5,
+      "judul": "[ISI KONTEKS] Penerapan Tekanan Zat Padat",
+      "visual_utama": "contoh-aplikasi",
+      "terbit": true,
+      "isi_md": "[ISI KONTEKS] Layar 1: Contoh penerapan memperkecil tekanan dengan memperluas bidang sentuh.\n---\n[ISI KONTEKS] Layar 2: Contoh penerapan memperbesar tekanan dengan memperkecil bidang sentuh.",
+      "cek": {
+        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-05?",
+        "opsi": [
+          { "id": "a", "teks": "[ISI KONTEKS] Pengecoh 1 M-05" },
+          { "id": "b", "teks": "[ISI KONTEKS] Jawaban benar M-05" },
+          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-05" }
+        ],
+        "opsi_benar": "b",
+        "catatan_belajar": [
+          {
+            "opsi_id": "a",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-05.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-05."
+          },
+          {
+            "opsi_id": "c",
+            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-05.",
+            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-05."
+          }
+        ]
+      }
+    }
+  ],
+  "misi": [
+    {
+      "nomor": 1,
+      "judul": "[ISI KONTEKS] Judul Misi 1",
+      "konteks_masalah": "[ISI KONTEKS] Uraian masalah kontekstual Misi 1 (harus berbeda dari soal diagnostik, pretest, dan posttest sesuai BR-13).",
+      "auto_t1_setelah_salah": 1,
+      "terbit": true,
+      "fase": [
+        {
+          "nomor": 1,
+          "jenis": "orientasi",
+          "ct_utama": ["dekomposisi"],
+          "aktivitas": [
+            {
+              "urutan": 1,
+              "jenis": "pilih_tunggal",
+              "komponen_ct": ["dekomposisi"],
+              "terbit": true,
+              "konten": {
+                "jenis": "pilih_tunggal",
+                "pertanyaan": "[ISI KONTEKS] Pertanyaan identifikasi inti masalah pada Misi 1 Fase 1?",
+                "opsi": [
+                  { "id": "opt1", "teks": "[ISI KONTEKS] Pengecoh 1 Fase 1" },
+                  { "id": "opt2", "teks": "[ISI KONTEKS] Jawaban tepat Fase 1" },
+                  { "id": "opt3", "teks": "[ISI KONTEKS] Pengecoh 2 Fase 1" },
+                  { "id": "opt4", "teks": "[ISI KONTEKS] Pengecoh 3 Fase 1" }
+                ]
+              },
+              "kunci": {
+                "benar": "opt2"
+              },
+              "pembahasan": {
+                "ringkasan": "[ISI KONTEKS] Ringkasan pembahasan Fase 1.",
+                "langkah": [
+                  "[ISI KONTEKS] Langkah identifikasi masalah utama.",
+                  "[ISI KONTEKS] Langkah memilih faktor gaya dan luas bidang sentuh."
+                ]
+              },
+              "petunjuk": [
+                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 1: Amati ulang penyebab utama perbedaan tekanan pada masalah." },
+                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 1: Fokuskan pada besaran gaya tekan dan luas bidang sentuh." },
+                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 1: Bandingkan pengaruh luas permukaan terhadap tekanan yang dihasilkan." }
+              ],
+              "catatan_belajar": [
+                {
+                  "opsi_id": "opt1",
+                  "miskonsepsi": "[ISI KONTEKS] Miskonsepsi untuk opt1 Fase 1.",
+                  "penjelasan": "[ISI KONTEKS] Penjelasan perbaikan konsep untuk opt1.",
+                  "materi_kode": "M-02"
+                },
+                {
+                  "opsi_id": "opt3",
+                  "miskonsepsi": "[ISI KONTEKS] Miskonsepsi untuk opt3 Fase 1.",
+                  "penjelasan": "[ISI KONTEKS] Penjelasan perbaikan konsep untuk opt3.",
+                  "materi_kode": "M-02"
+                },
+                {
+                  "opsi_id": "opt4",
+                  "miskonsepsi": "[ISI KONTEKS] Miskonsepsi untuk opt4 Fase 1.",
+                  "penjelasan": "[ISI KONTEKS] Penjelasan perbaikan konsep untuk opt4.",
+                  "materi_kode": "M-02"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nomor": 2,
+          "jenis": "pengorganisasian",
+          "ct_utama": ["dekomposisi", "abstraksi"],
+          "aktivitas": [
+            {
+              "urutan": 1,
+              "jenis": "sortir_kolom",
+              "komponen_ct": ["dekomposisi", "abstraksi"],
+              "terbit": true,
+              "konten": {
+                "jenis": "sortir_kolom",
+                "instruksi": "[ISI KONTEKS] Pilahlah data dari masalah Misi 1 ke kolom Diketahui, Ditanya, dan Tidak Relevan.",
+                "kolom": [
+                  { "id": "k_diketahui", "label": "Diketahui" },
+                  { "id": "k_ditanya", "label": "Ditanya" },
+                  { "id": "k_tidak_relevan", "label": "Tidak Relevan" }
+                ],
+                "butir": [
+                  { "id": "b_gaya", "teks": "[ISI KONTEKS] Besaran gaya F (N)" },
+                  { "id": "b_luas", "teks": "[ISI KONTEKS] Besaran luas bidang sentuh A (cm2 / m2)" },
+                  { "id": "b_tekanan", "teks": "[ISI KONTEKS] Besar tekanan yang dicari (P)" },
+                  { "id": "b_pengecoh", "teks": "[ISI KONTEKS] Detail cerita tidak relevan" }
+                ]
+              },
+              "kunci": {
+                "peta": {
+                  "b_gaya": "k_diketahui",
+                  "b_luas": "k_diketahui",
+                  "b_tekanan": "k_ditanya",
+                  "b_pengecoh": "k_tidak_relevan"
+                }
+              },
+              "pembahasan": {
+                "ringkasan": "[ISI KONTEKS] Ringkasan pemilahan informasi Fase 2.",
+                "langkah": [
+                  "[ISI KONTEKS] Masukkan data angka F dan A ke Diketahui.",
+                  "[ISI KONTEKS] Masukkan target tekanan P ke Ditanya dan detail cerita ke Tidak Relevan."
+                ]
+              },
+              "petunjuk": [
+                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 2: Pisahkan data numerik fisika dari detail cerita." },
+                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 2: Cari besaran yang nilainya sudah ada dan besaran yang ditanyakan." },
+                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 2: Gaya dan luas masuk Diketahui, tekanan masuk Ditanya." }
+              ],
+              "catatan_belajar": []
+            }
+          ]
+        },
+        {
+          "nomor": 3,
+          "jenis": "penyelidikan",
+          "ct_utama": ["pengenalan_pola", "abstraksi"],
+          "aktivitas": [
+            {
+              "urutan": 1,
+              "jenis": "simulasi_pilih",
+              "komponen_ct": ["pengenalan_pola", "abstraksi"],
+              "terbit": true,
+              "konten": {
+                "jenis": "simulasi_pilih",
+                "sim": {
+                  "gaya": 100,
+                  "luas": 10
+                },
+                "pertanyaan": "[ISI KONTEKS] Amati simulasi gaya dan luas, lalu pilih dua pernyataan pola yang tepat.",
+                "pernyataan": [
+                  { "id": "p1", "teks": "[ISI KONTEKS] Pernyataan pola benar tentang gaya dan tekanan" },
+                  { "id": "p2", "teks": "[ISI KONTEKS] Pernyataan pola keliru 1" },
+                  { "id": "p3", "teks": "[ISI KONTEKS] Pernyataan pola benar tentang luas dan tekanan" },
+                  { "id": "p4", "teks": "[ISI KONTEKS] Pernyataan pola keliru 2" }
+                ]
+              },
+              "kunci": {
+                "benar": ["p1", "p3"]
+              },
+              "pembahasan": {
+                "ringkasan": "[ISI KONTEKS] Ringkasan pola hubungan gaya, luas, dan tekanan.",
+                "langkah": [
+                  "[ISI KONTEKS] Gaya lebih besar menghasilkan tekanan lebih besar saat luas tetap.",
+                  "[ISI KONTEKS] Luas lebih kecil menghasilkan tekanan lebih besar saat gaya tetap."
+                ]
+              },
+              "petunjuk": [
+                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 3: Coba ubah satu variabel sambil menjaga variabel lain tetap." },
+                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 3: Amati perubahan nilai P ketika luas diperkecil." },
+                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 3: Pilih pernyataan yang memuat hubungan gaya sekaligus luas." }
+              ],
+              "catatan_belajar": [
+                {
+                  "opsi_id": "p2",
+                  "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pernyataan p2 Fase 3.",
+                  "penjelasan": "[ISI KONTEKS] Penjelasan hubungan berbanding terbalik luas dengan tekanan.",
+                  "materi_kode": "M-03"
+                },
+                {
+                  "opsi_id": "p4",
+                  "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pernyataan p4 Fase 3.",
+                  "penjelasan": "[ISI KONTEKS] Penjelasan bahwa gaya juga memengaruhi besar tekanan.",
+                  "materi_kode": "M-03"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nomor": 4,
+          "jenis": "pengembangan_solusi",
+          "ct_utama": ["desain_algoritma"],
+          "aktivitas": [
+            {
+              "urutan": 1,
+              "jenis": "susun_urutan",
+              "komponen_ct": ["desain_algoritma"],
+              "terbit": true,
+              "konten": {
+                "jenis": "susun_urutan",
+                "instruksi": "[ISI KONTEKS] Urutkan langkah penyelesaian masalah tekanan zat padat secara runtut.",
+                "butir": [
+                  { "id": "u3", "teks": "[ISI KONTEKS] Hitung tekanan dengan rumus P = F / A" },
+                  { "id": "u1", "teks": "[ISI KONTEKS] Catat nilai gaya F dan luas A dari soal" },
+                  { "id": "u4", "teks": "[ISI KONTEKS] Tuliskan hasil beserta satuan Pa atau N/m2" },
+                  { "id": "u2", "teks": "[ISI KONTEKS] Konversi satuan luas ke meter persegi (m2)" }
+                ]
+              },
+              "kunci": {
+                "urutan": ["u1", "u2", "u3", "u4"]
+              },
+              "pembahasan": {
+                "ringkasan": "[ISI KONTEKS] Urutan algoritma perhitungan tekanan.",
+                "langkah": [
+                  "Catat F dan A.",
+                  "Konversi satuan luas ke m2.",
+                  "Hitung P = F / A lalu beri satuan SI."
+                ]
+              },
+              "petunjuk": [
+                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 4a: Mulai dengan mencatat besaran yang diketahui." },
+                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 4a: Pastikan satuan luas sudah sesuai sebelum membagi." },
+                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 4a: Urutannya adalah catat data, konversi satuan, hitung rumus, lalu simpulkan." }
+              ],
+              "catatan_belajar": []
+            },
+            {
+              "urutan": 2,
+              "jenis": "isian_angka",
+              "komponen_ct": ["desain_algoritma"],
+              "terbit": true,
+              "konten": {
+                "jenis": "isian_angka",
+                "instruksi": "[ISI KONTEKS] Hitung besar tekanan pada kasus Misi 1 dengan memasukkan nilai dan satuan SI.",
+                "label": "Tekanan (P)",
+                "satuan_dikunci": null
+              },
+              "kunci": {
+                "nilai": 10000,
+                "toleransi": 0.01,
+                "satuan": ["pa", "pascal", "n/m2"]
+              },
+              "pembahasan": {
+                "ringkasan": "[ISI KONTEKS] Perhitungan tekanan menggunakan P = F / A.",
+                "langkah": [
+                  "[ISI KONTEKS] Konversi luas ke m2.",
+                  "[ISI KONTEKS] Bagi gaya F dengan luas A dalam m2."
+                ]
+              },
+              "petunjuk": [
+                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 4b: Gunakan rumus dasar tekanan zat padat." },
+                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 4b: Ubah satuan cm2 menjadi m2 terlebih dahulu." },
+                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 4b: Bagi gaya tekan dengan luas dalam m2, lalu tuliskan satuannya dalam Pa." }
+              ],
+              "catatan_belajar": []
+            }
+          ]
+        },
+        {
+          "nomor": 5,
+          "jenis": "analisis_evaluasi",
+          "ct_utama": ["debugging"],
+          "aktivitas": [
+            {
+              "urutan": 1,
+              "jenis": "tandai_langkah",
+              "komponen_ct": ["debugging"],
+              "terbit": true,
+              "konten": {
+                "jenis": "tandai_langkah",
+                "soal": "[ISI KONTEKS] Periksa langkah perhitungan siswa berikut, tandai langkah yang keliru, pilih perbaikannya, lalu hitung ulang.",
+                "langkah": [
+                  {
+                    "id": "l1",
+                    "teks": "[ISI KONTEKS] Langkah 1: Diketahui gaya F dan luas A (benar).",
+                    "perbaikan": []
+                  },
+                  {
+                    "id": "l2",
+                    "teks": "[ISI KONTEKS] Langkah 2: Luas tidak dikonversi ke m2 (satuan keliru).",
+                    "perbaikan": [
+                      { "id": "p_l2_a", "teks": "[ISI KONTEKS] Konversi satuan luas dari cm2 ke m2 dengan membagi 10.000." },
+                      { "id": "p_l2_b", "teks": "[ISI KONTEKS] Biarkan luas tetap dalam cm2." }
+                    ]
+                  },
+                  {
+                    "id": "l3",
+                    "teks": "[ISI KONTEKS] Langkah 3: Menggunakan rumus terbalik P = A / F.",
+                    "perbaikan": [
+                      { "id": "p_l3_a", "teks": "[ISI KONTEKS] Gunakan rumus yang benar yaitu P = F / A." },
+                      { "id": "p_l3_b", "teks": "[ISI KONTEKS] Gunakan rumus P = F x A." }
+                    ]
+                  },
+                  {
+                    "id": "l4",
+                    "teks": "[ISI KONTEKS] Langkah 4: Menyimpulkan jawaban akhir.",
+                    "perbaikan": []
+                  }
+                ],
+                "hitung_ulang": {
+                  "label": "Hasil hitung ulang P",
+                  "satuan_dikunci": null
+                }
+              },
+              "kunci": {
+                "keliru": ["l2", "l3"],
+                "perbaikan": {
+                  "l2": "p_l2_a",
+                  "l3": "p_l3_a"
+                },
+                "jenis_kesalahan": {
+                  "l2": "satuan_keliru",
+                  "l3": "rumus_terbalik"
+                },
+                "hitung_ulang": {
+                  "nilai": 10000,
+                  "toleransi": 0.01,
+                  "satuan": ["pa", "pascal", "n/m2"]
+                }
+              },
+              "pembahasan": {
+                "ringkasan": "[ISI KONTEKS] Evaluasi dan perbaikan dua jenis kesalahan (satuan_keliru dan rumus_terbalik).",
+                "langkah": [
+                  "[ISI KONTEKS] Perbaiki konversi satuan luas ke m2 (satuan_keliru).",
+                  "[ISI KONTEKS] Perbaiki rumus dari A/F menjadi F/A (rumus_terbalik).",
+                  "[ISI KONTEKS] Hitung ulang hasil tekanan dengan satuan Pa."
+                ]
+              },
+              "petunjuk": [
+                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 5: Periksa kembali satuan luas dan rumus yang dipakai pada tiap langkah." },
+                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 5: Ada dua kesalahan berbeda, yaitu pada konversi satuan dan penulisan rumus." },
+                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 5: Tandai langkah yang memakai satuan cm2 langsung dan langkah yang membalik rumus F/A." }
+              ],
+              "catatan_belajar": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
