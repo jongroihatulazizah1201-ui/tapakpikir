@@ -40,18 +40,18 @@ export function IsianAngka({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-[16px] leading-[25px] text-ink font-semibold">
+        <p className="text-[16px] leading-[25px] text-neutral-900 font-semibold">
           {instruksi}
         </p>
       )}
 
-      <div className="p-5 bg-surface rounded-md border-2 border-secondary shadow-card space-y-4">
+      <div className="p-5 bg-white rounded-md border-2 border-neutral-300 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Kolom Angka (inputMode="decimal") */}
           <div className="sm:col-span-2 space-y-2">
             <label
               htmlFor="input-angka-nilai"
-              className="block text-[16px] leading-[22px] font-extrabold text-ink"
+              className="block text-[16px] leading-[22px] font-extrabold text-neutral-900"
             >
               {label}
             </label>
@@ -64,10 +64,10 @@ export function IsianAngka({
               value={nilai}
               onChange={handleNilaiChange}
               placeholder="Contoh: 20000 atau 0,02"
-              className={`w-full min-h-[56px] px-4 rounded-sm border-2 text-[17px] font-bold text-ink tp-focus-ring transition-all ${
+              className={`w-full min-h-[56px] px-4 rounded-sm border-2 text-[17px] font-bold text-neutral-900 transition-all ${
                 nilaiTepat === false
-                  ? 'border-primary bg-primary-soft'
-                  : 'border-secondary bg-surface'
+                  ? 'border-neutral-900 bg-neutral-100'
+                  : 'border-neutral-300 bg-white'
               }`}
             />
             {nilaiTepat !== undefined && (
@@ -86,7 +86,7 @@ export function IsianAngka({
           <div className="space-y-2">
             <label
               htmlFor="input-angka-satuan"
-              className="block text-[16px] leading-[22px] font-extrabold text-ink"
+              className="block text-[16px] leading-[22px] font-extrabold text-neutral-900"
             >
               Satuan
             </label>
@@ -98,10 +98,10 @@ export function IsianAngka({
               value={effectiveSatuan}
               onChange={handleSatuanChange}
               placeholder="Pa"
-              className={`w-full min-h-[56px] px-4 rounded-sm border-2 text-[17px] font-bold text-ink uppercase tp-focus-ring transition-all ${
+              className={`w-full min-h-[56px] px-4 rounded-sm border-2 text-[17px] font-bold text-neutral-900 uppercase transition-all ${
                 satuanTepat === false
-                  ? 'border-primary bg-primary-soft'
-                  : 'border-secondary bg-surface'
+                  ? 'border-neutral-900 bg-neutral-100'
+                  : 'border-neutral-300 bg-white'
               }`}
             />
             {satuanTepat !== undefined && (
@@ -117,7 +117,7 @@ export function IsianAngka({
           </div>
         </div>
 
-        <p className="text-[14px] leading-[20px] font-bold text-ink-muted">
+        <p className="text-[14px] leading-[20px] font-bold text-neutral-600">
           Kamu bisa pakai koma (,) atau titik (.). Contoh satuan: Pa, N/m2, atau Pascal.
         </p>
       </div>

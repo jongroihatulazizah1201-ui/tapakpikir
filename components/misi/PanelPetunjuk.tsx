@@ -68,24 +68,24 @@ export function PanelPetunjuk({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50">
       <div
-        className="w-full max-w-[480px] bg-bg rounded-t-lg border-t-2 border-x-2 border-secondary p-5 space-y-4 max-h-[85vh] overflow-y-auto"
+        className="w-full max-w-[480px] bg-white rounded-t-lg border-t-2 border-x-2 border-neutral-300 p-5 space-y-4 max-h-[85vh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-petunjuk"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-accent text-ink border-2 border-secondary flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-full bg-neutral-200 text-neutral-900 border-2 border-neutral-300 flex items-center justify-center shrink-0">
               <HelpCircle className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <h3
                 id="judul-petunjuk"
-                className="font-display text-[22px] leading-[28px] font-bold text-secondary"
+                className="text-[22px] leading-[28px] font-bold text-neutral-900"
               >
                 Petunjuk Bertingkat
               </h3>
-              <p className="text-[14px] leading-[20px] font-bold text-ink-muted">
+              <p className="text-[14px] leading-[20px] font-bold text-neutral-600">
                 Pakai petunjuk ini untuk membantumu berpikir.
               </p>
             </div>
@@ -95,7 +95,7 @@ export function PanelPetunjuk({
             type="button"
             onClick={onClose}
             aria-label="Tutup panel petunjuk"
-            className="w-12 h-12 rounded-pill bg-accent-soft border-2 border-secondary text-secondary shadow-btn-tertiary tp-pressable tp-focus-ring flex items-center justify-center shrink-0"
+            className="w-12 h-12 rounded-full bg-neutral-100 border-2 border-neutral-300 text-neutral-900 flex items-center justify-center shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -115,10 +115,10 @@ export function PanelPetunjuk({
                 type="button"
                 onClick={() => setTabAktif(it.tingkat)}
                 className={cn(
-                  'min-h-[48px] px-2 py-2 rounded-pill text-[15px] font-extrabold border-2 inline-flex items-center justify-center gap-1.5 tp-pressable tp-focus-ring',
-                  isTabThis && 'bg-secondary text-bg border-secondary',
-                  !isTabThis && !terkunci && 'bg-surface text-secondary border-secondary',
-                  !isTabThis && terkunci && 'bg-disabled-bg text-disabled-text border-disabled-border'
+                  'min-h-[48px] px-2 py-2 rounded-full text-[15px] font-extrabold border-2 inline-flex items-center justify-center gap-1.5',
+                  isTabThis && 'bg-neutral-900 text-white border-neutral-300',
+                  !isTabThis && !terkunci && 'bg-white text-neutral-900 border-neutral-300',
+                  !isTabThis && terkunci && 'bg-neutral-100 text-neutral-400 border-neutral-200'
                 )}
               >
                 {isUnlocked && <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />}
@@ -130,20 +130,20 @@ export function PanelPetunjuk({
         </div>
 
         {/* Panel putih di dalam kartu accentSoft (DESIGN.md 3.6) */}
-        <div className="p-4 rounded-md bg-accent-soft border-2 border-secondary space-y-3">
-          <div className="p-4 rounded-sm bg-surface border-2 border-secondary space-y-3">
+        <div className="p-4 rounded-md bg-neutral-100 border-2 border-neutral-300 space-y-3">
+          <div className="p-4 rounded-sm bg-white border-2 border-neutral-300 space-y-3">
             {sudahBuka && isiAktif ? (
               <div className="space-y-2">
-                <p className="text-[14px] font-extrabold text-secondary">
+                <p className="text-[14px] font-extrabold text-neutral-900">
                   {infoAktif.nama}
                 </p>
-                <p className="text-[16px] leading-[25px] font-semibold text-ink">
+                <p className="text-[16px] leading-[25px] font-semibold text-neutral-900">
                   {isiAktif}
                 </p>
               </div>
             ) : bisaDiminta ? (
               <div className="space-y-3">
-                <p className="text-[16px] leading-[24px] font-semibold text-ink">
+                <p className="text-[16px] leading-[24px] font-semibold text-neutral-900">
                   {infoAktif.deskripsi}
                 </p>
                 <Button
@@ -162,13 +162,13 @@ export function PanelPetunjuk({
                 </Button>
               </div>
             ) : (
-              <div className="flex items-start gap-2.5 text-disabled-text">
+              <div className="flex items-start gap-2.5 text-neutral-400">
                 <Lock className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="space-y-1">
-                  <p className="text-[15px] font-extrabold text-ink">
+                  <p className="text-[15px] font-extrabold text-neutral-900">
                     {infoAktif.nama} belum terbuka
                   </p>
-                  <p className="text-[14px] leading-[20px] font-bold text-ink-muted">
+                  <p className="text-[14px] leading-[20px] font-bold text-neutral-600">
                     {infoAktif.alasanKunci}
                   </p>
                 </div>
@@ -176,7 +176,7 @@ export function PanelPetunjuk({
             )}
           </div>
           {isTerkunci && (
-            <p className="text-[14px] font-bold text-ink-muted">
+            <p className="text-[14px] font-bold text-neutral-600">
               Memakai petunjuk hanya mengurangi XP bonus, tidak ada hukuman.
             </p>
           )}

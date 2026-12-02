@@ -53,10 +53,10 @@ export default function PetaBelajarPage() {
   if (loading) {
     return (
       <div className="space-y-4 animate-pulse">
-        <div className="h-20 bg-accent-soft rounded-md border-2 border-secondary/30" />
-        <div className="h-36 bg-accent-soft rounded-md border-2 border-secondary/30" />
-        <div className="h-36 bg-accent-soft rounded-md border-2 border-secondary/30" />
-        <div className="h-36 bg-accent-soft rounded-md border-2 border-secondary/30" />
+        <div className="h-20 bg-neutral-100 rounded-md border-2 border-secondary/30" />
+        <div className="h-36 bg-neutral-100 rounded-md border-2 border-secondary/30" />
+        <div className="h-36 bg-neutral-100 rounded-md border-2 border-secondary/30" />
+        <div className="h-36 bg-neutral-100 rounded-md border-2 border-secondary/30" />
       </div>
     );
   }
@@ -64,7 +64,7 @@ export default function PetaBelajarPage() {
   if (!data) {
     return (
       <TpCard variant="misi" className="text-center space-y-4 my-6">
-        <p className="text-[16px] font-bold text-ink">
+        <p className="text-[16px] font-bold text-neutral-900">
           Peta belajar belum bisa dimuat. Yuk coba lagi.
         </p>
         <Button type="button" variant="utama" onClick={() => muatPeta()} className="w-full">
@@ -94,14 +94,14 @@ export default function PetaBelajarPage() {
       {/* Header Peta Belajar */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-accent-soft border-2 border-secondary text-secondary flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-full bg-neutral-100 border-2 border-neutral-300 text-neutral-900 flex items-center justify-center shrink-0">
             <Compass className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-display text-[24px] leading-[30px] font-extrabold text-secondary">
+            <h2 className="text-[24px] leading-[30px] font-extrabold text-neutral-900">
               Peta Belajar
             </h2>
-            <p className="text-[14px] leading-[20px] font-bold text-ink-muted">
+            <p className="text-[14px] leading-[20px] font-bold text-neutral-600">
               Ikuti langkah belajar dari materi sampai kuis.
             </p>
           </div>
@@ -111,11 +111,11 @@ export default function PetaBelajarPage() {
       {/* Kartu Materi Dasar */}
       <TpCard variant="misi" className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-accent-soft border-2 border-secondary text-[14px] font-extrabold text-secondary">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 border-2 border-neutral-300 text-[14px] font-extrabold text-neutral-900">
             <BookOpen className="w-4 h-4" aria-hidden="true" />
             <span>Materi Dasar</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[14px] font-extrabold text-secondary">
+          <span className="inline-flex items-center gap-1 text-[14px] font-extrabold text-neutral-900">
             {materiSemuaSelesai ? (
               <>
                 <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function PetaBelajarPage() {
           </span>
         </div>
 
-        <h3 className="font-display text-[22px] leading-[28px] font-extrabold text-ink">
+        <h3 className="text-[22px] leading-[28px] font-extrabold text-neutral-900">
           Materi Tekanan Zat Padat
         </h3>
 
@@ -145,18 +145,18 @@ export default function PetaBelajarPage() {
               <Link
                 key={bagian.kode}
                 href={`/materi/${bagian.kode}`}
-                className="min-h-[48px] px-3.5 py-2.5 rounded-sm border-2 border-secondary bg-surface hover:bg-accent-soft flex items-center justify-between gap-2 tp-focus-ring"
+                className="min-h-[48px] px-3.5 py-2.5 rounded-sm border-2 border-neutral-300 bg-white hover:bg-neutral-100 flex items-center justify-between gap-2"
               >
-                <span className="text-[16px] font-bold text-ink">
+                <span className="text-[16px] font-bold text-neutral-900">
                   {bagian.kode} · {bagian.judul}
                 </span>
                 {selesai ? (
-                  <span className="inline-flex items-center gap-1 text-[14px] font-extrabold text-secondary shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[14px] font-extrabold text-neutral-900 shrink-0">
                     <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />
                     Selesai
                   </span>
                 ) : (
-                  <ArrowRight className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-neutral-900 shrink-0" aria-hidden="true" />
                 )}
               </Link>
             ) : (
@@ -169,7 +169,7 @@ export default function PetaBelajarPage() {
                     'Selesaikan bagian sebelumnya dulu, ya.'
                   )
                 }
-                className="w-full min-h-[48px] px-3.5 py-2.5 rounded-sm border-2 border-disabled-border bg-disabled-bg text-disabled-text flex items-center justify-between gap-2 text-left tp-focus-ring"
+                className="w-full min-h-[48px] px-3.5 py-2.5 rounded-sm border-2 border-neutral-200 bg-neutral-100 text-neutral-400 flex items-center justify-between gap-2 text-left"
               >
                 <span className="text-[16px] font-bold">
                   {bagian.kode} · {bagian.judul}
@@ -206,19 +206,19 @@ export default function PetaBelajarPage() {
           <TpCard
             key={item.id}
             variant="misi"
-            className={terkunci ? 'bg-disabled-bg border-disabled-border shadow-none' : ''}
+            className={terkunci ? 'bg-neutral-100 border-neutral-200 shadow-none' : ''}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-accent-soft border-2 border-secondary text-[14px] font-extrabold text-secondary">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 border-2 border-neutral-300 text-[14px] font-extrabold text-neutral-900">
                   <Target className="w-4 h-4" aria-hidden="true" />
                   <span>Misi {item.nomor}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 text-[14px] font-extrabold text-secondary">
+                <span className="inline-flex items-center gap-1 text-[14px] font-extrabold text-neutral-900">
                   {terkunci ? (
                     <>
-                      <Lock className="w-4 h-4 text-disabled-text" aria-hidden="true" />
-                      <span className="text-disabled-text">Terkunci</span>
+                      <Lock className="w-4 h-4 text-neutral-400" aria-hidden="true" />
+                      <span className="text-neutral-400">Terkunci</span>
                     </>
                   ) : selesai ? (
                     <>
@@ -231,7 +231,7 @@ export default function PetaBelajarPage() {
                 </span>
               </div>
 
-              <h3 className="font-display text-[22px] leading-[28px] font-extrabold text-ink">
+              <h3 className="text-[22px] leading-[28px] font-extrabold text-neutral-900">
                 {item.judul}
               </h3>
 
@@ -276,15 +276,15 @@ export default function PetaBelajarPage() {
       {/* Kartu Kuis Akhir */}
       <TpCard
         variant="misi"
-        className={kuis.status === 'terkunci' ? 'bg-disabled-bg border-disabled-border shadow-none' : ''}
+        className={kuis.status === 'terkunci' ? 'bg-neutral-100 border-neutral-200 shadow-none' : ''}
       >
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-accent-soft border-2 border-secondary text-[14px] font-extrabold text-secondary">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 border-2 border-neutral-300 text-[14px] font-extrabold text-neutral-900">
               <Trophy className="w-4 h-4" aria-hidden="true" />
               <span>Kuis Akhir</span>
             </span>
-            <span className="text-[14px] font-extrabold text-ink-muted">
+            <span className="text-[14px] font-extrabold text-neutral-600">
               {kuis.status === 'terkunci'
                 ? 'Terkunci'
                 : kuis.status === 'selesai'
@@ -293,7 +293,7 @@ export default function PetaBelajarPage() {
             </span>
           </div>
 
-          <h3 className="font-display text-[22px] leading-[28px] font-extrabold text-ink">
+          <h3 className="text-[22px] leading-[28px] font-extrabold text-neutral-900">
             Uji Kemampuan Berpikir Komputasional
           </h3>
 

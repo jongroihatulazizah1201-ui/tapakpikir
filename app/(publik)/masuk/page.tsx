@@ -50,18 +50,18 @@ export default function HalamanMasuk() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col justify-center items-center px-[20px] py-8 bg-bg">
+    <main className="min-h-screen flex flex-col justify-center items-center px-[20px] py-8 bg-white">
       <div className="w-full max-w-[480px]">
         <TpCard variant="misi" className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-col items-center text-center space-y-2">
             <LogoTapakPikir size="lg" variant="badge-blue" className="mb-1" />
-            <h1 className="font-display text-[28px] leading-[34px] font-extrabold text-secondary">
+            <h1 className="text-[28px] leading-[34px] font-extrabold text-neutral-900">
               Tapak Pikir
             </h1>
-            <p className="text-[16px] leading-[24px] font-semibold text-ink-muted">
+            <p className="text-[16px] leading-[24px] font-semibold text-neutral-600">
               Belajar Tekanan Zat Padat dengan Misi Seru
             </p>
-            <span className="inline-block px-3.5 py-1 text-[14px] font-extrabold text-secondary bg-accent-soft border-2 border-secondary rounded-pill">
+            <span className="inline-block px-3.5 py-1 text-[14px] font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-300 rounded-full">
               SMPN 24 Semarang
             </span>
           </div>
@@ -71,9 +71,9 @@ export default function HalamanMasuk() {
               id="pesan-error-masuk"
               role="alert"
               aria-live="polite"
-              className="p-3.5 rounded-sm bg-primary-soft border-2 border-primary text-ink text-[15px] font-bold flex items-start gap-2.5"
+              className="p-3.5 rounded-sm bg-neutral-100 border-2 border-neutral-900 text-neutral-900 text-[15px] font-bold flex items-start gap-2.5"
             >
-              <AlertCircle className="w-5 h-5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
+              <AlertCircle className="w-5 h-5 shrink-0 text-neutral-900 mt-0.5" aria-hidden="true" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -82,7 +82,7 @@ export default function HalamanMasuk() {
             <div className="space-y-2">
               <label
                 htmlFor="username"
-                className="block text-[16px] leading-[22px] font-extrabold text-ink"
+                className="block text-[16px] leading-[22px] font-extrabold text-neutral-900"
               >
                 Nama Pengguna
               </label>
@@ -96,14 +96,14 @@ export default function HalamanMasuk() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Contoh: siswa01"
-                className="w-full min-h-[56px] px-4 rounded-sm border-2 border-secondary bg-surface text-[17px] font-bold text-ink tp-focus-ring disabled:bg-disabled-bg disabled:text-disabled-text"
+                className="w-full min-h-[56px] px-4 rounded-sm border-2 border-neutral-300 bg-white text-[17px] font-bold text-neutral-900 disabled:bg-neutral-100 disabled:text-neutral-400"
               />
             </div>
 
             <div className="space-y-2">
               <label
                 htmlFor="password"
-                className="block text-[16px] leading-[22px] font-extrabold text-ink"
+                className="block text-[16px] leading-[22px] font-extrabold text-neutral-900"
               >
                 Kata Sandi
               </label>
@@ -118,13 +118,13 @@ export default function HalamanMasuk() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Tulis kata sandimu"
-                  className="w-full min-h-[56px] px-4 pr-14 rounded-sm border-2 border-secondary bg-surface text-[17px] font-bold text-ink tp-focus-ring disabled:bg-disabled-bg disabled:text-disabled-text"
+                  className="w-full min-h-[56px] px-4 pr-14 rounded-sm border-2 border-neutral-300 bg-white text-[17px] font-bold text-neutral-900 disabled:bg-neutral-100 disabled:text-neutral-400"
                 />
                 <button
                   type="button"
                   aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-1 my-auto w-12 h-12 rounded-pill text-secondary hover:bg-accent-soft flex items-center justify-center tp-focus-ring"
+                  className="absolute inset-y-0 right-1 my-auto w-12 h-12 rounded-full text-neutral-900 hover:bg-neutral-100 flex items-center justify-center"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5" aria-hidden="true" />

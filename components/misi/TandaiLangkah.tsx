@@ -90,14 +90,14 @@ export function TandaiLangkah({
   return (
     <div className="space-y-4">
       {soal && (
-        <div className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+        <div className="p-3.5 bg-neutral-100 rounded-xl border border-neutral-300 text-xs sm:text-sm text-neutral-900 leading-relaxed font-medium">
           {soal}
         </div>
       )}
 
       {/* Daftar Langkah Pemeriksaan Debugging */}
       <div className="space-y-3">
-        <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+        <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wider">
           Pemeriksaan Langkah Penyelesaian:
         </h4>
 
@@ -111,16 +111,16 @@ export function TandaiLangkah({
               key={l.id}
               className={`p-3.5 rounded-xl border transition-all space-y-2.5 ${
                 isKeliru
-                  ? 'border-rose-300 bg-rose-50/40 shadow-xs'
-                  : 'border-slate-200 bg-white'
+                  ? 'border-neutral-300 bg-neutral-100 shadow-xs'
+                  : 'border-neutral-300 bg-white'
               }`}
             >
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex items-start gap-2.5 flex-1">
-                  <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 border border-slate-200">
+                  <span className="w-5 h-5 rounded-full bg-neutral-100 text-neutral-900 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 border border-neutral-300">
                     {idx + 1}
                   </span>
-                  <p className="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed">
+                  <p className="text-xs sm:text-sm font-medium text-neutral-900 leading-relaxed">
                     {l.teks}
                   </p>
                 </div>
@@ -140,8 +140,8 @@ export function TandaiLangkah({
                   onClick={() => handleToggleKeliru(l.id)}
                   className={`px-3 py-2 rounded-lg text-xs font-bold min-h-[44px] flex items-center gap-1.5 transition-all ${
                     isKeliru
-                      ? 'bg-rose-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-neutral-900 text-white shadow-xs'
+                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
                   }`}
                 >
                   <AlertCircle className="w-3.5 h-3.5" />
@@ -151,8 +151,8 @@ export function TandaiLangkah({
 
               {/* Opsi Perbaikan (Jika ditandai keliru dan ada opsi perbaikan) */}
               {isKeliru && l.perbaikan && l.perbaikan.length > 0 && (
-                <div className="pt-2 pl-3 border-l-2 border-rose-300 space-y-2 animate-in fade-in">
-                  <span className="text-[11px] font-bold text-rose-800 block">
+                <div className="pt-2 pl-3 border-l-2 border-neutral-300 space-y-2 animate-in fade-in">
+                  <span className="text-[11px] font-bold text-neutral-900 block">
                     Pilih Perbaikan yang Tepat:
                   </span>
                   <div className="space-y-1.5">
@@ -166,15 +166,15 @@ export function TandaiLangkah({
                           onClick={() => handlePilihPerbaikan(l.id, p.id)}
                           className={`w-full text-left p-2.5 rounded-lg border text-xs transition-all min-h-[44px] flex items-center gap-2 ${
                             isSelected
-                              ? 'bg-rose-100/80 border-rose-500 font-bold text-rose-950 shadow-2xs'
-                              : 'bg-white border-rose-200 text-slate-700 hover:bg-rose-50'
+                              ? 'bg-neutral-100 border-neutral-300 font-bold text-neutral-900 shadow-2xs'
+                              : 'bg-white border-neutral-300 text-neutral-900 hover:bg-neutral-100'
                           }`}
                         >
                           <span
                             className={`w-4 h-4 rounded-full border text-[10px] flex items-center justify-center font-bold flex-shrink-0 ${
                               isSelected
-                                ? 'bg-rose-600 text-white border-rose-600'
-                                : 'border-rose-300 bg-white'
+                                ? 'bg-neutral-900 text-white border-neutral-300'
+                                : 'border-neutral-300 bg-white'
                             }`}
                           >
                             {isSelected ? '✓' : ''}
@@ -193,8 +193,8 @@ export function TandaiLangkah({
 
       {/* Bagian Hitung Ulang Hasil yang Benar */}
       {hitungUlang && (
-        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-3 pt-4">
-          <label className="block text-xs font-bold text-slate-800">
+        <div className="p-4 bg-white rounded-xl border border-neutral-300 shadow-xs space-y-3 pt-4">
+          <label className="block text-xs font-bold text-neutral-900">
             {hitungUlang.label || 'Hitung Ulang Hasil Tekanan yang Benar:'}
           </label>
 
@@ -207,7 +207,7 @@ export function TandaiLangkah({
                 value={hitungUlangVal.nilai}
                 onChange={(e) => handleHitungUlangChange('nilai', e.target.value)}
                 placeholder="Nilai benar (contoh: 10000)"
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1E7FE0] min-h-[44px] bg-slate-50/50"
+                className="w-full px-3.5 py-3 rounded-xl border border-neutral-300 text-sm font-semibold text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 min-h-[44px] bg-neutral-100"
               />
             </div>
             <div>
@@ -217,7 +217,7 @@ export function TandaiLangkah({
                 value={hitungUlang.satuan_dikunci || hitungUlangVal.satuan}
                 onChange={(e) => handleHitungUlangChange('satuan', e.target.value)}
                 placeholder="Satuan (Pa)"
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1E7FE0] min-h-[44px] bg-slate-50/50 uppercase"
+                className="w-full px-3.5 py-3 rounded-xl border border-neutral-300 text-sm font-semibold text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 min-h-[44px] bg-neutral-100 uppercase"
               />
             </div>
           </div>

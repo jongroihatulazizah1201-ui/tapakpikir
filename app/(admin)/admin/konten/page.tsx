@@ -122,8 +122,8 @@ export default function KelolaKontenPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-[#0B1E33]">Kelola Konten Misi (A-03)</h2>
-          <p className="text-xs sm:text-sm text-slate-600">
+          <h2 className="text-xl font-extrabold text-neutral-900">Kelola Konten Misi (A-03)</h2>
+          <p className="text-xs sm:text-sm text-neutral-600">
             Ubah konteks masalah misi, status terbit, dan petunjuk T1–T3. Aktivitas yang sudah memiliki respons siswa dikunci otomatis oleh trigger database.
           </p>
         </div>
@@ -132,9 +132,9 @@ export default function KelolaKontenPage() {
           type="button"
           onClick={jalankanPeriksa}
           disabled={memeriksa}
-          className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B1E33] hover:bg-slate-800 text-white text-sm font-bold inline-flex items-center gap-2 disabled:opacity-50"
+          className="min-h-[44px] px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-900 text-white text-sm font-bold inline-flex items-center gap-2 disabled:opacity-50"
         >
-          <ShieldCheck className="w-4 h-4 text-[#B9E831]" />
+          <ShieldCheck className="w-4 h-4 text-neutral-900" />
           <span>{memeriksa ? 'Memeriksa...' : 'Periksa Sebelum Terbit'}</span>
         </button>
       </div>
@@ -143,8 +143,8 @@ export default function KelolaKontenPage() {
         <div
           className={`p-4 rounded-xl border text-sm space-y-2 ${
             hasilPeriksa.lolos
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-red-50 border-red-200 text-red-900'
+              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
           }`}
         >
           <div className="font-bold flex items-center gap-2">
@@ -161,7 +161,7 @@ export default function KelolaKontenPage() {
             </div>
           ))}
           {hasilPeriksa.peringatan.map((p, i) => (
-            <div key={i} className="text-xs text-amber-800">
+            <div key={i} className="text-xs text-neutral-900">
               ⚠ [{p.lokasi}] {p.pesan}
             </div>
           ))}
@@ -172,8 +172,8 @@ export default function KelolaKontenPage() {
         <div
           className={`p-3.5 rounded-xl border text-sm font-semibold ${
             pesan.tipe === 'sukses'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-red-50 border-red-200 text-red-800'
+              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
           }`}
         >
           {pesan.teks}
@@ -181,7 +181,7 @@ export default function KelolaKontenPage() {
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500">Memuat konten...</p>
+        <p className="text-sm text-neutral-600">Memuat konten...</p>
       ) : (
         <div className="space-y-6">
           {misiList.map((m) => {
@@ -189,10 +189,10 @@ export default function KelolaKontenPage() {
             return (
               <section
                 key={m.id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4"
+                className="bg-white rounded-2xl border border-neutral-300 p-5 shadow-xs space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-bold text-base text-[#0B1E33]">Misi {m.nomor}</h3>
+                  <h3 className="font-bold text-base text-neutral-900">Misi {m.nomor}</h3>
                   <label className="inline-flex items-center gap-2 text-sm font-semibold">
                     <input
                       type="checkbox"
@@ -211,7 +211,7 @@ export default function KelolaKontenPage() {
 
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
+                    <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                       Judul Misi
                     </label>
                     <input
@@ -224,11 +224,11 @@ export default function KelolaKontenPage() {
                           )
                         )
                       }
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm"
+                      className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
+                    <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                       Konteks Masalah
                     </label>
                     <textarea
@@ -243,20 +243,20 @@ export default function KelolaKontenPage() {
                           )
                         )
                       }
-                      className="w-full p-3 rounded-xl border border-slate-300 text-sm"
+                      className="w-full p-3 rounded-xl border border-neutral-300 text-sm"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => simpanMisi(m)}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#1E7FE0] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-bold inline-flex items-center gap-1.5"
                   >
                     <Save className="w-4 h-4" /> Simpan Misi {m.nomor}
                   </button>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 space-y-3">
-                  <div className="text-xs font-bold uppercase text-slate-500">
+                <div className="pt-3 border-t border-neutral-300 space-y-3">
+                  <div className="text-xs font-bold uppercase text-neutral-600">
                     Aktivitas &amp; Petunjuk T1–T3
                   </div>
                   {faseMisi.map((f) => {
@@ -266,14 +266,14 @@ export default function KelolaKontenPage() {
                       return (
                         <div
                           key={a.id}
-                          className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"
+                          className="p-3.5 rounded-xl bg-neutral-100 border border-neutral-300 space-y-2.5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-bold text-sm text-[#0B1E33]">
+                            <span className="font-bold text-sm text-neutral-900">
                               M{m.nomor}-F{f.nomor}-A{a.urutan} ({a.jenis})
                             </span>
                             {a.sudah_ada_respons && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-900">
                                 <Lock className="w-3 h-3" /> Terkunci (Ada Respons)
                               </span>
                             )}
@@ -282,7 +282,7 @@ export default function KelolaKontenPage() {
                           <div className="space-y-2">
                             {pts.map((pt) => (
                               <div key={`${pt.aktivitas_id}-${pt.tingkat}`} className="flex gap-2">
-                                <span className="min-w-[32px] font-bold text-xs text-slate-600 pt-2.5">
+                                <span className="min-w-[32px] font-bold text-xs text-neutral-600 pt-2.5">
                                   T{pt.tingkat}
                                 </span>
                                 <input
@@ -298,12 +298,12 @@ export default function KelolaKontenPage() {
                                       )
                                     )
                                   }
-                                  className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm"
+                                  className="flex-1 min-h-[44px] px-3 rounded-xl border border-neutral-300 bg-white text-xs sm:text-sm"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => simpanPetunjuk(pt)}
-                                  className="min-h-[44px] px-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-800"
+                                  className="min-h-[44px] px-3 rounded-xl bg-white border border-neutral-300 hover:bg-neutral-100 text-xs font-bold text-neutral-900"
                                 >
                                   Simpan
                                 </button>

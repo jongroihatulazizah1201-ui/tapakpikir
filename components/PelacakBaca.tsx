@@ -153,18 +153,18 @@ export default function PelacakBaca({
   const sudahSemua = waktuCukup && gulirSelesai && cekBenar;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+    <div className="bg-white rounded-2xl border border-neutral-300 shadow-xs p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-blue-600" />
+        <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
+          <Clock className="w-3.5 h-3.5 text-neutral-600" />
           <span>Indikator Bukti Membaca (FR-30)</span>
         </h4>
         {sudahSemua || dibacaPada ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-neutral-900 bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded-full">
             <Check className="w-3 h-3 stroke-[3]" /> Selesai Dibaca
           </span>
         ) : (
-          <span className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+          <span className="text-[11px] font-semibold text-neutral-900 bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded-full">
             Sedang Membaca
           </span>
         )}
@@ -176,20 +176,20 @@ export default function PelacakBaca({
         <div
           className={`p-2.5 rounded-xl border flex items-start gap-2.5 transition-colors ${
             waktuCukup
-              ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
-              : 'bg-slate-50 border-slate-200 text-slate-800'
+              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
           }`}
         >
           <div
             className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-              waktuCukup ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+              waktuCukup ? 'bg-neutral-900 text-white' : 'bg-neutral-200 text-neutral-600'
             }`}
           >
             {waktuCukup ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Clock className="w-3.5 h-3.5" />}
           </div>
           <div className="text-[11px] leading-tight">
             <span className="font-bold block">1. Waktu Aktif</span>
-            <span className="text-slate-600 font-medium">
+            <span className="text-neutral-600 font-medium">
               {waktuAktif}s / min {batasDetik}s
             </span>
           </div>
@@ -199,13 +199,13 @@ export default function PelacakBaca({
         <div
           className={`p-2.5 rounded-xl border flex items-start gap-2.5 transition-colors ${
             gulirSelesai
-              ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
-              : 'bg-slate-50 border-slate-200 text-slate-800'
+              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
           }`}
         >
           <div
             className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-              gulirSelesai ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+              gulirSelesai ? 'bg-neutral-900 text-white' : 'bg-neutral-200 text-neutral-600'
             }`}
           >
             {gulirSelesai ? (
@@ -216,7 +216,7 @@ export default function PelacakBaca({
           </div>
           <div className="text-[11px] leading-tight">
             <span className="font-bold block">2. Gulir ke Akhir</span>
-            <span className="text-slate-600 font-medium">
+            <span className="text-neutral-600 font-medium">
               {gulirSelesai ? 'Sudah sampai akhir' : 'Gulir halaman ke bawah'}
             </span>
           </div>
@@ -226,20 +226,20 @@ export default function PelacakBaca({
         <div
           className={`p-2.5 rounded-xl border flex items-start gap-2.5 transition-colors ${
             cekBenar
-              ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
-              : 'bg-slate-50 border-slate-200 text-slate-800'
+              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
           }`}
         >
           <div
             className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-              cekBenar ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+              cekBenar ? 'bg-neutral-900 text-white' : 'bg-neutral-200 text-neutral-600'
             }`}
           >
             {cekBenar ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <HelpCircle className="w-3.5 h-3.5" />}
           </div>
           <div className="text-[11px] leading-tight">
             <span className="font-bold block">3. Soal Cek</span>
-            <span className="text-slate-600 font-medium">
+            <span className="text-neutral-600 font-medium">
               {cekBenar ? 'Terverifikasi benar' : 'Jawab soal cek di bawah'}
             </span>
           </div>

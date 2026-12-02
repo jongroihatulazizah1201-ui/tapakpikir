@@ -453,10 +453,10 @@ export default function AktivitasFasePage({
   if (loading) {
     return (
       <div className="space-y-4 py-6 max-w-lg mx-auto">
-        <div className="h-6 w-36 bg-slate-200 rounded animate-pulse" />
-        <div className="h-8 w-2/3 bg-slate-200 rounded animate-pulse" />
-        <div className="h-64 bg-slate-100 rounded-3xl animate-pulse" />
-        <div className="h-14 bg-slate-200 rounded-2xl animate-pulse" />
+        <div className="h-6 w-36 bg-neutral-200 rounded animate-pulse" />
+        <div className="h-8 w-2/3 bg-neutral-200 rounded animate-pulse" />
+        <div className="h-64 bg-neutral-100 rounded-3xl animate-pulse" />
+        <div className="h-14 bg-neutral-200 rounded-2xl animate-pulse" />
       </div>
     );
   }
@@ -490,7 +490,7 @@ export default function AktivitasFasePage({
       <div className="flex items-center justify-between gap-2">
         <Link
           href={`/misi/${nomorMisi}`}
-          className="inline-flex items-center gap-2 text-[14px] font-extrabold text-secondary hover:bg-accent-soft min-h-[48px] px-3 rounded-pill border-2 border-secondary bg-surface shadow-btn-tertiary tp-pressable tp-focus-ring"
+          className="inline-flex items-center gap-2 text-[14px] font-extrabold text-neutral-900 hover:bg-neutral-100 min-h-[48px] px-3 rounded-full border-2 border-neutral-300 bg-white"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Misi {nomorMisi}</span>
@@ -499,19 +499,19 @@ export default function AktivitasFasePage({
         {/* Indikator Status Aktivitas */}
         <div className="flex items-center gap-1.5">
           {statusAktivitas === 'selesai' && (
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-secondary bg-accent-soft border-2 border-secondary px-3 py-1 rounded-pill">
-              <CheckCircle2 className="w-4 h-4 text-secondary" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-300 px-3 py-1 rounded-full">
+              <CheckCircle2 className="w-4 h-4 text-neutral-900" aria-hidden="true" />
               Selesai
             </span>
           )}
           {statusAktivitas === 'dibantu' && (
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-ink bg-primary-soft border-2 border-primary px-3 py-1 rounded-pill">
-              <HelpCircle className="w-4 h-4 text-primary" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-900 px-3 py-1 rounded-full">
+              <HelpCircle className="w-4 h-4 text-neutral-900" aria-hidden="true" />
               Dibantu
             </span>
           )}
           {statusAktivitas === 'berlangsung' && (
-            <span className="text-[14px] font-extrabold text-secondary bg-accent-soft px-3 py-1 rounded-pill border-2 border-secondary">
+            <span className="text-[14px] font-extrabold text-neutral-900 bg-neutral-100 px-3 py-1 rounded-full border-2 border-neutral-300">
               Percobaan {jumlahSalah + 1}
             </span>
           )}
@@ -521,14 +521,14 @@ export default function AktivitasFasePage({
       {/* 2. Judul Fase & Badge CT */}
       <div className="space-y-1.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[14px] font-extrabold text-ink-muted uppercase tracking-wider">
+          <span className="text-[14px] font-extrabold text-neutral-600 uppercase tracking-wider">
             Fase {nomorFase} dari 5
           </span>
-          <span className="text-[14px] font-extrabold px-3 py-0.5 rounded-pill bg-accent-soft text-secondary border-2 border-secondary">
+          <span className="text-[14px] font-extrabold px-3 py-0.5 rounded-full bg-neutral-100 text-neutral-900 border-2 border-neutral-300">
             CT: {infoFase.labelCt}
           </span>
         </div>
-        <h1 className="font-display text-[24px] leading-[30px] font-extrabold text-secondary">
+        <h1 className="text-[24px] leading-[30px] font-extrabold text-neutral-900">
           {infoFase.judul}
         </h1>
       </div>
@@ -547,10 +547,10 @@ export default function AktivitasFasePage({
                 onClick={() => {
                   router.push(`/misi/${nomorMisi}/fase/${nomorFase}?akt=${aktItem.id}`);
                 }}
-                className={`flex-1 py-2 px-3 rounded-pill text-[15px] font-extrabold flex items-center justify-center gap-1.5 min-h-[48px] border-2 border-secondary tp-pressable tp-focus-ring ${
+                className={`flex-1 py-2 px-3 rounded-full text-[15px] font-extrabold flex items-center justify-center gap-1.5 min-h-[48px] border-2 border-neutral-300 ${
                   isAktif
-                    ? 'bg-secondary text-bg'
-                    : 'bg-surface text-secondary hover:bg-accent-soft'
+                    ? 'bg-neutral-900 text-white'
+                    : 'bg-white text-neutral-900 hover:bg-neutral-100'
                 }`}
               >
                 <span>Aktivitas {idx + 1}</span>
@@ -563,22 +563,22 @@ export default function AktivitasFasePage({
 
       {/* 4. Banner Retry Ketahanan Jaringan (NFR-08) */}
       {statusKirimUlang?.sedangKirimUlang && (
-        <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl flex items-center gap-2 text-amber-900 text-xs font-medium animate-pulse">
-          <RefreshCw className="w-4 h-4 animate-spin text-amber-600 flex-shrink-0" />
+        <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl flex items-center gap-2 text-neutral-900 text-xs font-medium animate-pulse">
+          <RefreshCw className="w-4 h-4 animate-spin text-neutral-600 flex-shrink-0" />
           <span>{statusKirimUlang.pesan}</span>
         </div>
       )}
 
       {/* Banner Galat Jaringan */}
       {galatKirim && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2 text-rose-800 text-xs font-medium">
-          <AlertTriangle className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
+        <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl flex items-start gap-2 text-neutral-900 text-xs font-medium">
+          <AlertTriangle className="w-4 h-4 text-neutral-600 flex-shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p>{galatKirim}</p>
             <button
               type="button"
               onClick={handlePeriksaJawaban}
-              className="text-xs font-bold text-rose-900 underline hover:no-underline"
+              className="text-xs font-bold text-neutral-900 underline hover:no-underline"
             >
               Coba Kirim Ulang Sekarang
             </button>
@@ -587,7 +587,7 @@ export default function AktivitasFasePage({
       )}
 
       {/* 5. Komponen Renderer Aktivitas Dinamis */}
-      <div className="bg-surface p-5 rounded-md border-2 border-secondary shadow-card space-y-4">
+      <div className="bg-white p-5 rounded-md border-2 border-neutral-300 space-y-4">
         <RendererAktivitas
           jenis={aktivitas.jenis}
           konten={aktivitas.konten}
@@ -631,7 +631,7 @@ export default function AktivitasFasePage({
           <button
             type="button"
             onClick={handleLanjut}
-            className="w-full min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-secondary shadow-btn-primary tp-pressable tp-focus-ring rounded-pill font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
+            className="w-full min-h-[56px] px-6 py-3 bg-neutral-900 text-surface border-2 border-neutral-300 rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
           >
             <span>
               {isAktivitasTerakhirDiFase
@@ -647,9 +647,9 @@ export default function AktivitasFasePage({
             <button
               type="button"
               onClick={() => setPanelPetunjukBuka(true)}
-              className="min-h-[56px] px-5 py-3 bg-surface text-secondary border-2 border-secondary shadow-btn-tertiary tp-pressable tp-focus-ring rounded-pill font-extrabold text-[18px] leading-[24px] flex items-center justify-center gap-2 relative"
+              className="min-h-[56px] px-5 py-3 bg-white text-neutral-900 border-2 border-neutral-300 rounded-full font-extrabold text-[18px] leading-[24px] flex items-center justify-center gap-2 relative"
             >
-              <Lightbulb className="w-5 h-5 text-secondary" aria-hidden="true" />
+              <Lightbulb className="w-5 h-5 text-neutral-900" aria-hidden="true" />
               <span>
                 {tingkatTertinggi > 0 ? `Petunjuk ${tingkatTertinggi}` : 'Lihat Petunjuk'}
               </span>
@@ -659,7 +659,7 @@ export default function AktivitasFasePage({
               type="button"
               onClick={handlePeriksaJawaban}
               disabled={submitting || !isJawabanTerisi()}
-              className="flex-1 min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-secondary shadow-btn-primary tp-pressable tp-focus-ring disabled:bg-disabled-bg disabled:text-disabled-text disabled:border-disabled-border disabled:shadow-none rounded-pill font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
+              className="flex-1 min-h-[56px] px-6 py-3 bg-neutral-900 text-surface border-2 border-neutral-300 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:border-neutral-200 disabled:shadow-none rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
             >
               {submitting ? (
                 <>

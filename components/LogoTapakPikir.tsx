@@ -42,7 +42,7 @@ export default function LogoTapakPikir({
   if (variant === 'badge-blue') {
     return (
       <div
-        className={`rounded-xl bg-primary flex items-center justify-center p-1.5 shadow-sm flex-shrink-0 transition-transform duration-200 hover:scale-105 ${sizeMap[size]} ${className}`}
+        className={`rounded-xl bg-neutral-900 flex items-center justify-center p-1.5 shadow-sm flex-shrink-0 transition-transform duration-200 hover:scale-105 ${sizeMap[size]} ${className}`}
       >
         <img
           src="/images/logo-white-sm.png"

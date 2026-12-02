@@ -18,17 +18,17 @@ export default function PopUpP03SesiDitutup({ isOpen, onClose }: PopUpP03SesiDit
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 border border-slate-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 border border-neutral-300">
         <div className="flex items-start justify-between">
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-neutral-100 border border-neutral-300 text-neutral-600 flex items-center justify-center">
             <AlertTriangle className="w-6 h-6" />
           </div>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors"
+              className="p-1.5 text-neutral-400 hover:text-neutral-600 rounded-full hover:bg-neutral-100 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors"
               aria-label="Tutup Pop-up"
             >
               <X className="w-5 h-5" />
@@ -37,20 +37,20 @@ export default function PopUpP03SesiDitutup({ isOpen, onClose }: PopUpP03SesiDit
         </div>
 
         <div>
-          <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider bg-amber-100/70 px-2 py-0.5 rounded-md">
+          <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider bg-neutral-100 px-2 py-0.5 rounded-md">
             P-03 · Sesi Ditutup
           </span>
-          <h3 className="text-base font-extrabold text-slate-900 mt-1.5 leading-snug">
+          <h3 className="text-base font-extrabold text-neutral-900 mt-1.5 leading-snug">
             Sesi Belajar Sedang Ditutup Guru
           </h3>
-          <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          <p className="text-xs text-neutral-600 mt-1.5 leading-relaxed">
             Guru kelasmu sedang mengunci sesi pembelajaran aktif. Jangan khawatir, seluruh jawaban dan progres yang sudah kamu kerjakan telah <strong>tersimpan aman di server</strong>.
           </p>
         </div>
 
-        <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs text-slate-700 space-y-1">
-          <p className="font-semibold text-slate-800">Apa yang masih bisa kamu lakukan?</p>
-          <ul className="list-disc list-inside text-[11px] text-slate-600 space-y-0.5 font-normal">
+        <div className="bg-neutral-100 rounded-xl p-3 border border-neutral-300 text-xs text-neutral-900 space-y-1">
+          <p className="font-semibold text-neutral-900">Apa yang masih bisa kamu lakukan?</p>
+          <ul className="list-disc list-inside text-[11px] text-neutral-600 space-y-0.5 font-normal">
             <li>Membaca seluruh materi pokok tekanan</li>
             <li>Mencoba simulasi interaktif gaya dan luas</li>
             <li>Melihat progres dan peta perjalanan belajar</li>
@@ -61,7 +61,7 @@ export default function PopUpP03SesiDitutup({ isOpen, onClose }: PopUpP03SesiDit
           <Link
             href="/beranda"
             onClick={onClose}
-            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all"
+            className="w-full py-2.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all"
           >
             <Home className="w-4 h-4" />
             <span>Kembali ke Beranda</span>
@@ -69,7 +69,7 @@ export default function PopUpP03SesiDitutup({ isOpen, onClose }: PopUpP03SesiDit
           <Link
             href="/peta"
             onClick={onClose}
-            className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
+            className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
           >
             <Map className="w-4 h-4" />
             <span>Lihat Peta Belajar</span>

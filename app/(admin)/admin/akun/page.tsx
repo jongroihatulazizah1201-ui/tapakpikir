@@ -168,8 +168,8 @@ export default function KelolaAkunPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-extrabold text-[#0B1E33]">Kelola Akun Pengguna (A-02)</h2>
-        <p className="text-xs sm:text-sm text-slate-600">
+        <h2 className="text-xl font-extrabold text-neutral-900">Kelola Akun Pengguna (A-02)</h2>
+        <p className="text-xs sm:text-sm text-neutral-600">
           Tidak ada pendaftaran mandiri siswa. Buat akun satuan atau unggah daftar nama (.xlsx/.csv) maksimal 50 baris per kelompok.
         </p>
       </div>
@@ -178,8 +178,8 @@ export default function KelolaAkunPage() {
         <div
           className={`p-4 rounded-xl border text-sm font-semibold ${
             pesan.tipe === 'sukses'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-red-50 border-red-200 text-red-800'
+              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
           }`}
         >
           {pesan.teks}
@@ -190,15 +190,15 @@ export default function KelolaAkunPage() {
         {/* Form Buat Satu Akun */}
         <form
           onSubmit={handleBuatSatu}
-          className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4"
+          className="bg-white rounded-2xl border border-neutral-300 p-5 shadow-xs space-y-4"
         >
           <div className="flex items-center gap-2">
-            <UserPlus className="w-5 h-5 text-[#1E7FE0]" />
-            <h3 className="font-bold text-base text-[#0B1E33]">Buat Satu Akun</h3>
+            <UserPlus className="w-5 h-5 text-neutral-900" />
+            <h3 className="font-bold text-base text-neutral-900">Buat Satu Akun</h3>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+            <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
               Nama Lengkap
             </label>
             <input
@@ -207,19 +207,19 @@ export default function KelolaAkunPage() {
               value={namaBaru}
               onChange={(e) => setNamaBaru(e.target.value)}
               placeholder="Contoh: Siti Aminah"
-              className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+              <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                 Peran
               </label>
               <select
                 value={peranBaru}
                 onChange={(e) => setPeranBaru(e.target.value as any)}
-                className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm bg-white"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm bg-white"
               >
                 <option value="siswa">Siswa</option>
                 <option value="guru">Guru</option>
@@ -228,13 +228,13 @@ export default function KelolaAkunPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+              <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                 Kelas {peranBaru === 'siswa' ? '(Wajib)' : '(Opsional)'}
               </label>
               <select
                 value={kelasBaru}
                 onChange={(e) => setKelasBaru(e.target.value)}
-                className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm bg-white"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm bg-white"
               >
                 {peranBaru !== 'siswa' && <option value="">Tanpa kelas</option>}
                 {kelasList.map((k) => (
@@ -247,7 +247,7 @@ export default function KelolaAkunPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+            <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
               Username (Opsional, otomatis bila kosong)
             </label>
             <input
@@ -255,14 +255,14 @@ export default function KelolaAkunPage() {
               value={usernameBaru}
               onChange={(e) => setUsernameBaru(e.target.value)}
               placeholder="Contoh: sitiaminah24"
-              className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[44px] px-5 py-2 rounded-xl bg-[#1E7FE0] text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+            className="min-h-[44px] px-5 py-2 rounded-xl bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{submitting ? 'Membuat...' : 'Buat Akun'}</span>
@@ -272,13 +272,13 @@ export default function KelolaAkunPage() {
         {/* Form Buat Massal */}
         <form
           onSubmit={handleMassal}
-          className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4"
+          className="bg-white rounded-2xl border border-neutral-300 p-5 shadow-xs space-y-4"
         >
           <div className="flex items-center gap-2">
-            <Upload className="w-5 h-5 text-[#1E7FE0]" />
-            <h3 className="font-bold text-base text-[#0B1E33]">Buat Akun Massal (.xlsx / .csv)</h3>
+            <Upload className="w-5 h-5 text-neutral-900" />
+            <h3 className="font-bold text-base text-neutral-900">Buat Akun Massal (.xlsx / .csv)</h3>
           </div>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-neutral-600">
             Kolom wajib: <code>nama</code>, <code>kelas</code>, dan <code>username</code> (opsional). Kata sandi acak 8 karakter dihasilkan sekali dalam file Excel balasan dan tidak disimpan di server.
           </p>
 
@@ -286,13 +286,13 @@ export default function KelolaAkunPage() {
             type="file"
             accept=".xlsx,.csv"
             onChange={(e) => setFileMassal(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-[#1E7FE0]"
+            className="block w-full text-sm text-neutral-900 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-neutral-100 file:text-neutral-900"
           />
 
           <button
             type="submit"
             disabled={!fileMassal || massalLoading}
-            className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B1E33] text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+            className="min-h-[44px] px-5 py-2 rounded-xl bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
           >
             <Upload className="w-4 h-4" />
             <span>{massalLoading ? 'Memproses...' : 'Unggah & Unduh Kredensial'}</span>
@@ -301,21 +301,21 @@ export default function KelolaAkunPage() {
       </div>
 
       {/* Daftar Akun */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+      <section className="bg-white rounded-2xl border border-neutral-300 p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <Users className="w-5 h-5 text-[#1E7FE0]" />
-          <h3 className="font-bold text-base text-[#0B1E33]">
+          <Users className="w-5 h-5 text-neutral-900" />
+          <h3 className="font-bold text-base text-neutral-900">
             Daftar Akun Terdaftar ({akun.length})
           </h3>
         </div>
 
         {loading ? (
-          <p className="text-sm text-slate-500">Memuat daftar akun...</p>
+          <p className="text-sm text-neutral-600">Memuat daftar akun...</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr className="border-b border-neutral-300 text-xs uppercase text-neutral-600">
                   <th className="py-2.5 pr-3">Nama &amp; Username</th>
                   <th className="py-2.5 px-2">Peran</th>
                   <th className="py-2.5 px-2">Kelas</th>
@@ -327,8 +327,8 @@ export default function KelolaAkunPage() {
                 {akun.map((row) => (
                   <tr key={row.id}>
                     <td className="py-2.5 pr-3">
-                      <div className="font-bold text-slate-900">{row.nama}</div>
-                      <div className="text-xs text-slate-500">@{row.username}</div>
+                      <div className="font-bold text-neutral-900">{row.nama}</div>
+                      <div className="text-xs text-neutral-600">@{row.username}</div>
                     </td>
                     <td className="py-2.5 px-2 capitalize">{row.peran}</td>
                     <td className="py-2.5 px-2">{row.kelas_nama || '-'}</td>
@@ -336,8 +336,8 @@ export default function KelolaAkunPage() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                           row.is_active
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-red-100 text-red-800'
+                            ? 'bg-neutral-100 text-neutral-900'
+                            : 'bg-neutral-100 text-neutral-900'
                         }`}
                       >
                         {row.is_active ? 'Aktif' : 'Nonaktif'}
@@ -348,14 +348,14 @@ export default function KelolaAkunPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleAktif(row)}
-                          className="min-h-[44px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                          className="min-h-[44px] px-3 py-1.5 rounded-xl border border-neutral-300 text-xs font-bold text-neutral-900 hover:bg-neutral-100"
                         >
                           {row.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                         </button>
                         <button
                           type="button"
                           onClick={() => handleResetSandi(row)}
-                          className="min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 inline-flex items-center gap-1"
+                          className="min-h-[44px] px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-900 inline-flex items-center gap-1"
                         >
                           <KeyRound className="w-3.5 h-3.5" />
                           <span>Reset Sandi</span>

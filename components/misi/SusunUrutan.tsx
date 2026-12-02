@@ -78,10 +78,10 @@ function SortableItem({
       style={style}
       className={`p-3.5 rounded-xl border transition-all bg-white flex items-center justify-between gap-2.5 ${
         isDragging
-          ? 'opacity-60 border-[#1E7FE0] ring-2 ring-blue-100 shadow-md'
+          ? 'opacity-60 border-neutral-300 ring-2 ring-neutral-400 shadow-md'
           : isDipilih
-          ? 'border-[#1E7FE0] bg-blue-50/70 ring-1 ring-[#1E7FE0]'
-          : 'border-slate-200 shadow-2xs hover:border-slate-300'
+          ? 'border-neutral-300 bg-neutral-100 ring-1 ring-neutral-400'
+          : 'border-neutral-300 shadow-2xs hover:border-neutral-300'
       }`}
     >
       {/* Handle Drag & Nomor Urut */}
@@ -92,13 +92,13 @@ function SortableItem({
           {...listeners}
           disabled={disabled}
           aria-label="Tahan dan geser butir"
-          className="p-1 -ml-1 text-slate-400 hover:text-slate-600 cursor-grab active:cursor-grabbing touch-none min-h-[44px] min-w-[32px] flex items-center justify-center"
+          className="p-1 -ml-1 text-neutral-400 hover:text-neutral-600 cursor-grab active:cursor-grabbing touch-none min-h-[44px] min-w-[32px] flex items-center justify-center"
         >
           <GripVertical className="w-4 h-4" />
         </button>
 
         {/* Indikator Urutan Angka */}
-        <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 border border-slate-200">
+        <span className="w-6 h-6 rounded-full bg-neutral-100 text-neutral-900 font-bold text-xs flex items-center justify-center flex-shrink-0 border border-neutral-300">
           {index + 1}
         </span>
 
@@ -107,7 +107,7 @@ function SortableItem({
           type="button"
           disabled={disabled}
           onClick={onTogglePilih}
-          className="text-left text-xs sm:text-sm font-medium text-slate-800 leading-relaxed flex-1 focus:outline-hidden"
+          className="text-left text-xs sm:text-sm font-medium text-neutral-900 leading-relaxed flex-1 focus:outline-hidden"
           title={isDipilih ? 'Batalkan pilihan' : 'Pilih butir ini untuk ditempatkan ke posisi lain'}
         >
           {teks}
@@ -123,23 +123,23 @@ function SortableItem({
         )}
 
         {!disabled && (
-          <div className="flex items-center gap-1 bg-slate-50 p-0.5 rounded-lg border border-slate-200">
+          <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-lg border border-neutral-300">
             <button
               type="button"
               disabled={index === 0}
               onClick={onMoveUp}
               aria-label="Pindahkan langkah naik"
-              className="p-1 text-slate-600 hover:text-[#1E7FE0] disabled:opacity-30 disabled:cursor-not-allowed min-w-[36px] min-h-[44px] flex items-center justify-center rounded-md active:bg-slate-200 transition-colors"
+              className="p-1 text-neutral-600 hover:text-neutral-900 disabled:opacity-30 disabled:cursor-not-allowed min-w-[36px] min-h-[44px] flex items-center justify-center rounded-md active:bg-neutral-200 transition-colors"
             >
               <ChevronUp className="w-4 h-4 stroke-[2.5]" />
             </button>
-            <div className="w-[1px] h-4 bg-slate-200" />
+            <div className="w-[1px] h-4 bg-neutral-200" />
             <button
               type="button"
               disabled={index === total - 1}
               onClick={onMoveDown}
               aria-label="Pindahkan langkah turun"
-              className="p-1 text-slate-600 hover:text-[#1E7FE0] disabled:opacity-30 disabled:cursor-not-allowed min-w-[36px] min-h-[44px] flex items-center justify-center rounded-md active:bg-slate-200 transition-colors"
+              className="p-1 text-neutral-600 hover:text-neutral-900 disabled:opacity-30 disabled:cursor-not-allowed min-w-[36px] min-h-[44px] flex items-center justify-center rounded-md active:bg-neutral-200 transition-colors"
             >
               <ChevronDown className="w-4 h-4 stroke-[2.5]" />
             </button>
@@ -214,16 +214,16 @@ export function SusunUrutan({
   return (
     <div className="space-y-3.5">
       {instruksi && (
-        <p className="text-xs text-slate-500 font-medium leading-relaxed">
+        <p className="text-xs text-neutral-600 font-medium leading-relaxed">
           {instruksi}
         </p>
       )}
 
       {/* Petunjuk Interaksi Ramah HP */}
-      <div className="flex items-center justify-between text-[11px] text-slate-500 bg-slate-50 p-2 rounded-lg border border-slate-200">
+      <div className="flex items-center justify-between text-[11px] text-neutral-600 bg-neutral-100 p-2 rounded-lg border border-neutral-300">
         <span>Gunakan tombol panah, geser kartu, atau sentuh untuk menukar posisi.</span>
         {itemDipilihIndex !== null && (
-          <span className="font-bold text-[#1E7FE0]">Pilih posisi target...</span>
+          <span className="font-bold text-neutral-900">Pilih posisi target...</span>
         )}
       </div>
 

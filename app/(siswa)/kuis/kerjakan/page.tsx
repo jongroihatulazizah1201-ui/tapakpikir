@@ -30,11 +30,11 @@ interface SoalItem {
 }
 
 const NAMA_CT: Record<string, { label: string; icon: any; color: string }> = {
-  dekomposisi: { label: 'Dekomposisi', icon: Layers, color: 'text-blue-600 bg-blue-50 border-blue-200' },
-  abstraksi: { label: 'Abstraksi', icon: Cpu, color: 'text-purple-600 bg-purple-50 border-purple-200' },
-  pengenalan_pola: { label: 'Pengenalan Pola', icon: Search, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
-  desain_algoritma: { label: 'Desain Algoritma', icon: Workflow, color: 'text-amber-600 bg-amber-50 border-amber-200' },
-  debugging: { label: 'Debugging', icon: Bug, color: 'text-rose-600 bg-rose-50 border-rose-200' },
+  dekomposisi: { label: 'Dekomposisi', icon: Layers, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
+  abstraksi: { label: 'Abstraksi', icon: Cpu, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
+  pengenalan_pola: { label: 'Pengenalan Pola', icon: Search, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
+  desain_algoritma: { label: 'Desain Algoritma', icon: Workflow, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
+  debugging: { label: 'Debugging', icon: Bug, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
 };
 
 function KerjakanKuisContent() {
@@ -192,9 +192,9 @@ function KerjakanKuisContent() {
   if (loading) {
     return (
       <div className="max-w-md mx-auto space-y-4 pb-16 animate-pulse">
-        <div className="h-16 bg-slate-200 rounded-2xl w-full" />
-        <div className="h-20 bg-slate-200 rounded-2xl w-full" />
-        <div className="h-64 bg-slate-200 rounded-2xl w-full" />
+        <div className="h-16 bg-neutral-200 rounded-2xl w-full" />
+        <div className="h-20 bg-neutral-200 rounded-2xl w-full" />
+        <div className="h-64 bg-neutral-200 rounded-2xl w-full" />
       </div>
     );
   }
@@ -202,12 +202,12 @@ function KerjakanKuisContent() {
   if (errorMsg && soalList.length === 0) {
     return (
       <div className="max-w-md mx-auto p-4 space-y-4">
-        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-rose-600 mx-auto" />
-          <p className="text-xs text-rose-800 font-medium">{errorMsg}</p>
+        <div className="bg-neutral-100 border border-neutral-300 rounded-2xl p-4 text-center space-y-3">
+          <AlertCircle className="w-8 h-8 text-neutral-600 mx-auto" />
+          <p className="text-xs text-neutral-900 font-medium">{errorMsg}</p>
           <Link
             href="/kuis"
-            className="inline-block px-4 py-2 bg-rose-600 text-white text-xs font-bold rounded-xl min-h-[44px]"
+            className="inline-block px-4 py-2 bg-neutral-900 text-white text-xs font-bold rounded-xl min-h-[44px]"
           >
             Kembali ke Pengantar
           </Link>
@@ -217,23 +217,23 @@ function KerjakanKuisContent() {
   }
 
   const currentSoal = soalList[indeksAktif];
-  const metaCT = currentSoal ? NAMA_CT[currentSoal.komponen_ct] || { label: currentSoal.komponen_ct, icon: HelpCircle, color: 'text-slate-600 bg-slate-100 border-slate-200' } : null;
+  const metaCT = currentSoal ? NAMA_CT[currentSoal.komponen_ct] || { label: currentSoal.komponen_ct, icon: HelpCircle, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' } : null;
   const IkonCT = metaCT?.icon || HelpCircle;
 
   return (
     <div className="max-w-md mx-auto space-y-4 pb-24">
       {/* Header S-21 */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2">
+      <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100">
+            <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider bg-neutral-100 px-2 py-0.5 rounded-md border border-neutral-300">
               S-21 · Kuis Akhir
             </span>
             <span
               className={`text-[10px] font-extrabold px-1.5 py-0.2 rounded-md ${
                 isResmi
-                  ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                  : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                  ? 'bg-neutral-100 text-neutral-900 border border-neutral-300'
+                  : 'bg-neutral-100 text-neutral-900 border border-neutral-300'
               }`}
             >
               {isResmi ? 'Data Resmi' : `Latihan Ke-${percobaanKe}`}
@@ -241,21 +241,21 @@ function KerjakanKuisContent() {
           </div>
 
           {/* Indikator Status Simpan Draf (NFR-03) */}
-          <div className="flex items-center gap-1 text-[11px] text-slate-500 font-medium">
+          <div className="flex items-center gap-1 text-[11px] text-neutral-600 font-medium">
             {statusSimpanDraf === 'saving' && (
-              <span className="text-amber-600 flex items-center gap-1">
+              <span className="text-neutral-600 flex items-center gap-1">
                 <Save className="w-3.5 h-3.5 animate-spin" />
                 <span>Menyimpan draf...</span>
               </span>
             )}
             {statusSimpanDraf === 'saved' && (
-              <span className="text-emerald-600 flex items-center gap-1">
+              <span className="text-neutral-600 flex items-center gap-1">
                 <Check className="w-3.5 h-3.5" />
                 <span>Draf tersimpan</span>
               </span>
             )}
             {statusSimpanDraf === 'error' && (
-              <span className="text-rose-600 flex items-center gap-1">
+              <span className="text-neutral-600 flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>Gagal simpan draf</span>
               </span>
@@ -281,16 +281,16 @@ function KerjakanKuisContent() {
                 onClick={() => setIndeksAktif(idx)}
                 className={`min-w-[44px] min-h-[44px] rounded-xl text-xs font-bold flex flex-col items-center justify-center transition-all ${
                   isAktif
-                    ? 'bg-blue-600 text-white shadow-xs ring-2 ring-blue-600 ring-offset-1'
+                    ? 'bg-neutral-900 text-white shadow-xs ring-2 ring-neutral-400 ring-offset-1'
                     : terjawab
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
-                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    ? 'bg-neutral-100 text-neutral-900 border border-neutral-300'
+                    : 'bg-neutral-100 text-neutral-600 border border-neutral-300 hover:bg-neutral-100'
                 }`}
                 aria-label={`Pindah ke soal nomor ${idx + 1}`}
               >
                 <span>{idx + 1}</span>
                 {terjawab && !isAktif && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-0.5" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-neutral-200 mt-0.5" />
                 )}
               </button>
             );
@@ -299,18 +299,18 @@ function KerjakanKuisContent() {
       </div>
 
       {errorMsg && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-start gap-2">
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+        <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl text-xs text-neutral-900 flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-neutral-600 shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {/* Lembar Soal Aktif */}
       {currentSoal && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-4">
+        <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-4">
           {/* Header Butir Soal & Komponen CT */}
-          <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-            <span className="text-xs font-black text-slate-800">
+          <div className="flex items-center justify-between pb-2 border-b border-neutral-300">
+            <span className="text-xs font-black text-neutral-900">
               Soal {indeksAktif + 1} dari {totalSoal}
             </span>
             {metaCT && (
@@ -341,7 +341,7 @@ function KerjakanKuisContent() {
           type="button"
           onClick={() => setIndeksAktif((prev) => Math.max(0, prev - 1))}
           disabled={indeksAktif === 0}
-          className="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors disabled:opacity-40"
+          className="py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors disabled:opacity-40"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Sebelumnya</span>
@@ -351,7 +351,7 @@ function KerjakanKuisContent() {
           <button
             type="button"
             onClick={() => setIndeksAktif((prev) => Math.min(totalSoal - 1, prev + 1))}
-            className="py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
+            className="py-2.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
           >
             <span>Berikutnya</span>
             <ArrowRight className="w-4 h-4" />
@@ -360,7 +360,7 @@ function KerjakanKuisContent() {
           <button
             type="button"
             onClick={() => setShowPopUpP04(true)}
-            className="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
+            className="py-2.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
           >
             <Send className="w-4 h-4" />
             <span>Kirim Jawaban Kuis</span>
@@ -374,9 +374,9 @@ function KerjakanKuisContent() {
           <button
             type="button"
             onClick={() => setShowPopUpP04(true)}
-            className="w-full py-2.5 px-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
+            className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-100 border border-neutral-300 text-neutral-900 text-xs font-bold rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
           >
-            <Send className="w-4 h-4 text-slate-500" />
+            <Send className="w-4 h-4 text-neutral-600" />
             <span>Selesai & Kirimkan Kuis Sekarang ({jumlahTerjawab}/{totalSoal})</span>
           </button>
         </div>
@@ -400,9 +400,9 @@ export default function KerjakanKuisPage() {
     <Suspense
       fallback={
         <div className="max-w-md mx-auto space-y-4 pb-16 animate-pulse">
-          <div className="h-16 bg-slate-200 rounded-2xl w-full" />
-          <div className="h-20 bg-slate-200 rounded-2xl w-full" />
-          <div className="h-64 bg-slate-200 rounded-2xl w-full" />
+          <div className="h-16 bg-neutral-200 rounded-2xl w-full" />
+          <div className="h-20 bg-neutral-200 rounded-2xl w-full" />
+          <div className="h-64 bg-neutral-200 rounded-2xl w-full" />
         </div>
       }
     >

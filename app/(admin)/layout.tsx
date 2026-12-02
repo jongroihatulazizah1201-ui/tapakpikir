@@ -27,18 +27,18 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="bg-[#0B1E33] text-white shadow-sm px-4 sm:px-6 py-3">
+    <div className="min-h-screen bg-neutral-100 flex flex-col">
+      <header className="bg-neutral-900 text-white shadow-sm px-4 sm:px-6 py-3">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1E7FE0] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-neutral-900 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6 text-white" />
             </div>
             <div>
               <h1 className="font-bold text-base sm:text-lg leading-tight">
                 Panel Peneliti &amp; Validator
               </h1>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-neutral-400">
                 Tapak Pikir · Pengelolaan Riset &amp; Validasi
               </p>
             </div>
@@ -82,7 +82,7 @@ export default async function AdminLayout({
             </Link>
 
             <div className="pl-2 border-l border-white/20 flex items-center gap-2">
-              <span className="hidden md:inline text-xs font-medium text-slate-200">
+              <span className="hidden md:inline text-xs font-medium text-neutral-400">
                 {konteks.profil.nama}
               </span>
               <TombolKeluar />

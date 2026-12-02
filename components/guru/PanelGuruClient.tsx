@@ -29,20 +29,20 @@ type FilterTipe = 'semua' | 'macet' | 'dibantu' | 'belum_kuis';
 function labelStatusMisi(status: string) {
   if (status === 'selesai') {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-900">
         <CheckCircle2 className="w-3 h-3" /> Selesai
       </span>
     );
   }
   if (status === 'berlangsung') {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-[#0B1E33]">
-        <Clock className="w-3 h-3 text-[#1E7FE0]" /> Proses
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-900">
+        <Clock className="w-3 h-3 text-neutral-900" /> Proses
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600">
       Belum
     </span>
   );
@@ -195,10 +195,10 @@ export default function PanelGuruClient({
   return (
     <div className="space-y-6">
       {/* Bar Kontrol Atas: Pilih Kelas (G-01), Kontrol Sesi (G-04), Unduh Ringkasan (G-05) */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+      <section className="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-1">
-            <label htmlFor="pilih-kelas" className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+            <label htmlFor="pilih-kelas" className="text-xs font-bold uppercase tracking-wider text-neutral-600 block">
               Kelas Aktif
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -206,7 +206,7 @@ export default function PanelGuruClient({
                 id="pilih-kelas"
                 value={kelasId}
                 onChange={(e) => gantiKelas(e.target.value)}
-                className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#1E7FE0]"
+                className="min-h-[44px] px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
               >
                 {daftarKelas.length === 0 && <option value="">Belum ada kelas</option>}
                 {daftarKelas.map((k) => (
@@ -220,14 +220,14 @@ export default function PanelGuruClient({
                 type="button"
                 onClick={() => muatDataKelas(kelasId)}
                 disabled={memuat || !kelasId}
-                className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-semibold inline-flex items-center gap-1.5 disabled:opacity-50"
+                className="min-h-[44px] px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-100 hover:bg-neutral-100 text-neutral-900 text-sm font-semibold inline-flex items-center gap-1.5 disabled:opacity-50"
                 title="Muat ulang sekarang"
               >
                 <RefreshCw className={`w-4 h-4 ${memuat ? 'animate-spin' : ''}`} />
                 <span>Muat Ulang</span>
               </button>
               {terakhirMuat && (
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-neutral-600">
                   Pembaruan otomatis 30d · Terakhir: {terakhirMuat}
                 </span>
               )}
@@ -244,8 +244,8 @@ export default function PanelGuruClient({
                 data-testid="toggle-sesi-belajar"
                 className={`min-h-[44px] px-4 py-2 rounded-xl font-bold text-sm inline-flex items-center gap-2 transition-colors ${
                   kelasAktif.sesi_terbuka
-                    ? 'bg-[#B9E831] text-[#0B1E33] hover:opacity-90 border border-lime-500'
-                    : 'bg-slate-200 text-slate-800 hover:bg-slate-300 border border-slate-300'
+                    ? 'bg-neutral-900 text-neutral-900 hover:opacity-90 border border-neutral-300'
+                    : 'bg-neutral-200 text-neutral-900 hover:bg-neutral-200 border border-neutral-300'
                 }`}
               >
                 {kelasAktif.sesi_terbuka ? (
@@ -267,7 +267,7 @@ export default function PanelGuruClient({
               type="button"
               onClick={unduhRingkasan}
               disabled={!kelasId || statusUnduh === 'mengunduh'}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#1E7FE0] hover:bg-[#196ec4] text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>
@@ -282,7 +282,7 @@ export default function PanelGuruClient({
         </div>
 
         {pesanGalat && (
-          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium">
+          <div className="p-3 rounded-xl bg-neutral-100 border border-neutral-300 text-neutral-900 text-sm font-medium">
             {pesanGalat}
           </div>
         )}
@@ -290,46 +290,46 @@ export default function PanelGuruClient({
 
       {/* Kartu Ringkas Statistik Kelas */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+        <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-neutral-600 text-xs font-bold uppercase">
             <span>Total Siswa</span>
-            <Users className="w-4 h-4 text-[#1E7FE0]" />
+            <Users className="w-4 h-4 text-neutral-900" />
           </div>
-          <div className="text-2xl font-extrabold text-[#0B1E33] mt-1">{daftarSiswa.length}</div>
+          <div className="text-2xl font-extrabold text-neutral-900 mt-1">{daftarSiswa.length}</div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+        <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-neutral-600 text-xs font-bold uppercase">
             <span>Siswa Macet</span>
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+            <AlertTriangle className="w-4 h-4 text-neutral-600" />
           </div>
-          <div className="text-2xl font-extrabold text-amber-700 mt-1">{jumlahMacet}</div>
-          <div className="text-[11px] text-slate-500">Salah ≥ 3 di aktivitas aktif</div>
+          <div className="text-2xl font-extrabold text-neutral-900 mt-1">{jumlahMacet}</div>
+          <div className="text-[11px] text-neutral-600">Salah ≥ 3 di aktivitas aktif</div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+        <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-neutral-600 text-xs font-bold uppercase">
             <span>Selesai Kuis</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-neutral-600" />
           </div>
-          <div className="text-2xl font-extrabold text-emerald-700 mt-1">
+          <div className="text-2xl font-extrabold text-neutral-900 mt-1">
             {jumlahSelesaiKuis}
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+        <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs">
+          <div className="flex items-center justify-between text-neutral-600 text-xs font-bold uppercase">
             <span>Total Petunjuk</span>
-            <HelpCircle className="w-4 h-4 text-purple-600" />
+            <HelpCircle className="w-4 h-4 text-neutral-600" />
           </div>
-          <div className="text-2xl font-extrabold text-[#0B1E33] mt-1">
+          <div className="text-2xl font-extrabold text-neutral-900 mt-1">
             {daftarSiswa.reduce((acc, s) => acc + s.total_petunjuk, 0)}
           </div>
         </div>
       </section>
 
       {/* Filter & Pencarian G-01 */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+      <section className="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {(
@@ -346,8 +346,8 @@ export default function PanelGuruClient({
                 onClick={() => setFilter(kode)}
                 className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
                   filter === kode
-                    ? 'bg-[#0B1E33] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-neutral-900 text-white'
+                    : 'bg-neutral-100 text-neutral-900 hover:bg-neutral-200'
                 }`}
               >
                 {label}
@@ -356,13 +356,13 @@ export default function PanelGuruClient({
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={cari}
               onChange={(e) => setCari(e.target.value)}
               placeholder="Cari nama / username..."
-              className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E7FE0]"
+              className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
             />
           </div>
         </div>
@@ -371,7 +371,7 @@ export default function PanelGuruClient({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr className="border-b border-neutral-300 text-xs uppercase text-neutral-600">
                 <th className="py-3 pr-3">Siswa</th>
                 <th className="py-3 px-2">Misi 1</th>
                 <th className="py-3 px-2">Misi 2</th>
@@ -386,49 +386,49 @@ export default function PanelGuruClient({
             <tbody className="divide-y divide-slate-100">
               {siswaTersaring.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-8 text-center text-slate-500">
+                  <td colSpan={9} className="py-8 text-center text-neutral-600">
                     Tidak ada siswa yang sesuai dengan filter.
                   </td>
                 </tr>
               ) : (
                 siswaTersaring.map((s) => (
-                  <tr key={s.siswa_id} className="hover:bg-slate-50/80">
+                  <tr key={s.siswa_id} className="hover:bg-neutral-100">
                     <td className="py-3 pr-3">
-                      <div className="font-bold text-slate-900 flex items-center gap-2">
+                      <div className="font-bold text-neutral-900 flex items-center gap-2">
                         <span>{s.nama}</span>
                         {s.macet && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-neutral-100 text-neutral-900 border border-neutral-300">
                             <AlertTriangle className="w-3 h-3" /> Macet
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-500">@{s.username}</div>
+                      <div className="text-xs text-neutral-600">@{s.username}</div>
                     </td>
                     <td className="py-3 px-2">{labelStatusMisi(s.misi1_status)}</td>
                     <td className="py-3 px-2">{labelStatusMisi(s.misi2_status)}</td>
                     <td className="py-3 px-2">{labelStatusMisi(s.misi3_status)}</td>
-                    <td className="py-3 px-2 text-center font-bold text-[#0B1E33]">
+                    <td className="py-3 px-2 text-center font-bold text-neutral-900">
                       {s.nilai_kuis_resmi !== null ? s.nilai_kuis_resmi : '-'}
                     </td>
                     <td className="py-3 px-2 text-center">
-                      <span className="font-semibold text-slate-800">{s.total_petunjuk}</span>
-                      <span className="block text-[10px] text-slate-500">
+                      <span className="font-semibold text-neutral-900">{s.total_petunjuk}</span>
+                      <span className="block text-[10px] text-neutral-600">
                         T1:{s.petunjuk_t1} T2:{s.petunjuk_t2} T3:{s.petunjuk_t3}
                       </span>
                     </td>
-                    <td className="py-3 px-2 text-center font-semibold text-slate-800">
+                    <td className="py-3 px-2 text-center font-semibold text-neutral-900">
                       {s.jumlah_dibantu}
                     </td>
                     <td className="py-3 px-2 text-center">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
-                        <BookOpen className="w-3.5 h-3.5 text-[#1E7FE0]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-900">
+                        <BookOpen className="w-3.5 h-3.5 text-neutral-900" />
                         {s.materi_dibaca}/{s.materi_total}
                       </span>
                     </td>
                     <td className="py-3 pl-2 text-right">
                       <Link
                         href={`/guru/siswa/${s.siswa_id}`}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-[#1E7FE0] hover:text-white text-slate-800 text-xs font-bold inline-flex items-center gap-1 transition-colors"
+                        className="min-h-[44px] px-3 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-900 hover:text-white text-neutral-900 text-xs font-bold inline-flex items-center gap-1 transition-colors"
                       >
                         <span>Detail</span>
                         <ExternalLink className="w-3.5 h-3.5" />

@@ -38,18 +38,18 @@ export function SimulasiPilih({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-xs text-slate-500 font-medium leading-relaxed">
+        <p className="text-xs text-neutral-600 font-medium leading-relaxed">
           {instruksi}
         </p>
       )}
 
       {/* Embed Simulasi Fisika SVG Gaya-Luas-Tekanan */}
-      <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xs">
+      <div className="rounded-2xl overflow-hidden border border-neutral-300 shadow-xs">
         <SimulasiGayaLuas />
       </div>
 
       {pertanyaan && (
-        <h3 className="text-sm font-bold text-slate-900 leading-snug pt-2">
+        <h3 className="text-sm font-bold text-neutral-900 leading-snug pt-2">
           {pertanyaan}
         </h3>
       )}
@@ -68,16 +68,16 @@ export function SimulasiPilih({
               onClick={() => handleSelect(op.id)}
               className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all min-h-[48px] flex items-start justify-between gap-3 ${
                 isSelected
-                  ? 'bg-blue-50/80 border-[#1E7FE0] text-blue-950 font-bold shadow-xs'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 font-medium'
+                  ? 'bg-neutral-100 border-neutral-300 text-neutral-900 font-bold shadow-xs'
+                  : 'bg-white border-neutral-300 text-neutral-900 hover:bg-neutral-100 font-medium'
               } ${disabled ? 'cursor-default' : 'active:scale-[0.99]'}`}
             >
               <div className="flex items-start gap-2.5">
                 <span
                   className={`w-5 h-5 rounded-full border text-[11px] flex items-center justify-center font-bold flex-shrink-0 mt-0.5 ${
                     isSelected
-                      ? 'bg-[#1E7FE0] text-white border-[#1E7FE0]'
-                      : 'border-slate-300 text-slate-500 bg-white'
+                      ? 'bg-neutral-900 text-white border-neutral-300'
+                      : 'border-neutral-300 text-neutral-600 bg-white'
                   }`}
                 >
                   {String.fromCharCode(65 + idx)}
