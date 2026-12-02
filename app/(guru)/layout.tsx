@@ -21,18 +21,18 @@ export default async function GuruLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="bg-[#0B1E33] text-white shadow-sm px-4 sm:px-6 py-3">
+    <div className="min-h-screen bg-neutral-100 flex flex-col">
+      <header className="bg-neutral-900 text-white shadow-sm px-4 sm:px-6 py-3">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1E7FE0] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-neutral-900 flex items-center justify-center shrink-0">
               <GraduationCap className="w-6 h-6 text-white" />
             </div>
             <div>
               <h1 className="font-bold text-base sm:text-lg leading-tight">
                 Panel Guru — Tapak Pikir
               </h1>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-neutral-400">
                 Pemantauan Kelas IX · SMPN 24 Semarang
               </p>
             </div>
@@ -56,14 +56,14 @@ export default async function GuruLayout({
             {profil.peran === 'peneliti_validator' && (
               <Link
                 href="/admin"
-                className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-semibold bg-[#B9E831] text-[#0B1E33] hover:opacity-90 inline-flex items-center gap-1.5"
+                className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-semibold bg-neutral-900 text-neutral-900 hover:opacity-90 inline-flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Panel Admin</span>
               </Link>
             )}
             <div className="pl-2 border-l border-white/20 flex items-center gap-2">
-              <span className="hidden sm:inline text-xs font-medium text-slate-200">
+              <span className="hidden sm:inline text-xs font-medium text-neutral-400">
                 {profil.nama}
               </span>
               <TombolKeluar />

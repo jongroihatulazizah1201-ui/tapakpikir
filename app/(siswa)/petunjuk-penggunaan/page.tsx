@@ -11,7 +11,7 @@ const SLIDES = [
     judul: '1. Pembelajaran Berbasis Masalah (PBL)',
     subjudul: 'Memecahkan Masalah Nyata Tekanan Zat Padat',
     icon: Target,
-    warna: 'bg-primary/10 text-primary',
+    warna: 'bg-neutral-100 text-neutral-900',
     poin: [
       {
         judul: 'Tiga Misi Kontekstual',
@@ -28,7 +28,7 @@ const SLIDES = [
     judul: '2. Lima Fase Berpikir Komputasional (CT)',
     subjudul: 'Melatih 5 Keterampilan Logis Pemecahan Masalah',
     icon: Cpu,
-    warna: 'bg-secondary/10 text-secondary',
+    warna: 'bg-neutral-100 text-neutral-900',
     poin: [
       {
         judul: 'Fase 1: Dekomposisi',
@@ -120,13 +120,13 @@ export default function PetunjukPenggunaanPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Header Orientasi */}
-      <div className="bg-surface rounded-xl p-5 sm:p-6 border border-border shadow-elevation-1 flex items-center justify-between">
+      <div className="bg-white rounded-xl p-5 sm:p-6 border border-border flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${current.warna}`}>
             <current.icon className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-xs font-bold text-primary uppercase tracking-wider">
+            <span className="text-xs font-bold text-neutral-900 uppercase tracking-wider">
               Layar {slideAktif + 1} dari {SLIDES.length}
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-text-primary leading-tight mt-0.5">
@@ -137,7 +137,7 @@ export default function PetunjukPenggunaanPage() {
       </div>
 
       {/* Konten Slide */}
-      <div className="bg-surface rounded-xl p-6 border border-border shadow-elevation-1 space-y-5">
+      <div className="bg-white rounded-xl p-6 border border-border space-y-5">
         <h3 className="text-sm font-semibold text-text-secondary border-b border-border pb-2">
           {current.subjudul}
         </h3>
@@ -158,7 +158,7 @@ export default function PetunjukPenggunaanPage() {
               key={i}
               onClick={() => setSlideAktif(i)}
               className={`h-2 rounded-full transition-all ${
-                i === slideAktif ? 'w-8 bg-primary' : 'w-2 bg-neutral-300'
+                i === slideAktif ? 'w-8 bg-neutral-900' : 'w-2 bg-neutral-300'
               }`}
               aria-label={`Layar ${i + 1}`}
             />
@@ -167,7 +167,7 @@ export default function PetunjukPenggunaanPage() {
       </div>
 
       {/* Navigasi Footer */}
-      <div className="flex items-center justify-between gap-3 p-4 bg-surface rounded-xl border border-border shadow-elevation-1">
+      <div className="flex items-center justify-between gap-3 p-4 bg-white rounded-xl border border-border">
         <button
           onClick={() => setSlideAktif((prev) => Math.max(0, prev - 1))}
           disabled={slideAktif === 0}
@@ -185,7 +185,7 @@ export default function PetunjukPenggunaanPage() {
           <button
             onClick={handleSelesai}
             disabled={loading}
-            className="px-6 py-2.5 bg-primary hover:bg-primary-dark text-primary-contrast font-bold text-sm rounded-lg flex items-center gap-2 min-h-[44px] shadow-elevation-1 transition-all"
+            className="px-6 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-sm rounded-lg flex items-center gap-2 min-h-[44px] transition-all"
           >
             <CheckCircle2 className="w-4 h-4" />
             {loading ? 'Menyimpan...' : 'Mulai Menjelajahi Beranda'}
@@ -193,7 +193,7 @@ export default function PetunjukPenggunaanPage() {
         ) : (
           <button
             onClick={() => setSlideAktif((prev) => Math.min(SLIDES.length - 1, prev + 1))}
-            className="px-6 py-2.5 bg-primary hover:bg-primary-dark text-primary-contrast font-bold text-sm rounded-lg flex items-center gap-1.5 min-h-[44px] shadow-elevation-1 transition-all"
+            className="px-6 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-sm rounded-lg flex items-center gap-1.5 min-h-[44px] transition-all"
           >
             Lanjut
             <ChevronRight className="w-4 h-4" />

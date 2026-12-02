@@ -16,7 +16,7 @@ const SLIDES = [
     judul: 'Belajar Berbasis Masalah (PBL)',
     subjudul: 'Memecahkan Masalah Nyata Tekanan Zat Padat',
     icon: Target,
-    warna: 'bg-primary/10 text-primary',
+    warna: 'bg-neutral-100 text-neutral-900',
     konten: [
       'Di Tapak Pikir, kamu tidak sekadar menghafal rumus, melainkan berperan sebagai pemecah masalah nyata.',
       'Kamu akan menyelesaikan 3 misi kontekstual: menyelamatkan sepatu dari amblasnya tanah lumpur, merancang papan seluncur salju/pasir, hingga mengevaluasi kekuatan fondasi bangunan.',
@@ -28,7 +28,7 @@ const SLIDES = [
     judul: '5 Fase Berpikir Komputasional (CT)',
     subjudul: 'Melatih Pola Pikir Saintifik dan Terstruktur',
     icon: Cpu,
-    warna: 'bg-secondary/10 text-secondary',
+    warna: 'bg-neutral-100 text-neutral-900',
     konten: [
       'Setiap misi dirancang melalui 5 fase PBL yang melatih 5 keterampilan Computational Thinking:',
       '1. Fase 1 (Dekomposisi): Memilah masalah besar menjadi sub-pertanyaan yang terfokus.',
@@ -93,15 +93,15 @@ export default function ModalOrientasi({ isOpen, onClose, onSelesai }: ModalOrie
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
-      <div className="bg-surface rounded-xl shadow-elevation-5 max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-xl max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header Modal */}
-        <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between relative bg-gradient-to-r from-surface via-surface to-primary/5">
+        <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between relative bg-neutral-100">
           <div className="flex items-center gap-3 relative z-10">
             <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${current.warna}`}>
               <current.icon className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              <span className="text-xs font-semibold text-neutral-900 uppercase tracking-wider">
                 Layar {slideAktif + 1} dari {SLIDES.length}
               </span>
               <h2 className="text-base sm:text-lg font-bold text-text-primary leading-tight">
@@ -144,7 +144,7 @@ export default function ModalOrientasi({ isOpen, onClose, onSelesai }: ModalOrie
               key={i}
               onClick={() => setSlideAktif(i)}
               className={`h-2 rounded-full transition-all ${
-                i === slideAktif ? 'w-6 bg-primary' : 'w-2 bg-neutral-300'
+                i === slideAktif ? 'w-6 bg-neutral-900' : 'w-2 bg-neutral-300'
               }`}
               aria-label={`Ke layar ${i + 1}`}
             />
@@ -170,7 +170,7 @@ export default function ModalOrientasi({ isOpen, onClose, onSelesai }: ModalOrie
             <button
               onClick={handleSelesai}
               disabled={loading}
-              className="px-5 py-2.5 bg-primary hover:bg-primary-dark text-primary-contrast text-sm font-semibold rounded-lg flex items-center gap-2 min-h-[44px] shadow-elevation-1 transition-all"
+              className="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold rounded-lg flex items-center gap-2 min-h-[44px] transition-all"
             >
               <CheckCircle2 className="w-4 h-4" />
               {loading ? 'Menyimpan...' : 'Mulai Belajar Sekarang'}
@@ -178,7 +178,7 @@ export default function ModalOrientasi({ isOpen, onClose, onSelesai }: ModalOrie
           ) : (
             <button
               onClick={() => setSlideAktif((prev) => Math.min(SLIDES.length - 1, prev + 1))}
-              className="px-5 py-2.5 bg-primary hover:bg-primary-dark text-primary-contrast text-sm font-semibold rounded-lg flex items-center gap-1.5 min-h-[44px] shadow-elevation-1 transition-all"
+              className="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold rounded-lg flex items-center gap-1.5 min-h-[44px] transition-all"
             >
               Lanjut
               <ChevronRight className="w-4 h-4" />

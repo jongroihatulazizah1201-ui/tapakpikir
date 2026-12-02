@@ -1,23 +1,7 @@
 import type { Metadata } from 'next';
-import { Baloo_2, Nunito } from 'next/font/google';
 import './globals.css';
-import { cn } from '@/lib/utils';
 import { ambilKonteks } from '@/lib/konteks';
 import BannerModeValidasi from '@/components/BannerModeValidasi';
-
-const baloo2 = Baloo_2({
-  weight: ['700', '800'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-display',
-});
-
-const nunito = Nunito({
-  weight: ['600', '700', '800'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-body',
-});
 
 export const metadata: Metadata = {
   title: 'Tapak Pikir — Belajar Tekanan Zat Padat Berbasis PBL & CT',
@@ -46,8 +30,8 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="id" className={cn(baloo2.variable, nunito.variable)}>
-      <body className="min-h-screen font-body bg-bg text-ink antialiased">
+    <html lang="id">
+      <body className="min-h-screen bg-white text-black antialiased">
         <BannerModeValidasi aktif={modeValidasiAktif} peran={peranAktif} />
         {children}
       </body>

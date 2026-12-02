@@ -50,19 +50,19 @@ export function SortirKolom({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-xs text-slate-500 font-medium leading-relaxed">
+        <p className="text-xs text-neutral-600 font-medium leading-relaxed">
           {instruksi}
         </p>
       )}
 
       {/* Rangkuman Kolom Target */}
-      <div className="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center">
+      <div className="grid grid-cols-3 gap-2 bg-neutral-100 p-2.5 rounded-xl border border-neutral-300 text-center">
         {kolom.map((k) => (
-          <div key={k.id} className="bg-white p-2 rounded-lg border border-slate-100 shadow-2xs">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block truncate">
+          <div key={k.id} className="bg-white p-2 rounded-lg border border-neutral-300 shadow-2xs">
+            <span className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block truncate">
               {k.label}
             </span>
-            <span className="text-sm font-extrabold text-[#1E7FE0]">
+            <span className="text-sm font-extrabold text-neutral-900">
               {hitungPerKolom[k.id] || 0} Butir
             </span>
           </div>
@@ -80,12 +80,12 @@ export function SortirKolom({
               key={b.id}
               className={`p-3.5 rounded-xl border transition-all bg-white space-y-2.5 ${
                 kolomSekarang
-                  ? 'border-slate-300 shadow-2xs'
-                  : 'border-amber-300 bg-amber-50/30'
+                  ? 'border-neutral-300 shadow-2xs'
+                  : 'border-neutral-300 bg-neutral-100'
               }`}
             >
               <div className="flex items-start justify-between gap-2.5">
-                <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                <p className="text-xs sm:text-sm font-semibold text-neutral-900 leading-relaxed">
                   {b.teks}
                 </p>
 
@@ -98,7 +98,7 @@ export function SortirKolom({
 
               {/* Selector Kolom (Touch Target >= 44px) */}
               <div className="space-y-1">
-                <span className="text-[11px] font-medium text-slate-400 block">
+                <span className="text-[11px] font-medium text-neutral-400 block">
                   Pilih Kolom:
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -112,8 +112,8 @@ export function SortirKolom({
                         onClick={() => handlePindahKolom(b.id, k.id)}
                         className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all min-h-[44px] flex items-center justify-center text-center ${
                           isAktif
-                            ? 'bg-[#1E7FE0] text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-neutral-900 text-white shadow-xs'
+                            : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
                         } ${disabled ? 'cursor-default' : 'active:scale-95'}`}
                       >
                         {k.label}

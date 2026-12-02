@@ -121,7 +121,7 @@ export function RendererAktivitas({
 
     default:
       return (
-        <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 text-amber-800 text-xs">
+        <div className="p-4 bg-neutral-100 rounded-xl border border-neutral-300 text-neutral-900 text-xs">
           Tipe interaksi <span className="font-mono font-bold">{jenis}</span> belum dikenali.
         </div>
       );

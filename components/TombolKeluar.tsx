@@ -26,7 +26,7 @@ export default function TombolKeluar() {
       disabled={isLoading}
       aria-label="Keluar dari akun"
       title="Keluar dari akun"
-      className="min-h-[48px] min-w-[48px] px-3 rounded-pill bg-surface border-2 border-secondary text-secondary shadow-btn-tertiary tp-pressable tp-focus-ring inline-flex items-center justify-center gap-1.5 text-[14px] font-extrabold disabled:opacity-50"
+      className="min-h-[48px] min-w-[48px] px-3 rounded-full bg-white border-2 border-neutral-300 text-neutral-900 inline-flex items-center justify-center gap-1.5 text-[14px] font-extrabold disabled:opacity-50"
     >
       <LogOut className="w-5 h-5" aria-hidden="true" />
       <span className="hidden sm:inline">Keluar</span>

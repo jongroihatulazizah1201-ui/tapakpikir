@@ -31,7 +31,7 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Navigasi Utama"
-      className="fixed bottom-0 left-0 right-0 z-50 w-full bg-surface border-t-2 border-secondary"
+      className="fixed bottom-0 left-0 right-0 z-50 w-full bg-white border-t-2 border-neutral-300"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}
@@ -49,10 +49,10 @@ export default function BottomNav() {
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex flex-col items-center justify-center flex-1 min-h-[48px] py-1.5 px-2 rounded-pill transition-colors select-none tp-focus-ring border-2',
+                'flex flex-col items-center justify-center flex-1 min-h-[48px] py-1.5 px-2 rounded-full transition-colors select-none border-2',
                 isActive
-                  ? 'bg-accent-soft border-secondary text-secondary font-extrabold'
-                  : 'border-transparent text-ink-muted hover:text-ink font-bold'
+                  ? 'bg-neutral-100 border-neutral-300 text-neutral-900 font-extrabold'
+                  : 'border-transparent text-neutral-600 hover:text-neutral-900 font-bold'
               )}
             >
               <Icon className="w-5 h-5 mb-0.5 shrink-0" aria-hidden="true" />

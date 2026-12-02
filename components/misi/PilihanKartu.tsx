@@ -55,13 +55,13 @@ export function PilihanKartu({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-[16px] leading-[24px] text-ink-muted font-semibold">
+        <p className="text-[16px] leading-[24px] text-neutral-600 font-semibold">
           {instruksi}
         </p>
       )}
 
       {pertanyaan && (
-        <h3 className="font-body text-[18px] leading-[28px] font-semibold text-ink">
+        <h3 className="text-[18px] leading-[28px] font-semibold text-neutral-900">
           {pertanyaan}
         </h3>
       )}
@@ -94,21 +94,21 @@ export function PilihanKartu({
               disabled={disabled}
               onClick={() => handleSelect(op.id)}
               className={cn(
-                'w-full text-left p-4 rounded-[16px] min-h-[60px] flex items-center justify-between gap-3 tp-pressable tp-focus-ring shadow-option transition-all',
-                status === 'biasa' && 'bg-surface border-2 border-secondary',
-                status === 'dipilih' && 'bg-accent-soft border-[3px] border-secondary',
-                status === 'benar' && 'bg-accent-soft border-[3px] border-secondary',
-                status === 'belum_tepat' && 'bg-primary-soft border-[3px] border-primary'
+                'w-full text-left p-4 rounded-[16px] min-h-[60px] flex items-center justify-between gap-3 transition-all',
+                status === 'biasa' && 'bg-white border-2 border-neutral-300',
+                status === 'dipilih' && 'bg-neutral-100 border-2 border-neutral-300',
+                status === 'benar' && 'bg-neutral-100 border-2 border-neutral-300',
+                status === 'belum_tepat' && 'bg-neutral-100 border-2 border-neutral-900'
               )}
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <span
                   className={cn(
-                    'w-9 h-9 rounded-full flex items-center justify-center font-display text-[18px] font-extrabold shrink-0 border-2',
-                    status === 'biasa' && 'bg-surface border-secondary text-secondary',
+                    'w-9 h-9 rounded-full flex items-center justify-center text-[18px] font-extrabold shrink-0 border-2',
+                    status === 'biasa' && 'bg-white border-neutral-300 text-neutral-900',
                     (status === 'dipilih' || status === 'benar') &&
-                      'bg-secondary border-secondary text-bg',
-                    status === 'belum_tepat' && 'bg-primary border-secondary text-white'
+                      'bg-neutral-900 border-neutral-300 text-white',
+                    status === 'belum_tepat' && 'bg-neutral-900 border-neutral-300 text-white'
                   )}
                   aria-hidden="true"
                 >
@@ -121,23 +121,23 @@ export function PilihanKartu({
                   )}
                 </span>
 
-                <span className="text-[16px] leading-[24px] font-bold text-ink">
+                <span className="text-[16px] leading-[24px] font-bold text-neutral-900">
                   {op.teks}
                 </span>
               </div>
 
               {status === 'dipilih' && (
-                <span className="shrink-0 text-[14px] font-extrabold text-secondary px-2.5 py-0.5 rounded-pill bg-surface border-2 border-secondary">
+                <span className="shrink-0 text-[14px] font-extrabold text-neutral-900 px-2.5 py-0.5 rounded-full bg-white border-2 border-neutral-300">
                   Dipilih
                 </span>
               )}
               {status === 'benar' && (
-                <span className="shrink-0 text-[14px] font-extrabold text-secondary px-2.5 py-0.5 rounded-pill bg-surface border-2 border-secondary">
+                <span className="shrink-0 text-[14px] font-extrabold text-neutral-900 px-2.5 py-0.5 rounded-full bg-white border-2 border-neutral-300">
                   Benar!
                 </span>
               )}
               {status === 'belum_tepat' && (
-                <span className="shrink-0 text-[14px] font-extrabold text-ink px-2.5 py-0.5 rounded-pill bg-surface border-2 border-primary">
+                <span className="shrink-0 text-[14px] font-extrabold text-neutral-900 px-2.5 py-0.5 rounded-full bg-white border-2 border-neutral-900">
                   Belum tepat
                 </span>
               )}
