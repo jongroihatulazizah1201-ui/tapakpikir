@@ -23,12 +23,12 @@ export function PenandaItem({
   if (tepat) {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-300 rounded-sm text-[14px] ${
+        className={`inline-flex items-center gap-1.5 font-extrabold text-foreground bg-muted border-2 border-border rounded-sm text-[14px] ${
           isSmall ? 'px-2 py-0.5' : 'px-2.5 py-1'
         }`}
         aria-label={labelTepat}
       >
-        <CheckCircle2 className="w-4 h-4 text-neutral-900 stroke-[2.5]" aria-hidden="true" />
+        <CheckCircle2 className="w-4 h-4 text-foreground stroke-[2.5]" aria-hidden="true" />
         <span>{labelTepat}</span>
       </span>
     );
@@ -36,12 +36,12 @@ export function PenandaItem({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-900 rounded-sm text-[14px] ${
+      className={`inline-flex items-center gap-1.5 font-extrabold text-foreground bg-muted border-2 border-primary rounded-sm text-[14px] ${
         isSmall ? 'px-2 py-0.5' : 'px-2.5 py-1'
       }`}
       aria-label={labelKeliru}
     >
-      <AlertCircle className="w-4 h-4 text-neutral-900 stroke-[2.5]" aria-hidden="true" />
+      <AlertCircle className="w-4 h-4 text-foreground stroke-[2.5]" aria-hidden="true" />
       <span>{labelKeliru}</span>
     </span>
   );

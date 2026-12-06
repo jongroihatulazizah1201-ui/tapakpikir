@@ -21,25 +21,26 @@ export function TpInput({
 }: TpInputProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-neutral-900">
+      <label htmlFor={id} className="block text-sm font-medium text-foreground">
         {label}
       </label>
       <input
         id={id}
         className={cn(
-          'w-full min-h-[44px] px-3 rounded border border-neutral-300 bg-white text-sm text-neutral-900',
+          'w-full min-h-[44px] px-3 rounded-md border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring',
+          error && 'border-destructive focus-visible:ring-destructive/30',
           className
         )}
         {...props}
       />
       {error && (
-        <p role="alert" className="flex items-center gap-1.5 text-sm text-neutral-900">
+        <p role="alert" className="flex items-center gap-1.5 text-sm text-destructive">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </p>
       )}
       {!error && helperText && (
-        <p className="text-xs text-neutral-600">{helperText}</p>
+        <p className="text-xs text-muted-foreground">{helperText}</p>
       )}
     </div>
   );
@@ -60,7 +61,7 @@ export function TpCard({
   if (variant === 'hero') {
     return (
       <div
-        className={cn('bg-neutral-100 text-neutral-900 border border-neutral-300 rounded p-4', className)}
+        className={cn('bg-secondary text-secondary-foreground border border-border rounded-lg p-4', className)}
         {...props}
       >
         {children}
@@ -71,11 +72,11 @@ export function TpCard({
   if (variant === 'info') {
     return (
       <div
-        className={cn('bg-neutral-50 text-neutral-900 border border-neutral-300 rounded p-4 flex items-start gap-3', className)}
+        className={cn('bg-muted/50 text-foreground border border-border rounded-lg p-4 flex items-start gap-3', className)}
         {...props}
       >
         {icon && (
-          <div className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full border border-border bg-background flex items-center justify-center shrink-0">
             {icon}
           </div>
         )}
@@ -86,7 +87,7 @@ export function TpCard({
 
   return (
     <div
-      className={cn('bg-white text-neutral-900 border border-neutral-300 rounded p-4', className)}
+      className={cn('bg-card text-card-foreground border border-border rounded-lg p-4', className)}
       {...props}
     >
       {children}
@@ -108,10 +109,10 @@ export function TpChip({
     <button
       type="button"
       className={cn(
-        'min-h-[40px] px-3 py-1.5 rounded border text-sm font-medium inline-flex items-center justify-center gap-1.5',
+        'min-h-[40px] px-3 py-1.5 rounded-md border text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors',
         aktif
-          ? 'bg-neutral-900 text-white border-neutral-900'
-          : 'bg-white text-neutral-900 border-neutral-300',
+          ? 'bg-primary text-primary-foreground border-primary'
+          : 'bg-background text-foreground border-border hover:bg-muted',
         className
       )}
       {...props}
@@ -141,11 +142,11 @@ export function TpProgressBar({
         aria-valuenow={persen}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="w-full h-3 bg-neutral-200 border border-neutral-300 rounded overflow-hidden"
+        className="w-full h-3 bg-muted border border-border rounded-md overflow-hidden"
       >
-        <div className="h-full bg-neutral-700" style={{ width: `${persen}%` }} />
+        <div className="h-full bg-primary transition-all" style={{ width: `${persen}%` }} />
       </div>
-      {keterangan && <p className="text-xs text-neutral-600">{keterangan}</p>}
+      {keterangan && <p className="text-xs text-muted-foreground">{keterangan}</p>}
     </div>
   );
 }
@@ -164,14 +165,14 @@ export function TpStepper({ steps }: { steps: StepItem[] }) {
           <div
             className={cn(
               'w-8 h-8 rounded-full flex items-center justify-center border text-sm font-medium',
-              step.status === 'selesai' && 'bg-neutral-900 text-white border-neutral-900',
-              step.status === 'sedang' && 'bg-neutral-200 text-neutral-900 border-neutral-900',
-              step.status === 'belum' && 'bg-white text-neutral-500 border-neutral-300'
+              step.status === 'selesai' && 'bg-primary text-primary-foreground border-primary',
+              step.status === 'sedang' && 'bg-secondary text-secondary-foreground border-primary',
+              step.status === 'belum' && 'bg-background text-muted-foreground border-border'
             )}
           >
             {step.status === 'selesai' ? <Check className="w-4 h-4" aria-hidden="true" /> : step.nomor}
           </div>
-          <span className="text-xs text-neutral-700">{step.label}</span>
+          <span className="text-xs text-muted-foreground">{step.label}</span>
         </li>
       ))}
     </ol>
@@ -180,7 +181,7 @@ export function TpStepper({ steps }: { steps: StepItem[] }) {
 
 export function StreakChip({ hari }: { hari: number }) {
   return (
-    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-neutral-300 bg-neutral-50 text-xs font-medium text-neutral-900">
+    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-border bg-secondary text-xs font-medium text-secondary-foreground">
       <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>{hari} hari beruntun</span>
     </div>
@@ -189,7 +190,7 @@ export function StreakChip({ hari }: { hari: number }) {
 
 export function XPChip({ xp }: { xp: number }) {
   return (
-    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-neutral-300 bg-neutral-50 text-xs font-medium text-neutral-900">
+    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-border bg-secondary text-xs font-medium text-secondary-foreground">
       <Star className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>{xp} XP</span>
     </div>
@@ -209,8 +210,8 @@ export function TpBadge({
         className={cn(
           'w-16 h-16 rounded-full flex items-center justify-center border',
           terbuka
-            ? 'bg-neutral-900 border-neutral-900 text-white'
-            : 'bg-neutral-100 border-neutral-300 text-neutral-400'
+            ? 'bg-primary border-primary text-primary-foreground'
+            : 'bg-muted border-border text-muted-foreground'
         )}
       >
         {terbuka ? (
@@ -219,7 +220,7 @@ export function TpBadge({
           <Lock className="w-6 h-6" aria-hidden="true" />
         )}
       </div>
-      <span className="text-xs font-medium text-neutral-800">
+      <span className="text-xs font-medium text-foreground">
         {terbuka ? nama : `${nama} (terkunci)`}
       </span>
     </div>

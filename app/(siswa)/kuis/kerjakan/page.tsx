@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import { RendererAktivitas } from '@/components/misi/RendererAktivitas';
 import PopUpP04KonfirmasiKuis from '@/components/PopUpP04KonfirmasiKuis';
+import { useDeteksiKeluarLayar } from '@/hooks/useDeteksiKeluarLayar';
+import { BannerIntegritas } from '@/components/BannerIntegritas';
 
 interface SoalItem {
   id: string;
@@ -30,11 +32,11 @@ interface SoalItem {
 }
 
 const NAMA_CT: Record<string, { label: string; icon: any; color: string }> = {
-  dekomposisi: { label: 'Dekomposisi', icon: Layers, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
-  abstraksi: { label: 'Abstraksi', icon: Cpu, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
-  pengenalan_pola: { label: 'Pengenalan Pola', icon: Search, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
-  desain_algoritma: { label: 'Desain Algoritma', icon: Workflow, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
-  debugging: { label: 'Debugging', icon: Bug, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' },
+  dekomposisi: { label: 'Dekomposisi', icon: Layers, color: 'text-muted-foreground bg-muted border-border' },
+  abstraksi: { label: 'Abstraksi', icon: Cpu, color: 'text-muted-foreground bg-muted border-border' },
+  pengenalan_pola: { label: 'Pengenalan Pola', icon: Search, color: 'text-muted-foreground bg-muted border-border' },
+  desain_algoritma: { label: 'Desain Algoritma', icon: Workflow, color: 'text-muted-foreground bg-muted border-border' },
+  debugging: { label: 'Debugging', icon: Bug, color: 'text-muted-foreground bg-muted border-border' },
 };
 
 function KerjakanKuisContent() {
@@ -58,6 +60,12 @@ function KerjakanKuisContent() {
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const jawabanMapRef = useRef<Record<string, any>>({});
   jawabanMapRef.current = jawabanMap;
+
+  const { peringatan: peringatanKeluar, tutupPeringatan } = useDeteksiKeluarLayar({
+    aktif: !loading && !submitting && Boolean(percobaanId) && soalList.length > 0,
+    tipe: 'kuis',
+    targetId: percobaanId,
+  });
 
   // 1. Inisialisasi Kuis (Mulai atau Ambil Percobaan Aktif)
   useEffect(() => {
@@ -192,9 +200,9 @@ function KerjakanKuisContent() {
   if (loading) {
     return (
       <div className="max-w-md mx-auto space-y-4 pb-16 animate-pulse">
-        <div className="h-16 bg-neutral-200 rounded-2xl w-full" />
-        <div className="h-20 bg-neutral-200 rounded-2xl w-full" />
-        <div className="h-64 bg-neutral-200 rounded-2xl w-full" />
+        <div className="h-16 bg-muted rounded-lg w-full" />
+        <div className="h-20 bg-muted rounded-lg w-full" />
+        <div className="h-64 bg-muted rounded-lg w-full" />
       </div>
     );
   }
@@ -202,12 +210,12 @@ function KerjakanKuisContent() {
   if (errorMsg && soalList.length === 0) {
     return (
       <div className="max-w-md mx-auto p-4 space-y-4">
-        <div className="bg-neutral-100 border border-neutral-300 rounded-2xl p-4 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-neutral-600 mx-auto" />
-          <p className="text-xs text-neutral-900 font-medium">{errorMsg}</p>
+        <div className="bg-muted border border-border rounded-lg p-4 text-center space-y-3">
+          <AlertCircle className="w-8 h-8 text-muted-foreground mx-auto" />
+          <p className="text-xs text-foreground font-medium">{errorMsg}</p>
           <Link
             href="/kuis"
-            className="inline-block px-4 py-2 bg-neutral-900 text-white text-xs font-bold rounded-xl min-h-[44px]"
+            className="inline-block px-4 py-2 bg-primary text-primary-foreground text-xs font-bold rounded-md min-h-[44px]"
           >
             Kembali ke Pengantar
           </Link>
@@ -217,23 +225,23 @@ function KerjakanKuisContent() {
   }
 
   const currentSoal = soalList[indeksAktif];
-  const metaCT = currentSoal ? NAMA_CT[currentSoal.komponen_ct] || { label: currentSoal.komponen_ct, icon: HelpCircle, color: 'text-neutral-600 bg-neutral-100 border-neutral-300' } : null;
+  const metaCT = currentSoal ? NAMA_CT[currentSoal.komponen_ct] || { label: currentSoal.komponen_ct, icon: HelpCircle, color: 'text-muted-foreground bg-muted border-border' } : null;
   const IkonCT = metaCT?.icon || HelpCircle;
 
   return (
     <div className="max-w-md mx-auto space-y-4 pb-24">
       {/* Header S-21 */}
-      <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-2">
+      <div className="bg-card rounded-lg border border-border p-4 shadow-xs space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider bg-neutral-100 px-2 py-0.5 rounded-md border border-neutral-300">
+            <span className="text-[11px] font-bold text-foreground uppercase tracking-wider bg-muted px-2 py-0.5 rounded-md border border-border">
               S-21 · Kuis Akhir
             </span>
             <span
               className={`text-[10px] font-extrabold px-1.5 py-0.2 rounded-md ${
                 isResmi
-                  ? 'bg-neutral-100 text-neutral-900 border border-neutral-300'
-                  : 'bg-neutral-100 text-neutral-900 border border-neutral-300'
+                  ? 'bg-muted text-foreground border border-border'
+                  : 'bg-muted text-foreground border border-border'
               }`}
             >
               {isResmi ? 'Data Resmi' : `Latihan Ke-${percobaanKe}`}
@@ -241,21 +249,21 @@ function KerjakanKuisContent() {
           </div>
 
           {/* Indikator Status Simpan Draf (NFR-03) */}
-          <div className="flex items-center gap-1 text-[11px] text-neutral-600 font-medium">
+          <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium">
             {statusSimpanDraf === 'saving' && (
-              <span className="text-neutral-600 flex items-center gap-1">
+              <span className="text-muted-foreground flex items-center gap-1">
                 <Save className="w-3.5 h-3.5 animate-spin" />
                 <span>Menyimpan draf...</span>
               </span>
             )}
             {statusSimpanDraf === 'saved' && (
-              <span className="text-neutral-600 flex items-center gap-1">
+              <span className="text-muted-foreground flex items-center gap-1">
                 <Check className="w-3.5 h-3.5" />
                 <span>Draf tersimpan</span>
               </span>
             )}
             {statusSimpanDraf === 'error' && (
-              <span className="text-neutral-600 flex items-center gap-1">
+              <span className="text-muted-foreground flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>Gagal simpan draf</span>
               </span>
@@ -279,18 +287,18 @@ function KerjakanKuisContent() {
                 key={s.id}
                 type="button"
                 onClick={() => setIndeksAktif(idx)}
-                className={`min-w-[44px] min-h-[44px] rounded-xl text-xs font-bold flex flex-col items-center justify-center transition-all ${
+                className={`min-w-[44px] min-h-[44px] rounded-md text-xs font-bold flex flex-col items-center justify-center transition-all ${
                   isAktif
-                    ? 'bg-neutral-900 text-white shadow-xs ring-2 ring-neutral-400 ring-offset-1'
+                    ? 'bg-primary text-primary-foreground shadow-xs ring-2 ring-neutral-400 ring-offset-1'
                     : terjawab
-                    ? 'bg-neutral-100 text-neutral-900 border border-neutral-300'
-                    : 'bg-neutral-100 text-neutral-600 border border-neutral-300 hover:bg-neutral-100'
+                    ? 'bg-muted text-foreground border border-border'
+                    : 'bg-muted text-muted-foreground border border-border hover:bg-muted'
                 }`}
                 aria-label={`Pindah ke soal nomor ${idx + 1}`}
               >
                 <span>{idx + 1}</span>
                 {terjawab && !isAktif && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-neutral-200 mt-0.5" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-muted mt-0.5" />
                 )}
               </button>
             );
@@ -299,18 +307,20 @@ function KerjakanKuisContent() {
       </div>
 
       {errorMsg && (
-        <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl text-xs text-neutral-900 flex items-start gap-2">
-          <AlertCircle className="w-4 h-4 text-neutral-600 shrink-0 mt-0.5" />
+        <div className="p-3 bg-muted border border-border rounded-md text-xs text-foreground flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
 
+      <BannerIntegritas peringatan={peringatanKeluar} onTutup={tutupPeringatan} />
+
       {/* Lembar Soal Aktif */}
       {currentSoal && (
-        <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-4">
+        <div className="bg-card rounded-lg border border-border p-4 shadow-xs space-y-4">
           {/* Header Butir Soal & Komponen CT */}
-          <div className="flex items-center justify-between pb-2 border-b border-neutral-300">
-            <span className="text-xs font-black text-neutral-900">
+          <div className="flex items-center justify-between pb-2 border-b border-border">
+            <span className="text-xs font-black text-foreground">
               Soal {indeksAktif + 1} dari {totalSoal}
             </span>
             {metaCT && (
@@ -341,7 +351,7 @@ function KerjakanKuisContent() {
           type="button"
           onClick={() => setIndeksAktif((prev) => Math.max(0, prev - 1))}
           disabled={indeksAktif === 0}
-          className="py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors disabled:opacity-40"
+          className="py-2.5 px-4 bg-muted hover:bg-muted/80 text-foreground text-xs font-bold rounded-md flex items-center gap-1.5 min-h-[44px] transition-colors disabled:opacity-40"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Sebelumnya</span>
@@ -351,7 +361,7 @@ function KerjakanKuisContent() {
           <button
             type="button"
             onClick={() => setIndeksAktif((prev) => Math.min(totalSoal - 1, prev + 1))}
-            className="py-2.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
+            className="py-2.5 px-4 bg-primary hover:bg-primary text-primary-foreground text-xs font-bold rounded-md flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
           >
             <span>Berikutnya</span>
             <ArrowRight className="w-4 h-4" />
@@ -360,7 +370,7 @@ function KerjakanKuisContent() {
           <button
             type="button"
             onClick={() => setShowPopUpP04(true)}
-            className="py-2.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
+            className="py-2.5 px-4 bg-primary hover:bg-primary text-primary-foreground text-xs font-bold rounded-md flex items-center gap-1.5 min-h-[44px] transition-colors shadow-xs"
           >
             <Send className="w-4 h-4" />
             <span>Kirim Jawaban Kuis</span>
@@ -374,9 +384,9 @@ function KerjakanKuisContent() {
           <button
             type="button"
             onClick={() => setShowPopUpP04(true)}
-            className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-100 border border-neutral-300 text-neutral-900 text-xs font-bold rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
+            className="w-full py-2.5 px-4 bg-muted hover:bg-muted border border-border text-foreground text-xs font-bold rounded-md flex items-center justify-center gap-2 min-h-[44px] transition-colors"
           >
-            <Send className="w-4 h-4 text-neutral-600" />
+            <Send className="w-4 h-4 text-muted-foreground" />
             <span>Selesai & Kirimkan Kuis Sekarang ({jumlahTerjawab}/{totalSoal})</span>
           </button>
         </div>
@@ -400,9 +410,9 @@ export default function KerjakanKuisPage() {
     <Suspense
       fallback={
         <div className="max-w-md mx-auto space-y-4 pb-16 animate-pulse">
-          <div className="h-16 bg-neutral-200 rounded-2xl w-full" />
-          <div className="h-20 bg-neutral-200 rounded-2xl w-full" />
-          <div className="h-64 bg-neutral-200 rounded-2xl w-full" />
+          <div className="h-16 bg-muted rounded-lg w-full" />
+          <div className="h-20 bg-muted rounded-lg w-full" />
+          <div className="h-64 bg-muted rounded-lg w-full" />
         </div>
       }
     >

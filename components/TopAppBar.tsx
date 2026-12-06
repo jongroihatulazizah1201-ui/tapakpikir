@@ -2,7 +2,7 @@
 
 import React from 'react';
 import TombolKeluar from './TombolKeluar';
-import LogoTapakPikir from './LogoTapakPikir';
+import AppLogo from './AppLogo';
 import { HelpCircle } from 'lucide-react';
 
 interface TopAppBarProps {
@@ -22,15 +22,15 @@ export default function TopAppBar({
   const inisial = nama ? nama.trim().charAt(0).toUpperCase() : 'S';
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b-2 border-neutral-300">
+    <header className="sticky top-0 z-50 w-full bg-card border-b-2 border-border">
       <div className="max-w-[480px] mx-auto px-[20px] h-16 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
-          <LogoTapakPikir size="md" variant="badge-blue" />
+          <AppLogo size={42} animated={false} />
           <div className="min-w-0">
-            <h1 className="text-[20px] font-extrabold text-neutral-900 leading-tight truncate">
+            <h1 className="text-[20px] font-extrabold text-foreground leading-tight truncate">
               Tapak Pikir
             </h1>
-            <p className="text-[14px] leading-[18px] font-bold text-neutral-600 truncate">
+            <p className="text-[14px] leading-[18px] font-bold text-muted-foreground truncate">
               {kelas ? `Kelas ${kelas}` : 'SMPN 24 Semarang'}
             </p>
           </div>
@@ -38,7 +38,7 @@ export default function TopAppBar({
 
         <div className="flex items-center gap-2 shrink-0">
           <div
-            className="w-12 h-12 rounded-full bg-neutral-100 border-2 border-neutral-300 text-neutral-900 font-extrabold text-[18px] flex items-center justify-center select-none"
+            className="w-12 h-12 rounded-full bg-muted border-2 border-border text-foreground font-extrabold text-[18px] flex items-center justify-center select-none"
             title={`${nama} (${peran})`}
             aria-label={`Profil ${nama}`}
           >
@@ -49,7 +49,7 @@ export default function TopAppBar({
             <button
               type="button"
               onClick={onBukaOrientasi}
-              className="w-12 h-12 rounded-full bg-neutral-100 border-2 border-neutral-300 text-neutral-900 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-muted border-2 border-border text-foreground flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               title="Petunjuk Penggunaan"
               aria-label="Buka Petunjuk Penggunaan"
             >

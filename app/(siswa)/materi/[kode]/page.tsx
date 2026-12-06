@@ -18,6 +18,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import PelacakBaca from '@/components/PelacakBaca';
+import { MateriSkeleton } from '@/components/ui/skeleton';
 import SimulasiGayaLuas from '@/components/SimulasiGayaLuas';
 import PopUpP01Terkunci from '@/components/PopUpP01Terkunci';
 import PopUpP03SesiDitutup from '@/components/PopUpP03SesiDitutup';
@@ -52,6 +53,19 @@ interface MateriData {
   batas_detik: number;
   soal_cek: SoalCek | null;
 }
+
+const MISI_SIMULASI_BY_KODE: Record<string, string> = {
+  'M-01':
+    'Buka Lab Virtual, lalu bandingkan preset Ujung Paku dan Kepala Paku pada gaya tekan yang sama. Amati mana yang amblas lebih dalam!',
+  'M-02':
+    'Buka Lab Virtual, pilih tab 2. Luas Sama, Gaya Beda, lalu ubah besar Gaya Tekan dari 100 N ke 1.200 N. Perhatikan perubahan nilai tekanan dan kedalaman amblasnya!',
+  'M-03':
+    'Buka Lab Virtual, bandingkan preset Kaki Ayam dan Kaki Bebek dengan gaya tekan yang sama. Mana yang menghasilkan tekanan paling kecil di lumpur?',
+  'M-04':
+    'Uji hitunganmu di Lab Virtual! Pilih Gaya Tekan 600 N dan Luas Bidang Sentuh 250 cm², lalu cocokkan hasil langkah matematisnya dengan rumus P = F / A.',
+  'M-05':
+    'Bandingkan preset Ujung Paku dengan Balok Uji di Lab Virtual. Perhatikan bagaimana luas bidang sentuh yang lebih sempit membuat tekanan dan kedalaman amblas melonjak drastis!',
+};
 
 export default function MateriBagianPage({
   params,
@@ -154,23 +168,16 @@ export default function MateriBagianPage({
   }
 
   if (loading) {
-    return (
-      <div className="space-y-4 max-w-md mx-auto py-4 animate-pulse">
-        <div className="h-10 bg-neutral-200 rounded-xl w-1/3" />
-        <div className="h-32 bg-neutral-200 rounded-2xl w-full" />
-        <div className="h-56 bg-neutral-200 rounded-2xl w-full" />
-        <div className="h-40 bg-neutral-200 rounded-2xl w-full" />
-      </div>
-    );
+    return <MateriSkeleton />;
   }
 
   if (!data) {
     return (
       <div className="text-center py-12 max-w-md mx-auto space-y-4">
-        <p className="text-sm font-bold text-neutral-900">Materi tidak dapat dimuat atau sedang terkunci.</p>
+        <p className="text-sm font-bold text-foreground">Materi tidak dapat dimuat atau sedang terkunci.</p>
         <Link
           href="/peta"
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-neutral-900 text-white font-bold text-xs rounded-xl min-h-[44px]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground font-bold text-xs rounded-md min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" />
           Kembali ke Peta Belajar
@@ -202,9 +209,14 @@ export default function MateriBagianPage({
   // Memecah berdasarkan kalimat atau pemisah paragraf
   const kalimatSemua = bagian.isi_md.split('. ').filter(Boolean);
   const jumlahLayar = Math.max(1, Math.ceil(kalimatSemua.length / 2));
-  const teksLayar = kalimatSemua
+  const potonganLayar = kalimatSemua
     .slice(layarAktif * 2, (layarAktif + 1) * 2)
-    .join('. ') + (kalimatSemua.length > 0 ? '.' : '');
+    .join('. ')
+    .trim();
+  const teksLayar =
+    potonganLayar && !/[.!?]$/.test(potonganLayar)
+      ? `${potonganLayar}.`
+      : potonganLayar;
 
   // Tab simulasi interaktif (FR-06, S-06) selalu dapat dicoba siswa di materi
   const punyaSimulasi = true;
@@ -217,12 +229,12 @@ export default function MateriBagianPage({
       <div className="flex items-center justify-between">
         <Link
           href="/peta"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600 hover:text-neutral-900 p-2 -ml-2 rounded-lg hover:bg-neutral-100 transition-colors min-h-[44px]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground p-2 -ml-2 rounded-lg hover:bg-muted transition-colors min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Peta Belajar</span>
         </Link>
-        <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-900 border border-neutral-300">
+        <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-muted text-foreground border border-border">
           Bagian {bagian.urutan} dari 5
         </span>
       </div>
@@ -230,14 +242,14 @@ export default function MateriBagianPage({
       {/* ------------------------------------------------------------- */}
       {/* 2. HEADER MATERI (S-05)                                       */}
       {/* ------------------------------------------------------------- */}
-      <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-1.5">
-        <span className="text-[11px] font-bold text-neutral-600 uppercase tracking-wider">
+      <div className="bg-card rounded-lg border border-border p-4 shadow-xs space-y-1.5">
+        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
           Materi Pokok Tekanan Zat Padat
         </span>
-        <h2 className="text-lg font-extrabold text-neutral-900 leading-snug">
+        <h2 className="text-lg font-extrabold text-foreground leading-snug">
           {bagian.kode}: {bagian.judul}
         </h2>
-        <p className="text-xs text-neutral-600 font-medium">
+        <p className="text-xs text-muted-foreground font-medium">
           Maksimal 200 kata · Layar {layarAktif + 1} dari {jumlahLayar}
         </p>
       </div>
@@ -270,10 +282,10 @@ export default function MateriBagianPage({
       {/* ------------------------------------------------------------- */}
       {/* 4. KONTEN TEKS PER LAYAR (~60 KATA, S-05)                     */}
       {/* ------------------------------------------------------------- */}
-      <div className="bg-white rounded-2xl border border-neutral-300 p-5 shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b border-neutral-300 pb-2.5">
-          <span className="text-xs font-bold text-neutral-600 flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4 text-neutral-600" />
+      <div className="bg-card rounded-lg border border-border p-5 shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-border pb-2.5">
+          <span className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
+            <BookOpen className="w-4 h-4 text-muted-foreground" />
             <span>Bacaan Inti (Layar {layarAktif + 1}/{jumlahLayar})</span>
           </span>
           <div className="flex items-center gap-1">
@@ -281,7 +293,7 @@ export default function MateriBagianPage({
               <span
                 key={i}
                 className={`h-2 rounded-full transition-all ${
-                  i === layarAktif ? 'w-5 bg-neutral-900' : 'w-2 bg-neutral-200'
+                  i === layarAktif ? 'w-5 bg-primary' : 'w-2 bg-muted'
                 }`}
               />
             ))}
@@ -289,17 +301,17 @@ export default function MateriBagianPage({
         </div>
 
         {/* Teks Materi Ringkas (16px base, WCAG AA contrast) */}
-        <div className="text-neutral-900 text-sm sm:text-base leading-relaxed font-normal min-h-[90px]">
+        <div className="text-foreground text-sm sm:text-base leading-relaxed font-normal min-h-[90px]">
           <p>{teksLayar}</p>
         </div>
 
         {/* Navigasi Layar Teks */}
-        <div className="flex items-center justify-between pt-2 border-t border-neutral-300">
+        <div className="flex items-center justify-between pt-2 border-t border-border">
           <button
             type="button"
             onClick={() => setLayarAktif((p) => Math.max(0, p - 1))}
             disabled={layarAktif === 0}
-            className="px-3 py-2 text-xs font-bold text-neutral-600 hover:text-neutral-900 disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1 min-h-[44px]"
+            className="px-3 py-2 text-xs font-bold text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1 min-h-[44px]"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Layar Sebelumnya</span>
@@ -309,13 +321,13 @@ export default function MateriBagianPage({
             <button
               type="button"
               onClick={() => setLayarAktif((p) => Math.min(jumlahLayar - 1, p + 1))}
-              className="px-4 py-2 bg-neutral-900 hover:bg-neutral-900 text-white text-xs font-bold rounded-xl flex items-center gap-1 min-h-[44px] shadow-xs"
+              className="px-4 py-2 bg-primary hover:bg-primary text-primary-foreground text-xs font-bold rounded-md flex items-center gap-1 min-h-[44px] shadow-xs"
             >
               <span>Layar Berikutnya</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           ) : (
-            <span className="text-[11px] font-bold text-neutral-900 bg-neutral-100 px-2 py-1 rounded-md">
+            <span className="text-[11px] font-bold text-foreground bg-muted px-2 py-1 rounded-md">
               Layar Akhir Tercapai
             </span>
           )}
@@ -330,18 +342,22 @@ export default function MateriBagianPage({
           <button
             type="button"
             onClick={() => setBukaSimulasi(!bukaSimulasi)}
-            className="w-full py-3 px-4 bg-neutral-100 text-white font-extrabold text-xs rounded-2xl flex items-center justify-between shadow-xs min-h-[48px] transition-all"
+            className="w-full py-3 px-4 bg-muted text-foreground border border-border font-extrabold text-xs rounded-lg flex items-center justify-between shadow-xs min-h-[48px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-neutral-400" />
-              <span>{bukaSimulasi ? 'Sembunyikan Simulasi Interaktif' : 'Coba Simulasi Gaya, Luas & Tekanan (S-06)'}</span>
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span>{bukaSimulasi ? 'Sembunyikan Simulasi Interaktif' : 'Coba Simulasi Gaya, Luas & Tekanan'}</span>
             </div>
-            <span className="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold bg-card/20 px-2 py-0.5 rounded-full">
               {bukaSimulasi ? 'Tutup' : 'Buka'}
             </span>
           </button>
 
-          {bukaSimulasi && <SimulasiGayaLuas />}
+          {bukaSimulasi && (
+            <SimulasiGayaLuas
+              petunjukEksplorasi={MISI_SIMULASI_BY_KODE[bagian.kode]}
+            />
+          )}
         </div>
       )}
 
@@ -349,20 +365,20 @@ export default function MateriBagianPage({
       {/* 6. SOAL CEK PEMAHAMAN (S-07, FR-30 c)                         */}
       {/* ------------------------------------------------------------- */}
       {soal_cek && (
-        <div className="bg-white rounded-2xl border border-neutral-300 p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-neutral-300 pb-2.5">
-            <span className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-neutral-600" />
+        <div className="bg-card rounded-lg border border-border p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-border pb-2.5">
+            <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
+              <HelpCircle className="w-4 h-4 text-muted-foreground" />
               <span>Soal Cek Pemahaman (Syarat 3)</span>
             </span>
             {progres.cek_benar && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded-md">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-foreground bg-muted px-2 py-0.5 rounded-md">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Terverifikasi
               </span>
             )}
           </div>
 
-          <p className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
+          <p className="text-xs sm:text-sm font-bold text-foreground leading-snug">
             {soal_cek.pertanyaan}
           </p>
 
@@ -376,17 +392,17 @@ export default function MateriBagianPage({
                   type="button"
                   disabled={submittingCek || progres.cek_benar}
                   onClick={() => setOpsiTerpilih(op.id)}
-                  className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all min-h-[48px] flex items-start gap-2.5 ${
+                  className={`w-full text-left p-3.5 rounded-md border text-xs sm:text-sm transition-all min-h-[48px] flex items-start gap-2.5 ${
                     dipilih
-                      ? 'bg-neutral-100 border-neutral-300 text-neutral-900 font-bold shadow-xs'
-                      : 'bg-neutral-100 border-neutral-300 text-neutral-900 hover:bg-neutral-100 font-medium'
+                      ? 'bg-muted border-border text-foreground font-bold shadow-xs'
+                      : 'bg-muted border-border text-foreground hover:bg-muted font-medium'
                   } ${progres.cek_benar ? 'opacity-90 cursor-default' : ''}`}
                 >
                   <span
                     className={`w-5 h-5 rounded-full border text-[11px] flex items-center justify-center font-bold flex-shrink-0 mt-0.5 ${
                       dipilih
-                        ? 'bg-neutral-900 text-white border-neutral-300'
-                        : 'border-neutral-300 text-neutral-600 bg-white'
+                        ? 'bg-primary text-primary-foreground border-border'
+                        : 'border-border text-muted-foreground bg-card'
                     }`}
                   >
                     {op.id.toUpperCase()}
@@ -399,15 +415,15 @@ export default function MateriBagianPage({
 
           {/* Umpan Balik & Catatan Belajar jika Salah (BR-09, FR-19) */}
           {hasilCek && !hasilCek.benar && hasilCek.catatan && (
-            <div className="p-3.5 rounded-xl bg-neutral-100 border border-neutral-300 text-xs space-y-1 animate-in fade-in">
-              <div className="flex items-center gap-1.5 text-neutral-900 font-bold">
-                <AlertTriangle className="w-4 h-4 text-neutral-600 flex-shrink-0" />
+            <div className="p-3.5 rounded-md bg-muted border border-border text-xs space-y-1 animate-in fade-in">
+              <div className="flex items-center gap-1.5 text-foreground font-bold">
+                <AlertTriangle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                 <span>Catatan Belajar ({hasilCek.catatan.miskonsepsi})</span>
               </div>
-              <p className="text-neutral-900 leading-relaxed font-normal pl-5">
+              <p className="text-foreground leading-relaxed font-normal pl-5">
                 {hasilCek.catatan.penjelasan}
               </p>
-              <p className="text-[11px] text-neutral-600 font-medium pl-5 pt-1">
+              <p className="text-[11px] text-muted-foreground font-medium pl-5 pt-1">
                 Silakan baca kembali materi di atas dan pilih jawaban yang lebih tepat.
               </p>
             </div>
@@ -415,8 +431,8 @@ export default function MateriBagianPage({
 
           {/* Konfirmasi Jawaban Benar */}
           {hasilCek && hasilCek.benar && (
-            <div className="p-3.5 rounded-xl bg-neutral-100 border border-neutral-300 text-xs flex items-center gap-2 text-neutral-900 font-semibold animate-in fade-in">
-              <CheckCircle2 className="w-4 h-4 text-neutral-600 flex-shrink-0" />
+            <div className="p-3.5 rounded-md bg-muted border border-border text-xs flex items-center gap-2 text-foreground font-semibold animate-in fade-in">
+              <CheckCircle2 className="w-4 h-4 text-muted-foreground flex-shrink-0" />
               <span>{hasilCek.pesan || 'Jawaban tepat! Pemahamanmu sudah terverifikasi.'}</span>
             </div>
           )}
@@ -427,7 +443,7 @@ export default function MateriBagianPage({
               type="button"
               disabled={!opsiTerpilih || submittingCek}
               onClick={handleKirimCek}
-              className="w-full py-2.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-2.5 px-4 bg-primary hover:bg-primary text-primary-foreground font-bold text-xs rounded-md flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Send className="w-4 h-4" />
               <span>{submittingCek ? 'Memeriksa Jawaban...' : 'Periksa Jawaban Cek'}</span>
@@ -440,16 +456,21 @@ export default function MateriBagianPage({
       {/* 7. PENANDA AKHIR MATERI (INTERSECTION OBSERVER)                */}
       {/* ------------------------------------------------------------- */}
       <div id="penanda-akhir-materi" className="pt-4 text-center">
-        <div className="p-4 bg-neutral-100 rounded-2xl border border-neutral-300 space-y-2">
-          <p className="text-xs font-bold text-neutral-900">
-            {progres.dibaca_pada
-              ? 'âœ… Bagian Materi Ini Sudah Lengkap Dibaca'
-              : 'Gulir sampai di sini untuk memverifikasi syarat membaca'}
+        <div className="p-4 bg-muted rounded-lg border border-border space-y-2">
+          <p className="text-xs font-bold text-foreground flex items-center justify-center gap-1.5">
+            {progres.dibaca_pada ? (
+              <>
+                <CheckCircle2 className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
+                <span>Bagian Materi Ini Sudah Lengkap Dibaca</span>
+              </>
+            ) : (
+              <span>Gulir sampai di sini untuk memverifikasi syarat membaca</span>
+            )}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
             <Link
               href="/peta"
-              className="w-full sm:w-auto px-4 py-2.5 bg-white border border-neutral-300 text-neutral-900 font-bold text-xs rounded-xl hover:bg-neutral-100 min-h-[44px] flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-4 py-2.5 bg-card border border-border text-foreground font-bold text-xs rounded-md hover:bg-muted min-h-[44px] flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Peta Belajar</span>
@@ -457,7 +478,7 @@ export default function MateriBagianPage({
             {bagian.urutan < 5 && (
               <Link
                 href={`/materi/M-0${bagian.urutan + 1}`}
-                className="w-full sm:w-auto px-4 py-2.5 bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-xs rounded-xl min-h-[44px] flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full sm:w-auto px-4 py-2.5 bg-primary hover:bg-primary text-primary-foreground font-bold text-xs rounded-md min-h-[44px] flex items-center justify-center gap-1.5 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>Lanjut ke M-0{bagian.urutan + 1}</span>
                 <ArrowRight className="w-4 h-4" />

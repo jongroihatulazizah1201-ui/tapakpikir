@@ -152,10 +152,10 @@ export default function RefleksiMisiPage({
   if (loading) {
     return (
       <div className="space-y-4 py-6 max-w-lg mx-auto">
-        <div className="h-6 w-32 bg-neutral-200 rounded animate-pulse" />
-        <div className="h-8 w-3/4 bg-neutral-200 rounded animate-pulse" />
-        <div className="h-40 bg-neutral-100 rounded-3xl animate-pulse" />
-        <div className="h-64 bg-neutral-100 rounded-3xl animate-pulse" />
+        <div className="h-6 w-32 bg-muted rounded animate-pulse" />
+        <div className="h-8 w-3/4 bg-muted rounded animate-pulse" />
+        <div className="h-40 bg-muted rounded-3xl animate-pulse" />
+        <div className="h-64 bg-muted rounded-3xl animate-pulse" />
       </div>
     );
   }
@@ -180,42 +180,42 @@ export default function RefleksiMisiPage({
       <div className="flex items-center justify-between">
         <Link
           href={`/misi/${nomorMisi}`}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600 hover:text-neutral-900 min-h-[44px] px-2 -ml-2 rounded-lg transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground min-h-[44px] px-2 -ml-2 rounded-lg transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Pengantar Misi {nomorMisi}</span>
         </Link>
 
-        <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 bg-neutral-100 text-neutral-900 rounded-full border border-neutral-300">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 bg-muted text-foreground rounded-full border border-border">
           Refleksi Akhir · S-18
         </span>
       </div>
 
       {/* 2. Judul Refleksi */}
       <div>
-        <h1 className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
           Refleksi Misi {nomorMisi}
         </h1>
-        <p className="text-xs text-neutral-600 font-medium mt-1">
+        <p className="text-xs text-muted-foreground font-medium mt-1">
           {data.misi.judul}
         </p>
       </div>
 
       {/* 3. Tampilan Sukses / Perayaan bila refleksi telah tersimpan */}
       {sudahSelesai ? (
-        <div className="bg-neutral-100 border border-neutral-300 rounded-3xl p-6 text-center space-y-4 shadow-sm animate-in fade-in duration-300">
-          <div className="w-16 h-16 bg-neutral-100 text-neutral-900 rounded-2xl flex items-center justify-center mx-auto shadow-2xs">
+        <div className="bg-muted border border-border rounded-3xl p-6 text-center space-y-4 shadow-sm animate-in fade-in duration-300">
+          <div className="w-16 h-16 bg-muted text-foreground rounded-lg flex items-center justify-center mx-auto shadow-2xs">
             <Award className="w-9 h-9 stroke-[2.2]" />
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[11px] font-extrabold text-neutral-900 bg-neutral-200 px-3 py-1 rounded-full uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-foreground bg-muted px-3 py-1 rounded-full uppercase tracking-wider">
               Misi PBL {nomorMisi} Tuntas!
             </span>
-            <h2 className="text-lg font-black text-neutral-900">
+            <h2 className="text-lg font-black text-foreground">
               Refleksi Berhasil Disimpan
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-900 font-normal max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-foreground font-normal max-w-sm mx-auto leading-relaxed">
               Hebat! Kamu telah menuntaskan seluruh 5 fase penyelidikan dan merangkum proses berpikirmu dengan baik.
             </p>
           </div>
@@ -224,7 +224,7 @@ export default function RefleksiMisiPage({
             {nomorMisi < 3 ? (
               <Link
                 href={`/misi/${nomorMisi + 1}`}
-                className="w-full py-3.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-sm transition-all"
+                className="w-full py-3.5 px-4 bg-primary hover:bg-primary text-primary-foreground font-bold text-xs sm:text-sm rounded-md flex items-center justify-center gap-2 min-h-[44px] shadow-sm transition-all"
               >
                 <span>Lanjutkan ke Misi {nomorMisi + 1}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -232,7 +232,7 @@ export default function RefleksiMisiPage({
             ) : (
               <Link
                 href="/kuis"
-                className="w-full py-3.5 px-4 bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-sm transition-all"
+                className="w-full py-3.5 px-4 bg-primary hover:bg-primary text-primary-foreground font-bold text-xs sm:text-sm rounded-md flex items-center justify-center gap-2 min-h-[44px] shadow-sm transition-all"
               >
                 <span>Lanjut ke Kuis Evaluasi Akhir</span>
                 <ArrowRight className="w-4 h-4" />
@@ -241,7 +241,7 @@ export default function RefleksiMisiPage({
 
             <Link
               href="/peta"
-              className="w-full py-3 px-4 bg-white hover:bg-neutral-100 text-neutral-900 font-bold text-xs sm:text-sm rounded-xl border border-neutral-300 flex items-center justify-center gap-1.5 min-h-[44px] transition-all"
+              className="w-full py-3 px-4 bg-card hover:bg-muted text-foreground font-bold text-xs sm:text-sm rounded-md border border-border flex items-center justify-center gap-1.5 min-h-[44px] transition-all"
             >
               <span>Kembali ke Peta Belajar</span>
             </Link>
@@ -251,16 +251,16 @@ export default function RefleksiMisiPage({
         /* 4. Form Pengisian Refleksi */
         <form onSubmit={handleSubmitRefleksi} className="space-y-5">
           {/* Card Penjelasan Metakognisi */}
-          <div className="p-4 bg-neutral-100 border border-neutral-300 rounded-2xl flex items-start gap-3">
-            <Sparkles className="w-5 h-5 text-neutral-900 flex-shrink-0 mt-0.5" />
-            <p className="text-xs text-neutral-900 leading-relaxed font-medium">
+          <div className="p-4 bg-muted border border-border rounded-lg flex items-start gap-3">
+            <Sparkles className="w-5 h-5 text-foreground flex-shrink-0 mt-0.5" />
+            <p className="text-xs text-foreground leading-relaxed font-medium">
               Refleksi membantumu menyadari strategi pemecahan masalah yang efektif dan mengenali bagian konsep yang perlu diperkuat kembali.
             </p>
           </div>
 
           {/* Bagian 1: Skala Keyakinan (1-5) */}
-          <div className="bg-white p-5 rounded-3xl border border-neutral-300 shadow-xs space-y-3">
-            <label className="block text-xs sm:text-sm font-extrabold text-neutral-900">
+          <div className="bg-card p-5 rounded-3xl border border-border shadow-xs space-y-3">
+            <label className="block text-xs sm:text-sm font-extrabold text-foreground">
               1. Bagaimana tingkat keyakinanmu terhadap konsep tekanan zat padat pada misi ini?
             </label>
 
@@ -272,10 +272,10 @@ export default function RefleksiMisiPage({
                     key={item.nilai}
                     type="button"
                     onClick={() => setSkalaKeyakinan(item.nilai)}
-                    className={`w-full p-3 rounded-xl border text-left flex items-center justify-between gap-3 min-h-[44px] transition-all ${
+                    className={`w-full p-3 rounded-md border text-left flex items-center justify-between gap-3 min-h-[44px] transition-all ${
                       isSelected
-                        ? 'bg-neutral-100 border-neutral-300 ring-1 ring-neutral-400 shadow-2xs'
-                        : 'bg-white border-neutral-300 hover:border-neutral-300'
+                        ? 'bg-muted border-border ring-1 ring-neutral-400 shadow-2xs'
+                        : 'bg-card border-border hover:border-border'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -283,12 +283,12 @@ export default function RefleksiMisiPage({
                       <div>
                         <span
                           className={`text-xs font-bold leading-tight ${
-                            isSelected ? 'text-neutral-900' : 'text-neutral-900'
+                            isSelected ? 'text-foreground' : 'text-foreground'
                           }`}
                         >
                           {item.label}
                         </span>
-                        <p className="text-[11px] text-neutral-600 font-normal">
+                        <p className="text-[11px] text-muted-foreground font-normal">
                           {item.deskripsi}
                         </p>
                       </div>
@@ -297,8 +297,8 @@ export default function RefleksiMisiPage({
                     <div
                       className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 ${
                         isSelected
-                          ? 'border-neutral-300 bg-neutral-900 text-white'
-                          : 'border-neutral-300 bg-white'
+                          ? 'border-border bg-primary text-primary-foreground'
+                          : 'border-border bg-card'
                       }`}
                     >
                       {isSelected && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -310,14 +310,14 @@ export default function RefleksiMisiPage({
           </div>
 
           {/* Bagian 2: Pertanyaan Terbuka */}
-          <div className="bg-white p-5 rounded-3xl border border-neutral-300 shadow-xs space-y-2.5">
+          <div className="bg-card p-5 rounded-3xl border border-border shadow-xs space-y-2.5">
             <label
               htmlFor="langkah_sulit"
-              className="block text-xs sm:text-sm font-extrabold text-neutral-900 leading-snug"
+              className="block text-xs sm:text-sm font-extrabold text-foreground leading-snug"
             >
               2. Langkah atau konsep mana yang paling menantang bagimu, dan bagaimana kamu menyelesaikannya?
             </label>
-            <p className="text-[11px] text-neutral-600 font-normal">
+            <p className="text-[11px] text-muted-foreground font-normal">
               Contoh: &ldquo;Awalnya saya kesulitan mengonversi satuan cm² ke m², lalu saya mengingat pembagian 10.000...&rdquo;
             </p>
 
@@ -328,7 +328,7 @@ export default function RefleksiMisiPage({
               onChange={(e) => setLangkahSulit(e.target.value)}
               placeholder="Tuliskan pengalaman belajarmu di sini..."
               required
-              className="w-full p-3 text-xs sm:text-sm rounded-xl border border-neutral-300 focus:outline-hidden focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition-all placeholder:text-slate-400 font-normal resize-none leading-relaxed"
+              className="w-full p-3 text-xs sm:text-sm rounded-md border border-border focus:outline-hidden focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition-all placeholder:text-slate-400 font-normal resize-none leading-relaxed"
             />
           </div>
 
@@ -337,7 +337,7 @@ export default function RefleksiMisiPage({
             <button
               type="submit"
               disabled={submitting || !langkahSulit.trim()}
-              className="w-full py-3.5 px-4 bg-neutral-900 hover:bg-neutral-900 active:bg-neutral-900 disabled:bg-neutral-200 disabled:text-neutral-400 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-sm transition-all"
+              className="w-full py-3.5 px-4 bg-primary hover:bg-primary active:bg-primary disabled:bg-muted disabled:text-muted-foreground text-primary-foreground font-bold text-xs sm:text-sm rounded-md flex items-center justify-center gap-2 min-h-[44px] shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {submitting ? (
                 <>

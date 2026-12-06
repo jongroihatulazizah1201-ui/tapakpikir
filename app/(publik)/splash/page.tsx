@@ -5,7 +5,7 @@ import SplashScreen from '@/components/SplashScreen';
 
 export default function SplashPage() {
   return (
-    <div className="w-full min-h-screen bg-neutral-900">
+    <div className="w-full min-h-screen bg-primary">
       <SplashScreen hrefTujuan="/beranda" />
     </div>
   );

@@ -64,11 +64,19 @@ export async function GET() {
       const isSelesai = prog?.status === 'selesai' || prog?.status === 'dibantu';
       const isDibantu = prog?.status === 'dibantu';
 
-      const ct = akt.komponen_ct as KomponenCT;
-      if (ct && ct in ctStats) {
-        ctStats[ct].total += 1;
-        if (isSelesai) {
-          ctStats[ct].tuntas += 1;
+      const ctList = Array.isArray(akt.komponen_ct)
+        ? (akt.komponen_ct as string[])
+        : akt.komponen_ct
+        ? [String(akt.komponen_ct)]
+        : [];
+
+      for (const ctItem of ctList) {
+        if (ctItem in ctStats) {
+          const key = ctItem as KomponenCT;
+          ctStats[key].total += 1;
+          if (isSelesai) {
+            ctStats[key].tuntas += 1;
+          }
         }
       }
 
@@ -79,7 +87,7 @@ export async function GET() {
           id: akt.id,
           urutan: akt.urutan,
           jenis: akt.jenis,
-          komponen_ct: akt.komponen_ct,
+          komponen_ct: ctList[0] || '',
           misi_nomor: m?.nomor || 1,
           misi_judul: m?.judul || 'Misi PBL',
           fase_nomor: f?.nomor || 1,
@@ -150,19 +158,19 @@ export async function GET() {
     }
 
     // 4. Hitung ringkasan umum (materi & misi)
-    const { count: totalMateriCount } = await supabase
-      .from('materi_bagian')
-      .select('id', { count: 'exact', head: true });
-
-    const { count: materiSelesaiCount } = await supabase
-      .from('materi_progres')
-      .select('id', { count: 'exact', head: true })
-      .eq('siswa_id', siswaId)
-      .eq('selesai', true);
-
-    const { count: totalMisiCount } = await supabase
-      .from('misi')
-      .select('id', { count: 'exact', head: true });
+    const [{ count: totalMateriCount }, { count: materiSelesaiCount }, { count: totalMisiCount }] =
+      await Promise.all([
+        supabase
+          .from('materi_bagian')
+          .select('id', { count: 'exact', head: true })
+          .eq('terbit', true),
+        supabase
+          .from('progres_materi')
+          .select('bagian_id', { count: 'exact', head: true })
+          .eq('siswa_id', siswaId)
+          .not('dibaca_pada', 'is', null),
+        supabase.from('misi').select('id', { count: 'exact', head: true }),
+      ]);
 
     const totalMisi = totalMisiCount || 3;
     const misiSelesai = daftarRefleksi.length;

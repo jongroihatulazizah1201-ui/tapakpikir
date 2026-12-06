@@ -8,9 +8,17 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const labelTotal = `jawab:${Date.now()}`;
+  console.time(`${labelTotal}:total`);
   try {
     const { id } = await params;
-    const konteks = await ambilKonteks();
+
+    console.time(`${labelTotal}:auth_dan_body`);
+    const [konteks, body] = await Promise.all([
+      ambilKonteks(),
+      request.json().catch(() => ({})),
+    ]);
+    console.timeEnd(`${labelTotal}:auth_dan_body`);
 
     if (!konteks) {
       return NextResponse.json(
@@ -19,7 +27,6 @@ export async function POST(
       );
     }
 
-    const body = await request.json().catch(() => ({}));
     const { id_kiriman, jawaban, durasi_detik } = body;
 
     if (!id_kiriman || !jawaban) {
@@ -31,106 +38,107 @@ export async function POST(
 
     const supabase = createServiceClient();
 
-    // 1. Cek Sesi Belajar (423 SESI_DITUTUP)
-    if (konteks.profil.peran === 'siswa' && konteks.profil.kelas_id) {
-      const { data: sesi } = await supabase
-        .from('sesi_belajar')
-        .select('terbuka')
-        .eq('kelas_id', konteks.profil.kelas_id)
-        .maybeSingle();
+    // 1. Gabungkan seluruh query baca independen ke Supabase dalam 1 batch Promise.all
+    console.time(`${labelTotal}:db_baca_utama`);
+    const [sesiRes, responsSamaRes, aktRes, kunciRes, progRes, countRes] =
+      await Promise.all([
+        konteks.profil.peran === 'siswa' && konteks.profil.kelas_id
+          ? supabase
+              .from('sesi_belajar')
+              .select('terbuka')
+              .eq('kelas_id', konteks.profil.kelas_id)
+              .maybeSingle()
+          : Promise.resolve({ data: null }),
+        supabase
+          .from('respons_siswa')
+          .select('benar, detail_item')
+          .eq('siswa_id', konteks.user.id)
+          .eq('aktivitas_id', id)
+          .eq('id_kiriman', id_kiriman)
+          .maybeSingle(),
+        supabase
+          .from('aktivitas')
+          .select(`
+            id, jenis, konten,
+            fase:fase_id (
+              misi:misi_id (
+                auto_t1_setelah_salah
+              )
+            )
+          `)
+          .eq('id', id)
+          .maybeSingle(),
+        supabase
+          .from('aktivitas_kunci')
+          .select('kunci, pembahasan')
+          .eq('aktivitas_id', id)
+          .single(),
+        supabase
+          .from('aktivitas_progres')
+          .select('status, jumlah_salah, tingkat_tertinggi')
+          .eq('siswa_id', konteks.user.id)
+          .eq('aktivitas_id', id)
+          .maybeSingle(),
+        konteks.simpan
+          ? supabase
+              .from('respons_siswa')
+              .select('id', { count: 'exact', head: true })
+              .eq('siswa_id', konteks.user.id)
+              .eq('aktivitas_id', id)
+          : Promise.resolve({ count: 0 }),
+      ]);
+    console.timeEnd(`${labelTotal}:db_baca_utama`);
 
-      if (sesi && !sesi.terbuka) {
-        return NextResponse.json(
-          {
-            ok: false,
-            error: {
-              kode: 'SESI_DITUTUP',
-              pesan: 'Sesi belajar untuk kelas Anda sedang ditutup oleh guru.',
-            },
+    // Cek Sesi Belajar (423 SESI_DITUTUP)
+    if (sesiRes.data && !sesiRes.data.terbuka) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: {
+            kode: 'SESI_DITUTUP',
+            pesan: 'Sesi belajar untuk kelas Anda sedang ditutup oleh guru.',
           },
-          { status: 423 }
-        );
-      }
+        },
+        { status: 423 }
+      );
     }
 
-    // 2. Cek Idempotensi (NFR-08: Kirim ulang dengan id_kiriman yang sama tidak menghitung salah dua kali)
-    const { data: responsSama } = await supabase
-      .from('respons_siswa')
-      .select('benar, detail_item')
-      .eq('siswa_id', konteks.user.id)
-      .eq('aktivitas_id', id)
-      .eq('id_kiriman', id_kiriman)
-      .maybeSingle();
-
+    // Cek Idempotensi (NFR-08)
+    const responsSama = responsSamaRes.data;
+    const progresDb = progRes.data;
     if (responsSama) {
-      // Ambil progres terkini
-      const { data: progTerkini } = await supabase
-        .from('aktivitas_progres')
-        .select('status, jumlah_salah, tingkat_tertinggi')
-        .eq('siswa_id', konteks.user.id)
-        .eq('aktivitas_id', id)
-        .single();
-
       return NextResponse.json({
         ok: true,
         data: {
           benar: responsSama.benar,
-          status: progTerkini?.status || 'berlangsung',
-          jumlah_salah: progTerkini?.jumlah_salah || 0,
+          status: progresDb?.status || 'berlangsung',
+          jumlah_salah: progresDb?.jumlah_salah || 0,
           detail_item: responsSama.detail_item || null,
           idempoten: true,
         },
       });
     }
 
-    // 3. Ambil data aktivitas dan kuncinya
-    const { data: aktivitas, error: errAkt } = await supabase
-      .from('aktivitas')
-      .select(`
-        id, urutan, jenis, konten,
-        fase:fase_id (
-          id, nomor,
-          misi:misi_id (
-            id, nomor, auto_t1_setelah_salah
-          )
-        )
-      `)
-      .eq('id', id)
-      .maybeSingle();
-
-    if (errAkt || !aktivitas) {
+    const aktivitas = aktRes.data;
+    if (aktRes.error || !aktivitas) {
       return NextResponse.json(
         { ok: false, error: { kode: 'TIDAK_ADA', pesan: 'Aktivitas tidak ditemukan.' } },
         { status: 404 }
       );
     }
 
-    const { data: kunciData, error: errKunci } = await supabase
-      .from('aktivitas_kunci')
-      .select('kunci, pembahasan')
-      .eq('aktivitas_id', id)
-      .single();
-
-    if (errKunci || !kunciData) {
+    const kunciData = kunciRes.data;
+    if (kunciRes.error || !kunciData) {
       return NextResponse.json(
         { ok: false, error: { kode: 'SERVER', pesan: 'Kunci aktivitas belum disetel.' } },
         { status: 500 }
       );
     }
 
-    // 4. Ambil progres siswa
-    const { data: progresDb } = await supabase
-      .from('aktivitas_progres')
-      .select('status, jumlah_salah, tingkat_tertinggi')
-      .eq('siswa_id', konteks.user.id)
-      .eq('aktivitas_id', id)
-      .maybeSingle();
-
     const currentStatus: StatusAktivitas = progresDb?.status || 'berlangsung';
     const currentJumlahSalah = progresDb?.jumlah_salah || 0;
     const currentTingkat = (progresDb?.tingkat_tertinggi || 0) as 0 | 1 | 2 | 3;
 
-    // Jika sudah selesai atau dibantu, tolak dengan 409 SUDAH_SELESAI (kecuali Mode Uji Validasi)
     if (!konteks.bypassKunci && (currentStatus === 'selesai' || currentStatus === 'dibantu')) {
       return NextResponse.json(
         {
@@ -144,7 +152,8 @@ export async function POST(
       );
     }
 
-    // 5. Evaluasi Jawaban di Server (lib/engine/evaluasi)
+    // 2. Evaluasi Jawaban & Transisi Scaffolding di Server (tanpa AI / deterministik)
+    console.time(`${labelTotal}:evaluasi`);
     const satuanDikunci = (aktivitas.konten as any)?.satuan_dikunci || null;
     const hasilEvaluasi = evaluasiJawaban(
       aktivitas.jenis,
@@ -156,7 +165,6 @@ export async function POST(
     const misi = (aktivitas as any).fase.misi;
     const autoT1Setelah = misi.auto_t1_setelah_salah as 1 | 2 | null;
 
-    // 6. Hitung Transisi Status & Petunjuk (lib/engine/petunjuk)
     const transisi = setelahJawaban(
       {
         jumlahSalah: currentJumlahSalah,
@@ -166,115 +174,85 @@ export async function POST(
       hasilEvaluasi.benar,
       { autoT1Setelah }
     );
+    console.timeEnd(`${labelTotal}:evaluasi`);
 
-    // 7. Ambil Catatan Belajar jika Jawaban Salah (BR-09, FR-19)
+    // 3. Ambil Catatan Belajar (jika salah) & Petunjuk Otomatis (jika terbuka) secara paralel
+    let targetOpsiId: string | null = null;
+    if (!hasilEvaluasi.benar && typeof jawaban === 'object' && jawaban !== null) {
+      if ('pilihan' in jawaban) {
+        targetOpsiId = Array.isArray(jawaban.pilihan)
+          ? jawaban.pilihan[0]
+          : String(jawaban.pilihan);
+      } else if ('peta' in jawaban) {
+        for (const [butirId, kolomId] of Object.entries(jawaban.peta)) {
+          if (kunciData.kunci?.peta?.[butirId] !== kolomId) {
+            targetOpsiId = `item:${butirId}`;
+            break;
+          }
+        }
+      } else if ('urutan' in jawaban && Array.isArray(jawaban.urutan)) {
+        for (let i = 0; i < jawaban.urutan.length; i++) {
+          if (kunciData.kunci?.urutan?.[i] !== jawaban.urutan[i]) {
+            targetOpsiId = `item:${jawaban.urutan[i]}`;
+            break;
+          }
+        }
+      } else if ('nilai' in jawaban && hasilEvaluasi.detail_item?.nilai_benar === false) {
+        targetOpsiId = 'item:nilai';
+      } else if ('satuan' in jawaban && hasilEvaluasi.detail_item?.satuan_benar === false) {
+        targetOpsiId = 'item:satuan';
+      } else if ('keliru' in jawaban && Array.isArray(jawaban.keliru)) {
+        targetOpsiId = jawaban.keliru[0] || null;
+      }
+    }
+
+    console.time(`${labelTotal}:db_umpan_balik`);
+    const [cbListRes, petRes] = await Promise.all([
+      !hasilEvaluasi.benar
+        ? supabase
+            .from('catatan_belajar')
+            .select(`
+              opsi_id, miskonsepsi, penjelasan,
+              materi:materi_bagian_id (
+                kode, judul
+              )
+            `)
+            .eq('aktivitas_id', id)
+        : Promise.resolve({ data: null }),
+      transisi.bukaOtomatis
+        ? supabase
+            .from('petunjuk')
+            .select('isi')
+            .eq('aktivitas_id', id)
+            .eq('tingkat', transisi.bukaOtomatis)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+    ]);
+    console.timeEnd(`${labelTotal}:db_umpan_balik`);
+
     let catatanBelajar: any = null;
-    if (!hasilEvaluasi.benar) {
-      // Ambil catatan berdasarkan opsi yang dipilih atau item yang keliru
-      let targetOpsiId: string | null = null;
-      if (typeof jawaban === 'object' && jawaban !== null) {
-        if ('pilihan' in jawaban) {
-          targetOpsiId = Array.isArray(jawaban.pilihan) ? jawaban.pilihan[0] : String(jawaban.pilihan);
-        } else if ('peta' in jawaban) {
-          // Cari item pertama yang salah pada sortir kolom
-          for (const [butirId, kolomId] of Object.entries(jawaban.peta)) {
-            if (kunciData.kunci?.peta?.[butirId] !== kolomId) {
-              targetOpsiId = `item:${butirId}`;
-              break;
-            }
-          }
-        } else if ('urutan' in jawaban && Array.isArray(jawaban.urutan)) {
-          for (let i = 0; i < jawaban.urutan.length; i++) {
-            if (kunciData.kunci?.urutan?.[i] !== jawaban.urutan[i]) {
-              targetOpsiId = `item:${jawaban.urutan[i]}`;
-              break;
-            }
-          }
-        } else if ('nilai' in jawaban && hasilEvaluasi.detail_item?.nilai_benar === false) {
-          targetOpsiId = 'item:nilai';
-        } else if ('satuan' in jawaban && hasilEvaluasi.detail_item?.satuan_benar === false) {
-          targetOpsiId = 'item:satuan';
-        } else if ('keliru' in jawaban && Array.isArray(jawaban.keliru)) {
-          targetOpsiId = jawaban.keliru[0] || null;
-        }
-      }
-
-      if (targetOpsiId) {
-        const { data: cb } = await supabase
-          .from('catatan_belajar')
-          .select(`
-            miskonsepsi, penjelasan,
-            materi:materi_bagian_id (
-              kode, judul
-            )
-          `)
-          .eq('aktivitas_id', id)
-          .eq('opsi_id', targetOpsiId)
-          .maybeSingle();
-
-        if (cb) {
-          catatanBelajar = {
-            miskonsepsi: cb.miskonsepsi,
-            penjelasan: cb.penjelasan,
-            materi: cb.materi || null,
-          };
-        }
-      }
-
-      // Fallback jika opsi_id spesifik tidak ada, ambil salah satu catatan belajar aktivitas ini
-      if (!catatanBelajar) {
-        const { data: cbFallback } = await supabase
-          .from('catatan_belajar')
-          .select(`
-            miskonsepsi, penjelasan,
-            materi:materi_bagian_id (
-              kode, judul
-            )
-          `)
-          .eq('aktivitas_id', id)
-          .limit(1)
-          .maybeSingle();
-
-        if (cbFallback) {
-          catatanBelajar = {
-            miskonsepsi: cbFallback.miskonsepsi,
-            penjelasan: cbFallback.penjelasan,
-            materi: cbFallback.materi || null,
-          };
-        }
-      }
-    }
-
-    // 8. Petunjuk Otomatis (Fading Misi 1 / Misi 2)
-    let petunjukOtomatis: { tingkat: number; isi: string } | null = null;
-    if (transisi.bukaOtomatis) {
-      const { data: pet } = await supabase
-        .from('petunjuk')
-        .select('isi')
-        .eq('aktivitas_id', id)
-        .eq('tingkat', transisi.bukaOtomatis)
-        .maybeSingle();
-
-      if (pet) {
-        petunjukOtomatis = {
-          tingkat: transisi.bukaOtomatis,
-          isi: pet.isi,
+    if (cbListRes.data && cbListRes.data.length > 0) {
+      const cbMatch =
+        (targetOpsiId
+          ? cbListRes.data.find((item: any) => item.opsi_id === targetOpsiId)
+          : null) || cbListRes.data[0];
+      if (cbMatch) {
+        catatanBelajar = {
+          miskonsepsi: cbMatch.miskonsepsi,
+          penjelasan: cbMatch.penjelasan,
+          materi: cbMatch.materi || null,
         };
-
-        // Catat di pemakaian_petunjuk (jika bukan mode uji validasi)
-        if (konteks.simpan) {
-          await supabase.from('pemakaian_petunjuk').insert({
-            siswa_id: konteks.user.id,
-            aktivitas_id: id,
-            tingkat: transisi.bukaOtomatis,
-            pemicu: 'otomatis',
-            setelah_salah_ke: transisi.jumlahSalah,
-          });
-        }
       }
     }
 
-    // 9. Pembahasan (HANYA bila transisi.pembahasan === true atau status dibantu)
+    let petunjukOtomatis: { tingkat: number; isi: string } | null = null;
+    if (transisi.bukaOtomatis && petRes.data) {
+      petunjukOtomatis = {
+        tingkat: transisi.bukaOtomatis,
+        isi: petRes.data.isi,
+      };
+    }
+
     let pembahasan: string | null = null;
     if (transisi.pembahasan || transisi.status === 'dibantu') {
       pembahasan =
@@ -283,7 +261,6 @@ export async function POST(
           : kunciData.pembahasan?.penjelasan || JSON.stringify(kunciData.pembahasan);
     }
 
-    // 10. Hitung `dapat_diminta` baru
     const dapatDiminta: number[] = [];
     if (transisi.status === 'berlangsung') {
       if (transisi.tingkatTertinggi === 0) {
@@ -295,50 +272,64 @@ export async function POST(
       }
     }
 
-    // 11. Simpan Transaksi ke Database (Atomic)
+    // 4. Simpan perubahan progres: respons_siswa wajib lebih dulu sebelum aktivitas_progres
+    // agar trigger trg_fn_validasi_progres_aktivitas (BR-04) melihat rekaman benar=true
     if (konteks.simpan) {
-      // Hitung percobaan_ke
-      const { count } = await supabase
-        .from('respons_siswa')
-        .select('id', { count: 'exact', head: true })
-        .eq('siswa_id', konteks.user.id)
-        .eq('aktivitas_id', id);
+      console.time(`${labelTotal}:db_simpan`);
+      const percobaanKe = (countRes.count || 0) + 1;
+      const sekarang = new Date().toISOString();
 
-      const percobaanKe = (count || 0) + 1;
+      const batchAwal: PromiseLike<{ error: any }>[] = [
+        supabase.from('respons_siswa').insert({
+          siswa_id: konteks.user.id,
+          aktivitas_id: id,
+          id_kiriman,
+          percobaan_ke: percobaanKe,
+          jawaban,
+          benar: hasilEvaluasi.benar,
+          detail_item: hasilEvaluasi.detail_item || null,
+          durasi_detik: durasi_detik || 0,
+          dijawab_pada: sekarang,
+        }),
+        supabase.from('posisi_terakhir').upsert({
+          siswa_id: konteks.user.id,
+          jenis: 'misi',
+          rujukan_id: id,
+          diubah_pada: sekarang,
+        }),
+      ];
 
-      // Insert respons_siswa
-      await supabase.from('respons_siswa').insert({
-        siswa_id: konteks.user.id,
-        aktivitas_id: id,
-        id_kiriman,
-        percobaan_ke: percobaanKe,
-        jawaban,
-        benar: hasilEvaluasi.benar,
-        detail_item: hasilEvaluasi.detail_item || null,
-        durasi_detik: durasi_detik || 0,
-        dijawab_pada: new Date().toISOString(),
-      });
+      if (petunjukOtomatis) {
+        batchAwal.push(
+          supabase.from('pemakaian_petunjuk').insert({
+            siswa_id: konteks.user.id,
+            aktivitas_id: id,
+            tingkat: petunjukOtomatis.tingkat,
+            pemicu: 'otomatis',
+            setelah_salah_ke: transisi.jumlahSalah,
+          })
+        );
+      }
 
-      // Upsert aktivitas_progres
-      await supabase.from('aktivitas_progres').upsert({
+      const hasilAwal = await Promise.all(batchAwal);
+      if (hasilAwal[0]?.error) {
+        throw hasilAwal[0].error;
+      }
+
+      const { error: errProg } = await supabase.from('aktivitas_progres').upsert({
         siswa_id: konteks.user.id,
         aktivitas_id: id,
         status: transisi.status,
         jumlah_salah: transisi.jumlahSalah,
         tingkat_tertinggi: transisi.tingkatTertinggi,
         selesai_pada:
-          transisi.status === 'selesai' || transisi.status === 'dibantu'
-            ? new Date().toISOString()
-            : null,
+          transisi.status === 'selesai' || transisi.status === 'dibantu' ? sekarang : null,
       });
 
-      // Update posisi_terakhir
-      await supabase.from('posisi_terakhir').upsert({
-        siswa_id: konteks.user.id,
-        jenis: 'misi',
-        rujukan_id: id,
-        diubah_pada: new Date().toISOString(),
-      });
+      if (errProg) {
+        throw errProg;
+      }
+      console.timeEnd(`${labelTotal}:db_simpan`);
     }
 
     return NextResponse.json({
@@ -364,5 +355,7 @@ export async function POST(
       { ok: false, error: { kode: 'SERVER', pesan: err.message || 'Terjadi kesalahan server.' } },
       { status: 500 }
     );
+  } finally {
+    console.timeEnd(`${labelTotal}:total`);
   }
 }

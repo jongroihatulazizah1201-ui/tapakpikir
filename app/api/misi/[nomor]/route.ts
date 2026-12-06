@@ -28,34 +28,46 @@ export async function GET(
 
     const supabase = createServiceClient();
 
-    // 1. Cek Sesi Belajar (Guru menutup sesi -> 423 SESI_DITUTUP)
-    if (konteks.profil.peran === 'siswa' && konteks.profil.kelas_id) {
-      const { data: sesi } = await supabase
-        .from('sesi_belajar')
-        .select('terbuka')
-        .eq('kelas_id', konteks.profil.kelas_id)
-        .maybeSingle();
+    // 1 & 2. Cek Sesi Belajar + Ambil Data Misi (+ Misi Sebelum jika > 1) secara paralel
+    const sesiPromise =
+      konteks.profil.peran === 'siswa' && konteks.profil.kelas_id
+        ? supabase
+            .from('sesi_belajar')
+            .select('terbuka')
+            .eq('kelas_id', konteks.profil.kelas_id)
+            .maybeSingle()
+        : Promise.resolve({ data: null });
 
-      if (sesi && !sesi.terbuka) {
-        return NextResponse.json(
-          {
-            ok: false,
-            error: {
-              kode: 'SESI_DITUTUP',
-              pesan: 'Sesi belajar untuk kelas Anda sedang ditutup oleh guru.',
-            },
-          },
-          { status: 423 }
-        );
-      }
-    }
-
-    // 2. Ambil Data Misi
-    const { data: misi, error: errMisi } = await supabase
+    const misiPromise = supabase
       .from('misi')
       .select('id, nomor, judul, konteks_masalah, auto_t1_setelah_salah, terbit')
       .eq('nomor', nomorMisi)
       .maybeSingle();
+
+    const misiSebelumPromise =
+      !konteks.bypassKunci && nomorMisi > 1
+        ? supabase
+            .from('misi')
+            .select('id, nomor, judul')
+            .eq('nomor', nomorMisi - 1)
+            .single()
+        : Promise.resolve({ data: null });
+
+    const [{ data: sesi }, { data: misi, error: errMisi }, { data: misiSebelum }] =
+      await Promise.all([sesiPromise, misiPromise, misiSebelumPromise]);
+
+    if (sesi && !sesi.terbuka) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: {
+            kode: 'SESI_DITUTUP',
+            pesan: 'Sesi belajar untuk kelas Anda sedang ditutup oleh guru.',
+          },
+        },
+        { status: 423 }
+      );
+    }
 
     if (errMisi || !misi) {
       return NextResponse.json(
@@ -64,96 +76,118 @@ export async function GET(
       );
     }
 
-    // 3. Aturan Penguncian Misi (BR-02, FR-09)
-    // Misi 1 selalu terbuka. Misi 2 butuh Misi 1 selesai + refleksi. Misi 3 butuh Misi 2 selesai + refleksi.
-    if (!konteks.bypassKunci && nomorMisi > 1) {
+    // 3. Aturan Penguncian Misi (BR-02, FR-09) secara batch paralel (tanpa loop N+1)
+    if (!konteks.bypassKunci && nomorMisi > 1 && misiSebelum) {
       const misiSebelumNomor = nomorMisi - 1;
-      const { data: misiSebelum } = await supabase
-        .from('misi')
-        .select('id, nomor, judul')
-        .eq('nomor', misiSebelumNomor)
-        .single();
-
-      if (misiSebelum) {
-        // Cek apakah refleksi misi sebelumnya sudah ada
-        const { data: refleksiSebelum } = await supabase
+      const [{ data: refleksiSebelum }, { data: faseSebelumList }] = await Promise.all([
+        supabase
           .from('refleksi')
           .select('id')
           .eq('siswa_id', konteks.user.id)
           .eq('misi_id', misiSebelum.id)
-          .maybeSingle();
-
-        // Cek status 5 fase misi sebelumnya
-        const { data: faseSebelumList } = await supabase
+          .maybeSingle(),
+        supabase
           .from('fase')
-          .select('id, nomor')
-          .eq('misi_id', misiSebelum.id)
-          .order('nomor');
+          .select('id')
+          .eq('misi_id', misiSebelum.id),
+      ]);
 
-        let semuaFaseSebelumSelesai = true;
-        if (faseSebelumList && faseSebelumList.length > 0) {
-          for (const f of faseSebelumList) {
-            const { data: aktList } = await supabase
-              .from('aktivitas')
-              .select('id')
-              .eq('fase_id', f.id)
-              .eq('terbit', true);
+      let semuaFaseSebelumSelesai = true;
+      const faseSebelumIds = (faseSebelumList || []).map((f) => f.id);
+      if (faseSebelumIds.length > 0) {
+        const { data: aktSebelumList } = await supabase
+          .from('aktivitas')
+          .select('id')
+          .in('fase_id', faseSebelumIds)
+          .eq('terbit', true);
 
-            if (aktList && aktList.length > 0) {
-              const aktIds = aktList.map((a) => a.id);
-              const { data: progList } = await supabase
-                .from('aktivitas_progres')
-                .select('aktivitas_id, status')
-                .eq('siswa_id', konteks.user.id)
-                .in('aktivitas_id', aktIds);
+        const aktSebelumIds = (aktSebelumList || []).map((a) => a.id);
+        if (aktSebelumIds.length > 0) {
+          const { data: progSebelumList } = await supabase
+            .from('aktivitas_progres')
+            .select('aktivitas_id, status')
+            .eq('siswa_id', konteks.user.id)
+            .in('aktivitas_id', aktSebelumIds);
 
-              const selesaiCount = (progList || []).filter(
-                (p) => p.status === 'selesai' || p.status === 'dibantu'
-              ).length;
-
-              if (selesaiCount < aktList.length) {
-                semuaFaseSebelumSelesai = false;
-                break;
-              }
-            }
+          const selesaiSet = new Set(
+            (progSebelumList || [])
+              .filter((p) => p.status === 'selesai' || p.status === 'dibantu')
+              .map((p) => p.aktivitas_id)
+          );
+          if (selesaiSet.size < aktSebelumIds.length) {
+            semuaFaseSebelumSelesai = false;
           }
         }
+      }
 
-        if (!refleksiSebelum || !semuaFaseSebelumSelesai) {
-          return NextResponse.json(
-            {
-              ok: false,
-              error: {
-                kode: 'TERKUNCI',
-                pesan: `Misi ${nomorMisi} belum terbuka. Tuntaskan seluruh fase Misi ${misiSebelumNomor} (${misiSebelum.judul}) dan isi refleksinya terlebih dahulu.`,
-                rincian: {
-                  misi_sebelum: misiSebelumNomor,
-                  judul_sebelum: misiSebelum.judul,
-                  fase_selesai: semuaFaseSebelumSelesai,
-                  refleksi_tersimpan: Boolean(refleksiSebelum),
-                },
+      if (!refleksiSebelum || !semuaFaseSebelumSelesai) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: {
+              kode: 'TERKUNCI',
+              pesan: `Misi ${nomorMisi} belum terbuka. Tuntaskan seluruh fase Misi ${misiSebelumNomor} (${misiSebelum.judul}) dan isi refleksinya terlebih dahulu.`,
+              rincian: {
+                misi_sebelum: misiSebelumNomor,
+                judul_sebelum: misiSebelum.judul,
+                fase_selesai: semuaFaseSebelumSelesai,
+                refleksi_tersimpan: Boolean(refleksiSebelum),
               },
             },
-            { status: 403 }
-          );
-        }
+          },
+          { status: 403 }
+        );
       }
     }
 
-    // 4. Ambil Daftar 5 Fase Misi Ini Beserta Status Progresnya
-    const { data: faseList } = await supabase
-      .from('fase')
-      .select('id, nomor, jenis, ct_utama')
-      .eq('misi_id', misi.id)
-      .order('nomor');
+    // 4. Ambil Daftar 5 Fase + Refleksi Misi Ini secara paralel
+    const [{ data: faseList }, { data: refleksiMisiIni }] = await Promise.all([
+      supabase
+        .from('fase')
+        .select('id, nomor, jenis, ct_utama')
+        .eq('misi_id', misi.id)
+        .order('nomor'),
+      supabase
+        .from('refleksi')
+        .select('id, skala_keyakinan, langkah_sulit, dibuat_pada')
+        .eq('siswa_id', konteks.user.id)
+        .eq('misi_id', misi.id)
+        .maybeSingle(),
+    ]);
 
-    // Cek apakah refleksi misi ini sudah disimpan
-    const { data: refleksiMisiIni } = await supabase
-      .from('refleksi')
-      .select('id, skala_keyakinan, langkah_sulit, dibuat_pada')
-      .eq('siswa_id', konteks.user.id)
-      .eq('misi_id', misi.id)
-      .maybeSingle();
+    // Ambil seluruh aktivitas & progresnya secara batch (menggantikan loop N+1)
+    const faseIds = (faseList || []).map((f) => f.id);
+    const { data: semuaAktList } =
+      faseIds.length > 0
+        ? await supabase
+            .from('aktivitas')
+            .select('id, fase_id, urutan, jenis')
+            .in('fase_id', faseIds)
+            .eq('terbit', true)
+            .order('urutan')
+        : { data: [] };
+
+    const semuaAktIds = (semuaAktList || []).map((a) => a.id);
+    const { data: semuaProgList } =
+      semuaAktIds.length > 0
+        ? await supabase
+            .from('aktivitas_progres')
+            .select('aktivitas_id, status')
+            .eq('siswa_id', konteks.user.id)
+            .in('aktivitas_id', semuaAktIds)
+        : { data: [] };
+
+    const progMap = new Map<string, string>();
+    (semuaProgList || []).forEach((p) => {
+      progMap.set(p.aktivitas_id, p.status);
+    });
+
+    const aktByFaseMap = new Map<string, Array<{ id: string; urutan: number; jenis: string }>>();
+    (semuaAktList || []).forEach((a) => {
+      const arr = aktByFaseMap.get(a.fase_id) || [];
+      arr.push({ id: a.id, urutan: a.urutan, jenis: a.jenis });
+      aktByFaseMap.set(a.fase_id, arr);
+    });
 
     const resultFase: Array<{
       id: string;
@@ -174,14 +208,8 @@ export async function GET(
     let faseSebelumnyaSelesai = true;
 
     for (const f of faseList || []) {
-      const { data: aktList } = await supabase
-        .from('aktivitas')
-        .select('id, urutan, jenis')
-        .eq('fase_id', f.id)
-        .eq('terbit', true)
-        .order('urutan');
-
-      const totalAkt = aktList?.length || 0;
+      const aktList = aktByFaseMap.get(f.id) || [];
+      const totalAkt = aktList.length;
       let aktSelesaiCount = 0;
       let aktDibantuCount = 0;
 
@@ -194,19 +222,14 @@ export async function GET(
 
       let aktSebelumnyaSelesai = true;
 
-      for (const a of aktList || []) {
-        const { data: prog } = await supabase
-          .from('aktivitas_progres')
-          .select('status, jumlah_salah, tingkat_tertinggi')
-          .eq('siswa_id', konteks.user.id)
-          .eq('aktivitas_id', a.id)
-          .maybeSingle();
+      for (const a of aktList) {
+        const progStatus = progMap.get(a.id);
 
         let aStatus: StatusNode = 'terkunci';
-        if (prog?.status === 'selesai') {
+        if (progStatus === 'selesai') {
           aStatus = 'selesai';
           aktSelesaiCount++;
-        } else if (prog?.status === 'dibantu') {
+        } else if (progStatus === 'dibantu') {
           aStatus = 'dibantu';
           aktDibantuCount++;
         } else if (konteks.bypassKunci || (faseSebelumnyaSelesai && aktSebelumnyaSelesai)) {
@@ -224,12 +247,14 @@ export async function GET(
       }
 
       const totalBerhasil = aktSelesaiCount + aktDibantuCount;
-      const faseSelesai = totalAkt > 0 && totalBerhasil === totalAkt;
+      const faseAktivitasTuntas = totalAkt > 0 && totalBerhasil === totalAkt;
+      const bolehTerbuka: boolean = Boolean(konteks.bypassKunci || faseSebelumnyaSelesai);
+      const faseSelesai: boolean = bolehTerbuka && faseAktivitasTuntas;
 
       let faseStatus: StatusNode = 'terkunci';
       if (faseSelesai) {
         faseStatus = aktDibantuCount > 0 ? 'dibantu' : 'selesai';
-      } else if (konteks.bypassKunci || faseSebelumnyaSelesai) {
+      } else if (bolehTerbuka) {
         faseStatus = 'terbuka';
       }
 

@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   ChevronRight,
+  ChevronDown,
+  Compass,
   HelpCircle,
   Send,
   CheckCircle2,
@@ -25,6 +27,9 @@ import { KartuUmpanBalik, CatatanBelajarData } from '@/components/misi/KartuUmpa
 import { PembahasanDibantu } from '@/components/misi/PembahasanDibantu';
 import { HalamanTerkunci } from '@/components/misi/HalamanTerkunci';
 import PopUpP03SesiDitutup from '@/components/PopUpP03SesiDitutup';
+import { useDeteksiKeluarLayar } from '@/hooks/useDeteksiKeluarLayar';
+import { BannerIntegritas } from '@/components/BannerIntegritas';
+import { IlustrasiTantanganMisi } from '@/components/misi/IlustrasiTantanganMisi';
 import {
   kirimJawabanDenganKetahanan,
   StatusKirimUlang,
@@ -85,6 +90,7 @@ export default function AktivitasFasePage({
 
   // State Memuat Data
   const [loading, setLoading] = useState(true);
+  const [loadingAktivitas, setLoadingAktivitas] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [loadingPetunjuk, setLoadingPetunjuk] = useState(false);
   const [errorTerkunci, setErrorTerkunci] = useState<{
@@ -119,6 +125,26 @@ export default function AktivitasFasePage({
   // Bottom Sheet Petunjuk (S-15)
   const [panelPetunjukBuka, setPanelPetunjukBuka] = useState(false);
 
+  // Toggle kartu pengingat Tantangan Masalah di tiap fase
+  const [tantanganTerbuka, setTantanganTerbuka] = useState(true);
+
+  // Jeda baca pembahasan singkat (6 detik) saat aktivitas masuk status 'dibantu'
+  const [jedaDibantuDetik, setJedaDibantuDetik] = useState(0);
+
+  useEffect(() => {
+    if (statusAktivitas !== 'dibantu') {
+      setJedaDibantuDetik(0);
+      return;
+    }
+
+    setJedaDibantuDetik(6);
+    const timer = window.setInterval(() => {
+      setJedaDibantuDetik((prev) => (prev > 1 ? prev - 1 : 0));
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [statusAktivitas, aktivitas?.id]);
+
   // Ketahanan Pengiriman (NFR-08)
   const [statusKirimUlang, setStatusKirimUlang] = useState<StatusKirimUlang | null>(null);
   const [galatKirim, setGalatKirim] = useState<string | null>(null);
@@ -126,17 +152,120 @@ export default function AktivitasFasePage({
   // Pencatatan waktu pengerjaan (durasi_detik)
   const waktuMulaiRef = useRef<number>(Date.now());
 
+  const { peringatan: peringatanKeluar, tutupPeringatan } = useDeteksiKeluarLayar({
+    aktif:
+      !loading &&
+      !errorTerkunci &&
+      !sesiDitutup &&
+      statusAktivitas === 'berlangsung' &&
+      Boolean(aktivitas?.id),
+    tipe: 'aktivitas',
+    targetId: aktivitas?.id,
+  });
+
+  // Cache lokal fase & aktivitas agar perpindahan tab Aktivitas 1 <-> 2 instan tanpa skeleton ulang
+  const loadedFaseKeyRef = useRef<string | null>(null);
+  const aktivitasCacheRef = useRef<Map<string, any>>(new Map());
+
+  function terapkanDataAktivitas(dataAkt: any) {
+    const {
+      aktivitas: akt,
+      progres: prog,
+      dapat_diminta: dd,
+      petunjuk_terbuka: pt,
+      pembahasan: pemb,
+    } = dataAkt;
+
+    setAktivitas(akt);
+    setStatusAktivitas(prog.status);
+    setJumlahSalah(prog.jumlah_salah);
+    setTingkatTertinggi(prog.tingkat_tertinggi);
+    setDapatDiminta(dd || []);
+    setPetunjukTerbuka(pt || []);
+    setPembahasan(pemb || null);
+
+    // Reset form jawaban saat berganti aktivitas
+    setJawaban(null);
+    setDetailItem(null);
+    setUmpanBalik(null);
+    waktuMulaiRef.current = Date.now();
+  }
+
+  async function ambilDanCacheAktivitas(aktId: string) {
+    const resAkt = await fetch(`/api/aktivitas/${aktId}`);
+    const jsonAkt = await resAkt.json();
+    if (resAkt.ok && jsonAkt.ok && jsonAkt.data) {
+      aktivitasCacheRef.current.set(aktId, jsonAkt.data);
+    }
+    return { resAkt, jsonAkt };
+  }
+
   // Muat data Misi dan Fase
   async function muatFaseDanAktivitas(targetAktId?: string | null) {
+    const faseKey = `${nomorMisi}-${nomorFase}`;
+    const hanyaGantiTabAktivitas =
+      loadedFaseKeyRef.current === faseKey && Boolean(targetAktId);
+
+    // Jika fase sudah dimuat dan hanya berpindah tab (?akt=), baca dari cache lokal / fetch ringan tanpa skeleton
+    if (hanyaGantiTabAktivitas && targetAktId) {
+      const cached = aktivitasCacheRef.current.get(targetAktId);
+      if (cached) {
+        terapkanDataAktivitas(cached);
+        return;
+      }
+
+      try {
+        setLoadingAktivitas(true);
+        setErrorTerkunci(null);
+        setGalatKirim(null);
+        const { resAkt, jsonAkt } = await ambilDanCacheAktivitas(targetAktId);
+        if (resAkt.status === 423) {
+          setSesiDitutup(true);
+          return;
+        }
+        if (resAkt.status === 403) {
+          setErrorTerkunci({
+            pesan: jsonAkt?.error?.pesan || 'Aktivitas ini belum terbuka.',
+            rincian: jsonAkt?.error?.rincian || null,
+          });
+          return;
+        }
+        if (!jsonAkt.ok || !jsonAkt.data) {
+          setErrorTerkunci({
+            pesan: jsonAkt?.error?.pesan || 'Gagal memuat aktivitas.',
+          });
+          return;
+        }
+        terapkanDataAktivitas(jsonAkt.data);
+      } catch (err: any) {
+        setErrorTerkunci({
+          pesan: err?.message || 'Terjadi kesalahan saat memuat aktivitas.',
+        });
+      } finally {
+        setLoadingAktivitas(false);
+      }
+      return;
+    }
+
     try {
       setLoading(true);
       setErrorTerkunci(null);
       setSesiDitutup(false);
       setGalatKirim(null);
 
-      // 1. Ambil data misi & fase
-      const resMisi = await fetch(`/api/misi/${nomorMisi}`);
-      const jsonMisi = await resMisi.json();
+      // 1. Jika targetAktId sudah ada di URL, paralelkan fetch misi & aktivitas sekaligus!
+      const misiPromise = fetch(`/api/misi/${nomorMisi}`).then(async (res) => ({
+        res,
+        json: await res.json(),
+      }));
+      const aktAwalPromise = targetAktId
+        ? ambilDanCacheAktivitas(targetAktId)
+        : Promise.resolve(null);
+
+      const [{ res: resMisi, json: jsonMisi }, aktAwalHasil] = await Promise.all([
+        misiPromise,
+        aktAwalPromise,
+      ]);
 
       if (resMisi.status === 423) {
         setSesiDitutup(true);
@@ -186,11 +315,11 @@ export default function AktivitasFasePage({
       }
 
       setFase(targetFase);
+      loadedFaseKeyRef.current = faseKey;
 
       // 2. Tentukan aktivitas yang akan dimuat
       let chosenAktId = targetAktId;
       if (!chosenAktId) {
-        // Cari aktivitas pertama yang terbuka atau belum tuntas
         const aktTerbuka =
           targetFase.aktivitas.find((a) => a.status === 'terbuka') ||
           targetFase.aktivitas.find((a) => a.status !== 'selesai' && a.status !== 'dibantu') ||
@@ -206,27 +335,17 @@ export default function AktivitasFasePage({
         return;
       }
 
-      // 3. Ambil detail aktivitas
-      await muatDetailAktivitas(chosenAktId);
-    } catch (err: any) {
-      setErrorTerkunci({
-        pesan: err?.message || 'Terjadi kesalahan jaringan.',
-      });
-    } finally {
-      setLoading(false);
-    }
-  }
+      // 3. Gunakan hasil paralel jika sudah ada, atau ambil detail aktivitas
+      const hasilAkt =
+        aktAwalHasil && targetAktId === chosenAktId
+          ? aktAwalHasil
+          : await ambilDanCacheAktivitas(chosenAktId);
 
-  async function muatDetailAktivitas(aktId: string) {
-    try {
-      const resAkt = await fetch(`/api/aktivitas/${aktId}`);
-      const jsonAkt = await resAkt.json();
-
+      const { resAkt, jsonAkt } = hasilAkt;
       if (resAkt.status === 423) {
         setSesiDitutup(true);
         return;
       }
-
       if (resAkt.status === 403) {
         setErrorTerkunci({
           pesan: jsonAkt?.error?.pesan || 'Aktivitas ini belum terbuka.',
@@ -234,7 +353,6 @@ export default function AktivitasFasePage({
         });
         return;
       }
-
       if (!jsonAkt.ok || !jsonAkt.data) {
         setErrorTerkunci({
           pesan: jsonAkt?.error?.pesan || 'Gagal memuat aktivitas.',
@@ -242,31 +360,27 @@ export default function AktivitasFasePage({
         return;
       }
 
-      const {
-        aktivitas: akt,
-        progres: prog,
-        dapat_diminta: dd,
-        petunjuk_terbuka: pt,
-        pembahasan: pemb,
-      } = jsonAkt.data;
+      terapkanDataAktivitas(jsonAkt.data);
 
-      setAktivitas(akt);
-      setStatusAktivitas(prog.status);
-      setJumlahSalah(prog.jumlah_salah);
-      setTingkatTertinggi(prog.tingkat_tertinggi);
-      setDapatDiminta(dd || []);
-      setPetunjukTerbuka(pt || []);
-      setPembahasan(pemb || null);
+      // 4. Prefetch aktivitas lain di fase yang sama (jika sudah terbuka) di background secara paralel
+      const siblingIds = targetFase.aktivitas
+        .filter(
+          (a) =>
+            a.id !== chosenAktId &&
+            a.status !== 'terkunci' &&
+            !aktivitasCacheRef.current.has(a.id)
+        )
+        .map((a) => a.id);
 
-      // Reset form jawaban saat berganti aktivitas
-      setJawaban(null);
-      setDetailItem(null);
-      setUmpanBalik(null);
-      waktuMulaiRef.current = Date.now();
+      if (siblingIds.length > 0) {
+        Promise.all(siblingIds.map((id) => ambilDanCacheAktivitas(id).catch(() => null)));
+      }
     } catch (err: any) {
       setErrorTerkunci({
-        pesan: err?.message || 'Terjadi kesalahan saat memuat aktivitas.',
+        pesan: err?.message || 'Terjadi kesalahan jaringan.',
       });
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -342,22 +456,33 @@ export default function AktivitasFasePage({
           catatanBelajar: d.catatan_belajar || null,
         });
 
-        // Trigger Auto-T1 jika server mengirim petunjuk_otomatis (Misi 1 & 2)
+        // Trigger Auto-T1 jika server mengirim petunjuk_otomatis (Misi 1 & 2) langsung ke state lokal
         if (d.petunjuk_otomatis) {
-          // Muat ulang daftar petunjuk agar T1 langsung terlihat di panel
-          await perbaruiDaftarPetunjuk();
+          setPetunjukTerbuka((prev) => {
+            const sudahAda = prev.some((p) => p.tingkat === d.petunjuk_otomatis.tingkat);
+            if (sudahAda) return prev;
+            return [...prev, d.petunjuk_otomatis].sort((a, b) => a.tingkat - b.tingkat);
+          });
           setPanelPetunjukBuka(true);
         }
 
-        // Jika berhasil, perbarui status fase di navigasi
+        // Hapus cache aktivitas ini agar sinkron saat berpindah tab kembali
+        aktivitasCacheRef.current.delete(aktivitas.id);
+
+        // Jika berhasil, perbarui status fase & buka aktivitas berikutnya di navigasi
         if (d.status === 'selesai' || d.status === 'dibantu') {
           setFase((prev) => {
             if (!prev) return prev;
+            const idxAkt = prev.aktivitas.findIndex((a) => a.id === aktivitas.id);
             return {
               ...prev,
-              aktivitas: prev.aktivitas.map((a) =>
-                a.id === aktivitas.id ? { ...a, status: d.status } : a
-              ),
+              aktivitas: prev.aktivitas.map((a, idx) => {
+                if (a.id === aktivitas.id) return { ...a, status: d.status };
+                if (idx === idxAkt + 1 && a.status === 'terkunci') {
+                  return { ...a, status: 'terbuka' };
+                }
+                return a;
+              }),
             };
           });
         }
@@ -371,22 +496,6 @@ export default function AktivitasFasePage({
     } finally {
       setSubmitting(false);
       setStatusKirimUlang(null);
-    }
-  }
-
-  async function perbaruiDaftarPetunjuk() {
-    if (!aktivitas) return;
-    try {
-      const res = await fetch(`/api/aktivitas/${aktivitas.id}`);
-      const json = await res.json();
-      if (json.ok && json.data) {
-        setPetunjukTerbuka(json.data.petunjuk_terbuka || []);
-        setTingkatTertinggi(json.data.progres?.tingkat_tertinggi || 0);
-        setDapatDiminta(json.data.dapat_diminta || []);
-        if (json.data.pembahasan) setPembahasan(json.data.pembahasan);
-      }
-    } catch {
-      // Abaikan
     }
   }
 
@@ -405,6 +514,7 @@ export default function AktivitasFasePage({
       const json = await res.json();
 
       if (json.ok && json.data) {
+        aktivitasCacheRef.current.delete(aktivitas.id);
         const d = json.data;
         setStatusAktivitas(d.status);
         setTingkatTertinggi(d.tingkat_tertinggi);
@@ -453,10 +563,10 @@ export default function AktivitasFasePage({
   if (loading) {
     return (
       <div className="space-y-4 py-6 max-w-lg mx-auto">
-        <div className="h-6 w-36 bg-neutral-200 rounded animate-pulse" />
-        <div className="h-8 w-2/3 bg-neutral-200 rounded animate-pulse" />
-        <div className="h-64 bg-neutral-100 rounded-3xl animate-pulse" />
-        <div className="h-14 bg-neutral-200 rounded-2xl animate-pulse" />
+        <div className="h-6 w-36 bg-muted rounded animate-pulse" />
+        <div className="h-8 w-2/3 bg-muted rounded animate-pulse" />
+        <div className="h-64 bg-muted rounded-3xl animate-pulse" />
+        <div className="h-14 bg-muted rounded-lg animate-pulse" />
       </div>
     );
   }
@@ -490,7 +600,7 @@ export default function AktivitasFasePage({
       <div className="flex items-center justify-between gap-2">
         <Link
           href={`/misi/${nomorMisi}`}
-          className="inline-flex items-center gap-2 text-[14px] font-extrabold text-neutral-900 hover:bg-neutral-100 min-h-[48px] px-3 rounded-full border-2 border-neutral-300 bg-white"
+          className="inline-flex items-center gap-2 text-[14px] font-extrabold text-foreground hover:bg-muted min-h-[48px] px-3 rounded-full border-2 border-border bg-card"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Misi {nomorMisi}</span>
@@ -499,39 +609,70 @@ export default function AktivitasFasePage({
         {/* Indikator Status Aktivitas */}
         <div className="flex items-center gap-1.5">
           {statusAktivitas === 'selesai' && (
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-300 px-3 py-1 rounded-full">
-              <CheckCircle2 className="w-4 h-4 text-neutral-900" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-foreground bg-muted border-2 border-border px-3 py-1 rounded-full">
+              <CheckCircle2 className="w-4 h-4 text-foreground" aria-hidden="true" />
               Selesai
             </span>
           )}
           {statusAktivitas === 'dibantu' && (
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-neutral-900 bg-neutral-100 border-2 border-neutral-900 px-3 py-1 rounded-full">
-              <HelpCircle className="w-4 h-4 text-neutral-900" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-foreground bg-muted border-2 border-primary px-3 py-1 rounded-full">
+              <HelpCircle className="w-4 h-4 text-foreground" aria-hidden="true" />
               Dibantu
             </span>
           )}
           {statusAktivitas === 'berlangsung' && (
-            <span className="text-[14px] font-extrabold text-neutral-900 bg-neutral-100 px-3 py-1 rounded-full border-2 border-neutral-300">
+            <span className="text-[14px] font-extrabold text-foreground bg-muted px-3 py-1 rounded-full border-2 border-border">
               Percobaan {jumlahSalah + 1}
             </span>
           )}
         </div>
       </div>
 
+      <BannerIntegritas peringatan={peringatanKeluar} onTutup={tutupPeringatan} />
+
       {/* 2. Judul Fase & Badge CT */}
       <div className="space-y-1.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[14px] font-extrabold text-neutral-600 uppercase tracking-wider">
+          <span className="text-[14px] font-extrabold text-muted-foreground uppercase tracking-wider">
             Fase {nomorFase} dari 5
           </span>
-          <span className="text-[14px] font-extrabold px-3 py-0.5 rounded-full bg-neutral-100 text-neutral-900 border-2 border-neutral-300">
+          <span className="text-[14px] font-extrabold px-3 py-0.5 rounded-full bg-muted text-foreground border-2 border-border">
             CT: {infoFase.labelCt}
           </span>
         </div>
-        <h1 className="text-[24px] leading-[30px] font-extrabold text-neutral-900">
+        <h1 className="text-[24px] leading-[30px] font-extrabold text-foreground">
           {infoFase.judul}
         </h1>
       </div>
+
+      {/* Pengingat Tantangan Masalah Misi (agar siswa tidak perlu bolak-balik halaman) */}
+      {misi.konteks_masalah && (
+        <div className="rounded-xl border-2 border-[#57B4BA]/60 bg-[#F4FAFD] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setTantanganTerbuka((prev) => !prev)}
+            className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#EBF6FA] transition-colors"
+            aria-expanded={tantanganTerbuka}
+          >
+            <span className="inline-flex items-center gap-2 text-[13px] font-extrabold text-[#015551]">
+              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Tantangan Masalah: {misi.judul}</span>
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 text-[#015551] shrink-0 transition-transform ${
+                tantanganTerbuka ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+          {tantanganTerbuka && (
+            <div className="px-3.5 pb-3 pt-1.5 space-y-2.5 text-[13px] leading-[20px] font-semibold text-foreground border-t border-[#57B4BA]/30">
+              <p>{misi.konteks_masalah}</p>
+              <IlustrasiTantanganMisi nomorMisi={misi.nomor} kompak />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 3. Stepper Multi-Aktivitas jika fase memiliki > 1 aktivitas (mis. Fase 4) */}
       {fase.aktivitas.length > 1 && (
@@ -547,10 +688,10 @@ export default function AktivitasFasePage({
                 onClick={() => {
                   router.push(`/misi/${nomorMisi}/fase/${nomorFase}?akt=${aktItem.id}`);
                 }}
-                className={`flex-1 py-2 px-3 rounded-full text-[15px] font-extrabold flex items-center justify-center gap-1.5 min-h-[48px] border-2 border-neutral-300 ${
+                className={`flex-1 py-2 px-3 rounded-full text-[15px] font-extrabold flex items-center justify-center gap-1.5 min-h-[48px] border-2 border-border ${
                   isAktif
-                    ? 'bg-neutral-900 text-white'
-                    : 'bg-white text-neutral-900 hover:bg-neutral-100'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-card text-foreground hover:bg-muted'
                 }`}
               >
                 <span>Aktivitas {idx + 1}</span>
@@ -563,22 +704,22 @@ export default function AktivitasFasePage({
 
       {/* 4. Banner Retry Ketahanan Jaringan (NFR-08) */}
       {statusKirimUlang?.sedangKirimUlang && (
-        <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl flex items-center gap-2 text-neutral-900 text-xs font-medium animate-pulse">
-          <RefreshCw className="w-4 h-4 animate-spin text-neutral-600 flex-shrink-0" />
+        <div className="p-3 bg-muted border border-border rounded-md flex items-center gap-2 text-foreground text-xs font-medium animate-pulse">
+          <RefreshCw className="w-4 h-4 animate-spin text-muted-foreground flex-shrink-0" />
           <span>{statusKirimUlang.pesan}</span>
         </div>
       )}
 
       {/* Banner Galat Jaringan */}
       {galatKirim && (
-        <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl flex items-start gap-2 text-neutral-900 text-xs font-medium">
-          <AlertTriangle className="w-4 h-4 text-neutral-600 flex-shrink-0 mt-0.5" />
+        <div className="p-3 bg-muted border border-border rounded-md flex items-start gap-2 text-foreground text-xs font-medium">
+          <AlertTriangle className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p>{galatKirim}</p>
             <button
               type="button"
               onClick={handlePeriksaJawaban}
-              className="text-xs font-bold text-neutral-900 underline hover:no-underline"
+              className="text-xs font-bold text-foreground underline hover:no-underline"
             >
               Coba Kirim Ulang Sekarang
             </button>
@@ -586,19 +727,27 @@ export default function AktivitasFasePage({
         </div>
       )}
 
-      {/* 5. Komponen Renderer Aktivitas Dinamis */}
-      <div className="bg-white p-5 rounded-md border-2 border-neutral-300 space-y-4">
-        <RendererAktivitas
-          jenis={aktivitas.jenis}
-          konten={aktivitas.konten}
-          jawaban={jawaban}
-          onChange={(val) => {
-            setJawaban(val);
-            if (detailItem) setDetailItem(null);
-          }}
-          disabled={submitting || isSudahTuntas}
-          detailItem={detailItem}
-        />
+      {/* 5. Komponen Renderer Aktivitas Dinamis (atau skeleton ringan saat pindah tab) */}
+      <div className="bg-card p-5 rounded-md border-2 border-border space-y-4">
+        {loadingAktivitas ? (
+          <div className="space-y-3 py-4 animate-pulse">
+            <div className="h-4 w-3/4 bg-muted rounded" />
+            <div className="h-28 bg-muted rounded-md" />
+            <div className="h-12 bg-muted rounded-md" />
+          </div>
+        ) : (
+          <RendererAktivitas
+            jenis={aktivitas.jenis}
+            konten={aktivitas.konten}
+            jawaban={jawaban}
+            onChange={(val) => {
+              setJawaban(val);
+              if (detailItem) setDetailItem(null);
+            }}
+            disabled={submitting || isSudahTuntas}
+            detailItem={detailItem}
+          />
+        )}
       </div>
 
       {/* 6. Umpan Balik & Catatan Belajar */}
@@ -615,6 +764,7 @@ export default function AktivitasFasePage({
         <PembahasanDibantu
           pembahasan={pembahasan}
           onLanjutkan={handleLanjut}
+          jedaDetik={jedaDibantuDetik}
           labelTombol={
             isAktivitasTerakhirDiFase
               ? nomorFase < 5
@@ -630,11 +780,14 @@ export default function AktivitasFasePage({
         {isSudahTuntas ? (
           <button
             type="button"
+            disabled={statusAktivitas === 'dibantu' && jedaDibantuDetik > 0}
             onClick={handleLanjut}
-            className="w-full min-h-[56px] px-6 py-3 bg-neutral-900 text-surface border-2 border-neutral-300 rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
+            className="w-full min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-border disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
           >
             <span>
-              {isAktivitasTerakhirDiFase
+              {statusAktivitas === 'dibantu' && jedaDibantuDetik > 0
+                ? `Baca Pembahasan (${jedaDibantuDetik} dtk)...`
+                : isAktivitasTerakhirDiFase
                 ? nomorFase < 5
                   ? `Lanjut ke Fase ${nomorFase + 1}`
                   : 'Lanjut ke Refleksi Misi'
@@ -647,9 +800,9 @@ export default function AktivitasFasePage({
             <button
               type="button"
               onClick={() => setPanelPetunjukBuka(true)}
-              className="min-h-[56px] px-5 py-3 bg-white text-neutral-900 border-2 border-neutral-300 rounded-full font-extrabold text-[18px] leading-[24px] flex items-center justify-center gap-2 relative"
+              className="min-h-[56px] px-5 py-3 bg-card text-foreground border-2 border-border rounded-full font-extrabold text-[18px] leading-[24px] flex items-center justify-center gap-2 relative"
             >
-              <Lightbulb className="w-5 h-5 text-neutral-900" aria-hidden="true" />
+              <Lightbulb className="w-5 h-5 text-foreground" aria-hidden="true" />
               <span>
                 {tingkatTertinggi > 0 ? `Petunjuk ${tingkatTertinggi}` : 'Lihat Petunjuk'}
               </span>
@@ -659,7 +812,7 @@ export default function AktivitasFasePage({
               type="button"
               onClick={handlePeriksaJawaban}
               disabled={submitting || !isJawabanTerisi()}
-              className="flex-1 min-h-[56px] px-6 py-3 bg-neutral-900 text-surface border-2 border-neutral-300 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:border-neutral-200 disabled:shadow-none rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2"
+              className="flex-1 min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-border disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {submitting ? (
                 <>
@@ -686,6 +839,7 @@ export default function AktivitasFasePage({
         petunjukTerbuka={petunjukTerbuka}
         onRequestPetunjuk={handleMintaPetunjuk}
         loadingRequest={loadingPetunjuk}
+        jumlahSalah={jumlahSalah}
       />
 
       {/* Pop-up P-03 Sesi Ditutup */}

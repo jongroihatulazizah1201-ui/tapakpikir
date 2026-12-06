@@ -3,28 +3,28 @@
     {
       "kode": "M-01",
       "urutan": 1,
-      "judul": "[ISI KONTEKS] Pengenalan Tekanan Zat Padat",
+      "judul": "Fenomena Sehari-hari",
       "visual_utama": "ilustrasi-tekanan",
       "terbit": true,
-      "isi_md": "[ISI KONTEKS] Layar 1: Penjelasan singkat pengantar fenomena tekanan zat padat dalam kehidupan sehari-hari (maksimal 60 kata).\n---\n[ISI KONTEKS] Layar 2: Penjelasan mengapa benda dengan berat sama dapat memberikan dampak permukaan berbeda tergantung bidang sentuhnya.",
+      "isi_md": "Pernahkah kamu memperhatikan mengapa ujung paku dibuat runcing, mata pisau diasah tipis, dan kaki bebek memiliki selaput saat berjalan di lumpur? Semua fenomena itu berkaitan dengan cara kerja tekanan pada zat padat. Ujung paku dan mata pisau dibuat sangat sempit agar dorongan gaya terpusat di satu titik kecil, sehingga tekanan menjadi besar dan mudah menembus kayu atau memotong benda. Sebaliknya, selaput pada kaki bebek memperlebar permukaan pijakan agar tekanan menyebar merata, sehingga kaki bebek tidak mudah terperosok ke dalam lumpur.",
       "cek": {
-        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-01?",
+        "pertanyaan": "Mengapa ujung paku dibuat runcing saat hendak ditancapkan ke dinding?",
         "opsi": [
-          { "id": "a", "teks": "[ISI KONTEKS] Jawaban benar M-01" },
-          { "id": "b", "teks": "[ISI KONTEKS] Pengecoh 1 M-01" },
-          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-01" }
+          { "id": "a", "teks": "Agar luas bidang sentuh kecil sehingga tekanan menjadi besar dengan gaya yang sama" },
+          { "id": "b", "teks": "Agar gaya tekan dari palu menjadi berkurang saat mengenai paku" },
+          { "id": "c", "teks": "Agar luas permukaan dinding bertambah lebar saat terkena paku" }
         ],
         "opsi_benar": "a",
         "catatan_belajar": [
           {
             "opsi_id": "b",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-01.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-01."
+            "miskonsepsi": "Mengira bentuk ujung paku yang runcing berfungsi mengurangi gaya pukul.",
+            "penjelasan": "Bentuk ujung paku memperkecil luas bidang sentuh (A), bukan mengurangi gaya tekan (F) dari palu. Dengan luas sentuh kecil, tekanan yang dihasilkan menjadi besar."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-01.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-01."
+            "miskonsepsi": "Mengira ujung paku memperlebar permukaan dinding.",
+            "penjelasan": "Ujung paku justru memperkecil luas bidang sentuh antara paku dan dinding sehingga tekanan terpusat dan paku mudah menancap."
           }
         ]
       }
@@ -32,28 +32,28 @@
     {
       "kode": "M-02",
       "urutan": 2,
-      "judul": "[ISI KONTEKS] Gaya Tekan dan Bidang Sentuh",
+      "judul": "Pengertian Tekanan & Gaya Tekan",
       "visual_utama": "perbandingan-luas",
       "terbit": true,
-      "isi_md": "[ISI KONTEKS] Layar 1: Pengertian gaya tekan tegak lurus (F) pada permukaan benda padat.\n---\n[ISI KONTEKS] Layar 2: Pengertian luas bidang sentuh (A) yang bersentuhan langsung dengan permukaan.",
+      "isi_md": "Tekanan pada zat padat adalah besarnya gaya tekan yang bekerja secara tegak lurus pada suatu permukaan dibagi dengan luas bidang sentuhnya. Gaya tekan ini bisa berasal dari dorongan tangan, pukulan palu, maupun gaya berat benda itu sendiri akibat gravitasi bumi. Semakin tegak lurus arah gaya mengenai permukaan, semakin efektif tekanan yang dihasilkan. Itulah sebabnya saat menancapkan paku ke papan, kita memukul kepala paku lurus dari atas, bukan menyerong dari samping.",
       "cek": {
-        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-02?",
+        "pertanyaan": "Berdasarkan definisinya, apa yang dimaksud dengan tekanan pada zat padat?",
         "opsi": [
-          { "id": "a", "teks": "[ISI KONTEKS] Pengecoh 1 M-02" },
-          { "id": "b", "teks": "[ISI KONTEKS] Jawaban benar M-02" },
-          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-02" }
+          { "id": "a", "teks": "Total massa benda yang diletakkan pada permukaan bidang datar" },
+          { "id": "b", "teks": "Besarnya gaya tekan yang bekerja tegak lurus per satuan luas bidang sentuh" },
+          { "id": "c", "teks": "Jumlah energi yang dimiliki benda saat berada di atas lantai" }
         ],
         "opsi_benar": "b",
         "catatan_belajar": [
           {
             "opsi_id": "a",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-02.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-02."
+            "miskonsepsi": "Menyamakan tekanan dengan massa benda.",
+            "penjelasan": "Tekanan bukan sekadar massa benda, melainkan besarnya gaya tekan yang bekerja tegak lurus dibagi luas bidang sentuhnya."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-02.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-02."
+            "miskonsepsi": "Menyamakan tekanan dengan energi benda.",
+            "penjelasan": "Tekanan menyatakan gaya tekan per satuan luas permukaan (P = F / A), bukan jumlah energi yang dimiliki benda."
           }
         ]
       }
@@ -61,28 +61,28 @@
     {
       "kode": "M-03",
       "urutan": 3,
-      "judul": "[ISI KONTEKS] Hubungan Gaya, Luas, dan Tekanan",
+      "judul": "Faktor yang Memengaruhi (Gaya & Luas)",
       "visual_utama": "simulasi-gaya-luas",
       "terbit": true,
-      "isi_md": "[ISI KONTEKS] Layar 1: Hubungan sebanding antara gaya tekan (F) dan tekanan (P) saat luas tetap.\n---\n[ISI KONTEKS] Layar 2: Hubungan berbanding terbalik antara luas bidang sentuh (A) dan tekanan (P) saat gaya tetap.",
+      "isi_md": "Besar kecilnya tekanan pada zat padat ditentukan oleh dua faktor utama, yaitu besar gaya tekan dan luas bidang sentuh. Pertama, tekanan berbanding lurus dengan gaya tekan: jika luas permukaan pijakan tetap, memperbesar gaya dorong akan membuat tekanan ikut membesar. Kedua, tekanan berbanding terbalik dengan luas bidang sentuh: jika gaya tekan tetap, memperluas area pijakan justru membuat tekanan mengecil. Prinsip inilah yang membuat papan ski atau sepatu lebar mencegah pemakainya amblas saat melintasi salju dan tanah gambut yang lunak.",
       "cek": {
-        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-03?",
+        "pertanyaan": "Jika dua balok memiliki gaya tekan yang sama, balok manakah yang menghasilkan tekanan paling besar?",
         "opsi": [
-          { "id": "a", "teks": "[ISI KONTEKS] Pengecoh 1 M-03" },
-          { "id": "b", "teks": "[ISI KONTEKS] Pengecoh 2 M-03" },
-          { "id": "c", "teks": "[ISI KONTEKS] Jawaban benar M-03" }
+          { "id": "a", "teks": "Balok dengan luas bidang sentuh paling kecil" },
+          { "id": "b", "teks": "Balok dengan luas bidang sentuh paling besar" },
+          { "id": "c", "teks": "Kedua balok menghasilkan tekanan sama persis karena gayanya sama" }
         ],
-        "opsi_benar": "c",
+        "opsi_benar": "a",
         "catatan_belajar": [
           {
-            "opsi_id": "a",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-03.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-03."
+            "opsi_id": "b",
+            "miskonsepsi": "Mengira luas bidang sentuh yang besar menghasilkan tekanan lebih besar.",
+            "penjelasan": "Tekanan berbanding terbalik dengan luas bidang sentuh. Semakin kecil luas bidang sentuh pada gaya yang sama, semakin besar tekanannya."
           },
           {
-            "opsi_id": "b",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-03.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-03."
+            "opsi_id": "c",
+            "miskonsepsi": "Mengira tekanan hanya bergantung pada gaya tekan dan mengabaikan luas alas.",
+            "penjelasan": "Selain gaya tekan (F), tekanan juga dipengaruhi oleh luas bidang sentuh (A). Luas yang berbeda menghasilkan tekanan berbeda meski gayanya sama."
           }
         ]
       }
@@ -90,28 +90,28 @@
     {
       "kode": "M-04",
       "urutan": 4,
-      "judul": "[ISI KONTEKS] Persamaan Tekanan dan Konversi Satuan",
+      "judul": "Persamaan dan Satuan (P = F/A)",
       "visual_utama": "rumus-satuan",
       "terbit": true,
-      "isi_md": "[ISI KONTEKS] Layar 1: Persamaan P = F / A dengan satuan SI Pascal (N/m2).\n---\n[ISI KONTEKS] Layar 2: Cara mengonversi luas dari cm2 ke m2 (dibagi sepuluh ribu) sebelum menghitung tekanan.",
+      "isi_md": "Secara matematis, tekanan dirumuskan sebagai P = F / A, dengan P adalah tekanan dalam satuan Pascal (Pa) atau N/m², F adalah gaya tekan dalam Newton (N), dan A adalah luas bidang sentuh dalam meter persegi (m²). Jika yang diketahui baru massa benda, hitung gaya beratnya lebih dulu dengan rumus F = m × g. Contoh: Sebuah peti memiliki gaya berat F = 400 N dan luas alas A = 200 cm². Ubah satuan luas ke meter persegi terlebih dahulu menjadi A = 0,02 m². Maka tekanannya adalah P = 400 / 0,02 = 20.000 Pa.",
       "cek": {
-        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-04?",
+        "pertanyaan": "Sebuah balok memiliki gaya berat 300 N dan luas bidang sentuh 0,03 m². Berapa besar tekanan yang dihasilkan balok tersebut pada lantai?",
         "opsi": [
-          { "id": "a", "teks": "[ISI KONTEKS] Jawaban benar M-04" },
-          { "id": "b", "teks": "[ISI KONTEKS] Pengecoh 1 M-04" },
-          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-04" }
+          { "id": "a", "teks": "9 Pa" },
+          { "id": "b", "teks": "10.000 Pa" },
+          { "id": "c", "teks": "1.000 Pa" }
         ],
-        "opsi_benar": "a",
+        "opsi_benar": "b",
         "catatan_belajar": [
           {
-            "opsi_id": "b",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-04.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-04."
+            "opsi_id": "a",
+            "miskonsepsi": "Mengalikan gaya dengan luas alas (300 × 0,03) alih-alih membaginya.",
+            "penjelasan": "Rumus tekanan adalah P = F / A, bukan F × A. Jadi P = 300 N / 0,03 m² = 10.000 Pa."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-04.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-04."
+            "miskonsepsi": "Keliru menggeser koma desimal saat membagi dengan 0,03.",
+            "penjelasan": "Membagi 300 dengan 0,03 sama dengan 300 × 100 / 3 = 10.000 Pa, bukan 1.000 Pa."
           }
         ]
       }
@@ -119,28 +119,28 @@
     {
       "kode": "M-05",
       "urutan": 5,
-      "judul": "[ISI KONTEKS] Penerapan Tekanan Zat Padat",
+      "judul": "Penerapan & Pelurusan Miskonsepsi",
       "visual_utama": "contoh-aplikasi",
       "terbit": true,
-      "isi_md": "[ISI KONTEKS] Layar 1: Contoh penerapan memperkecil tekanan dengan memperluas bidang sentuh.\n---\n[ISI KONTEKS] Layar 2: Contoh penerapan memperbesar tekanan dengan memperkecil bidang sentuh.",
+      "isi_md": "Banyak orang mengira benda yang lebih berat pasti selalu menghasilkan tekanan lebih besar. Padahal, benda ringan dengan ujung sangat runcing seperti jarum suntik mampu menembus kulit dengan mudah karena luas bidang sentuhnya sangat kecil sehingga tekanannya melonjak tinggi. Sebaliknya, gajah yang bobotnya berton-ton memiliki telapak kaki lebar agar tekanan ke tanah tetap rendah. Dalam kehidupan sehari-hari, prinsip ini diterapkan sesuai kebutuhan: memperkecil luas permukaan untuk memotong atau menusuk, serta memperlebar alas pada fondasi bangunan dan roda traktor agar tidak amblas di tanah lunak.",
       "cek": {
-        "pertanyaan": "[ISI KONTEKS] Pertanyaan cek pemahaman untuk bagian M-05?",
+        "pertanyaan": "Apakah benda yang memiliki massa atau berat lebih besar pasti selalu menghasilkan tekanan yang lebih besar?",
         "opsi": [
-          { "id": "a", "teks": "[ISI KONTEKS] Pengecoh 1 M-05" },
-          { "id": "b", "teks": "[ISI KONTEKS] Jawaban benar M-05" },
-          { "id": "c", "teks": "[ISI KONTEKS] Pengecoh 2 M-05" }
+          { "id": "a", "teks": "Ya, karena tekanan hanya ditentukan oleh berat benda semata" },
+          { "id": "b", "teks": "Tidak, karena tekanan juga sangat dipengaruhi oleh luas bidang sentuh" },
+          { "id": "c", "teks": "Ya, karena luas permukaan tidak berpengaruh pada zat padat" }
         ],
         "opsi_benar": "b",
         "catatan_belajar": [
           {
             "opsi_id": "a",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 1 M-05.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 1 M-05."
+            "miskonsepsi": "Menganggap tekanan hanya ditentukan oleh berat atau massa benda.",
+            "penjelasan": "Benda ringan dengan luas alas sangat sempit bisa menghasilkan tekanan lebih besar daripada benda berat yang bertumpu pada alas lebar."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "[ISI KONTEKS] Miskonsepsi pengecoh 2 M-05.",
-            "penjelasan": "[ISI KONTEKS] Penjelasan pelurusan konsep untuk pengecoh 2 M-05."
+            "miskonsepsi": "Menganggap luas permukaan tidak memengaruhi tekanan zat padat.",
+            "penjelasan": "Luas bidang sentuh (A) berbanding terbalik dengan tekanan (P = F / A), sehingga sangat menentukan besar kecilnya tekanan pada zat padat."
           }
         ]
       }

@@ -29,29 +29,29 @@ export function HalamanTerkunci({
   return (
     <div className="max-w-md mx-auto py-10 px-4 space-y-5 text-center">
       {/* Icon Terkunci */}
-      <div className="w-16 h-16 rounded-3xl bg-neutral-100 text-neutral-600 border border-neutral-300 flex items-center justify-center mx-auto shadow-xs">
+      <div className="w-16 h-16 rounded-3xl bg-muted text-muted-foreground border border-border flex items-center justify-center mx-auto shadow-xs">
         <Lock className="w-8 h-8 stroke-[2.2]" />
       </div>
 
       <div className="space-y-2">
-        <span className="text-[11px] font-extrabold text-neutral-900 bg-neutral-100 px-3 py-1 rounded-full uppercase tracking-wider">
+        <span className="text-[11px] font-extrabold text-foreground bg-muted px-3 py-1 rounded-full uppercase tracking-wider">
           Akses Terkunci · 403
         </span>
-        <h2 className="text-xl font-black text-neutral-900 tracking-tight">
+        <h2 className="text-xl font-black text-foreground tracking-tight">
           {judul}
         </h2>
-        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-medium max-w-sm mx-auto">
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium max-w-sm mx-auto">
           {pesan}
         </p>
       </div>
 
       {/* Rincian Syarat Pembukaan yang Belum Terpenuhi */}
       {rincian && (
-        <div className="p-4 bg-neutral-100 rounded-2xl border border-neutral-300 text-left space-y-2 shadow-2xs">
-          <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
+        <div className="p-4 bg-muted rounded-lg border border-border text-left space-y-2 shadow-2xs">
+          <h4 className="text-xs font-bold text-foreground uppercase tracking-wide">
             Syarat Pembukaan:
           </h4>
-          <ul className="text-xs text-neutral-600 space-y-1.5 list-disc pl-4 font-normal">
+          <ul className="text-xs text-muted-foreground space-y-1.5 list-disc pl-4 font-normal">
             {rincian.misi_sebelum && (
               <li>
                 Selesaikan seluruh aktivitas Misi {rincian.misi_sebelum}
@@ -77,7 +77,7 @@ export function HalamanTerkunci({
       <div className="pt-2 flex flex-col gap-2.5">
         <Link
           href={targetHref}
-          className="w-full py-3 px-4 bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all"
+          className="w-full py-3 px-4 bg-primary hover:bg-primary text-primary-foreground font-bold text-xs sm:text-sm rounded-md flex items-center justify-center gap-2 min-h-[44px] shadow-xs transition-all"
         >
           <Compass className="w-4 h-4" />
           <span>{targetLabel}</span>
@@ -85,7 +85,7 @@ export function HalamanTerkunci({
 
         <Link
           href="/beranda"
-          className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold text-xs rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
+          className="w-full py-2.5 px-4 bg-muted hover:bg-muted/80 text-foreground font-bold text-xs rounded-md flex items-center justify-center gap-2 min-h-[44px] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Ke Beranda</span>

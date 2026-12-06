@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import SimulasiGayaLuas from '@/components/SimulasiGayaLuas';
 import { PenandaItem } from './PenandaItem';
+import { acakDeterministik } from '@/lib/utils/acak';
 
 interface OpsiPernyataan {
   id: string;
@@ -14,6 +15,7 @@ interface SimulasiPilihProps {
   pertanyaan?: string;
   opsi: OpsiPernyataan[];
   pilihanTerpilih: string[];
+  isGanda?: boolean;
   onChange: (val: { pilihan: string[] }) => void;
   disabled?: boolean;
   detailItem?: Record<string, boolean> | null;
@@ -24,40 +26,49 @@ export function SimulasiPilih({
   pertanyaan,
   opsi,
   pilihanTerpilih = [],
+  isGanda = false,
   onChange,
   disabled = false,
   detailItem,
 }: SimulasiPilihProps) {
+  const opsiAcak = useMemo(() => acakDeterministik(opsi), [opsi]);
+
   function handleSelect(id: string) {
     if (disabled) return;
-    onChange({ pilihan: [id] });
+    if (isGanda) {
+      const sudahAda = pilihanTerpilih.includes(id);
+      const baru = sudahAda
+        ? pilihanTerpilih.filter((item) => item !== id)
+        : [...pilihanTerpilih, id];
+      onChange({ pilihan: baru });
+    } else {
+      onChange({ pilihan: [id] });
+    }
   }
-
-  const selectedId = pilihanTerpilih[0] || '';
 
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-xs text-neutral-600 font-medium leading-relaxed">
+        <p className="text-xs text-muted-foreground font-medium leading-relaxed">
           {instruksi}
         </p>
       )}
 
       {/* Embed Simulasi Fisika SVG Gaya-Luas-Tekanan */}
-      <div className="rounded-2xl overflow-hidden border border-neutral-300 shadow-xs">
+      <div className="rounded-lg overflow-hidden border border-border shadow-xs">
         <SimulasiGayaLuas />
       </div>
 
       {pertanyaan && (
-        <h3 className="text-sm font-bold text-neutral-900 leading-snug pt-2">
+        <h3 className="text-sm font-bold text-foreground leading-snug pt-2">
           {pertanyaan}
         </h3>
       )}
 
       {/* Pilihan Kesimpulan Pola Hubungan */}
       <div className="space-y-2">
-        {opsi.map((op, idx) => {
-          const isSelected = selectedId === op.id;
+        {opsiAcak.map((op, idx) => {
+          const isSelected = pilihanTerpilih.includes(op.id);
           const tepat = detailItem ? detailItem[op.id] : undefined;
 
           return (
@@ -66,18 +77,18 @@ export function SimulasiPilih({
               type="button"
               disabled={disabled}
               onClick={() => handleSelect(op.id)}
-              className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all min-h-[48px] flex items-start justify-between gap-3 ${
+              className={`w-full text-left p-3.5 rounded-md border text-xs sm:text-sm transition-all min-h-[48px] flex items-start justify-between gap-3 ${
                 isSelected
-                  ? 'bg-neutral-100 border-neutral-300 text-neutral-900 font-bold shadow-xs'
-                  : 'bg-white border-neutral-300 text-neutral-900 hover:bg-neutral-100 font-medium'
+                  ? 'bg-muted border-border text-foreground font-bold shadow-xs'
+                  : 'bg-card border-border text-foreground hover:bg-muted font-medium'
               } ${disabled ? 'cursor-default' : 'active:scale-[0.99]'}`}
             >
               <div className="flex items-start gap-2.5">
                 <span
                   className={`w-5 h-5 rounded-full border text-[11px] flex items-center justify-center font-bold flex-shrink-0 mt-0.5 ${
                     isSelected
-                      ? 'bg-neutral-900 text-white border-neutral-300'
-                      : 'border-neutral-300 text-neutral-600 bg-white'
+                      ? 'bg-primary text-primary-foreground border-border'
+                      : 'border-border text-muted-foreground bg-card'
                   }`}
                 >
                   {String.fromCharCode(65 + idx)}

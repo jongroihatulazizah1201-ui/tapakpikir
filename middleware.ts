@@ -106,6 +106,7 @@ export async function middleware(request: NextRequest) {
   // 3. Proteksi Akses Berdasarkan Peran (Route Guard Tiga Lapis - Spesifikasi Bagian 4)
   if (user) {
     let profil = mockProfil;
+    let profilTimeout = false;
     if (!profil) {
       try {
         const profilPromise = supabase
@@ -114,16 +115,36 @@ export async function middleware(request: NextRequest) {
           .eq('id', user.id)
           .single();
         const timeoutPromise = new Promise<any>((resolve) =>
-          setTimeout(() => resolve({ data: null, error: new Error('TIMEOUT') }), 2000)
+          setTimeout(() => resolve({ data: null, error: new Error('TIMEOUT') }), 5000)
         );
         const resProfil = await Promise.race([profilPromise, timeoutPromise]);
+        if (resProfil?.error?.message === 'TIMEOUT') {
+          profilTimeout = true;
+        }
         profil = resProfil.data;
       } catch {
         profil = null;
       }
     }
 
-    // Jika akun dinonaktifkan di tengah sesi aktif
+    // Jika timeout jaringan ke Supabase, jangan langsung signOut / anggap dinonaktifkan
+    if (profilTimeout) {
+      if (path.startsWith('/api')) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: {
+              kode: 'JARINGAN_LAMBAT',
+              pesan: 'Koneksi ke server sedang lambat. Silakan coba lagi.',
+            },
+          },
+          { status: 503 }
+        );
+      }
+      return response;
+    }
+
+    // Jika akun benar-benar dinonaktifkan di tengah sesi aktif
     if (!profil || !profil.is_active) {
       await supabase.auth.signOut();
       if (path.startsWith('/api')) {
