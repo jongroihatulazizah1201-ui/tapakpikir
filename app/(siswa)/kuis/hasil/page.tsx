@@ -69,11 +69,11 @@ const META_CT: Record<
   string,
   { nama: string; ikon: any; warna: string; bg: string }
 > = {
-  dekomposisi: { nama: 'Dekomposisi', ikon: Layers, warna: 'text-neutral-600', bg: 'bg-neutral-100 border-neutral-300' },
-  abstraksi: { nama: 'Abstraksi', ikon: Cpu, warna: 'text-neutral-600', bg: 'bg-neutral-100 border-neutral-300' },
-  pengenalan_pola: { nama: 'Pengenalan Pola', ikon: Search, warna: 'text-neutral-600', bg: 'bg-neutral-100 border-neutral-300' },
-  desain_algoritma: { nama: 'Desain Algoritma', ikon: Workflow, warna: 'text-neutral-600', bg: 'bg-neutral-100 border-neutral-300' },
-  debugging: { nama: 'Debugging', ikon: Bug, warna: 'text-neutral-600', bg: 'bg-neutral-100 border-neutral-300' },
+  dekomposisi: { nama: 'Dekomposisi', ikon: Layers, warna: 'text-muted-foreground', bg: 'bg-muted border-border' },
+  abstraksi: { nama: 'Abstraksi', ikon: Cpu, warna: 'text-muted-foreground', bg: 'bg-muted border-border' },
+  pengenalan_pola: { nama: 'Pengenalan Pola', ikon: Search, warna: 'text-muted-foreground', bg: 'bg-muted border-border' },
+  desain_algoritma: { nama: 'Desain Algoritma', ikon: Workflow, warna: 'text-muted-foreground', bg: 'bg-muted border-border' },
+  debugging: { nama: 'Debugging', ikon: Bug, warna: 'text-muted-foreground', bg: 'bg-muted border-border' },
 };
 
 function HasilKuisContent() {
@@ -118,9 +118,9 @@ function HasilKuisContent() {
   if (loading) {
     return (
       <div className="max-w-md mx-auto space-y-4 pb-16 animate-pulse">
-        <div className="h-32 bg-neutral-200 rounded-2xl w-full" />
-        <div className="h-44 bg-neutral-200 rounded-2xl w-full" />
-        <div className="h-64 bg-neutral-200 rounded-2xl w-full" />
+        <div className="h-32 bg-muted rounded-lg w-full" />
+        <div className="h-44 bg-muted rounded-lg w-full" />
+        <div className="h-64 bg-muted rounded-lg w-full" />
       </div>
     );
   }
@@ -128,12 +128,12 @@ function HasilKuisContent() {
   if (errorMsg || !data) {
     return (
       <div className="max-w-md mx-auto p-4 space-y-4">
-        <div className="bg-neutral-100 border border-neutral-300 rounded-2xl p-4 text-center space-y-3">
-          <AlertTriangle className="w-8 h-8 text-neutral-600 mx-auto" />
-          <p className="text-xs text-neutral-900 font-medium">{errorMsg || 'Data hasil kuis tidak ditemukan.'}</p>
+        <div className="bg-muted border border-border rounded-lg p-4 text-center space-y-3">
+          <AlertTriangle className="w-8 h-8 text-muted-foreground mx-auto" />
+          <p className="text-xs text-foreground font-medium">{errorMsg || 'Data hasil kuis tidak ditemukan.'}</p>
           <Link
             href="/kuis"
-            className="inline-block px-4 py-2 bg-neutral-900 text-white text-xs font-bold rounded-xl min-h-[44px]"
+            className="inline-block px-4 py-2 bg-primary text-primary-foreground text-xs font-bold rounded-md min-h-[44px]"
           >
             Kembali ke Menu Kuis
           </Link>
@@ -147,61 +147,61 @@ function HasilKuisContent() {
   return (
     <div className="max-w-md mx-auto space-y-4 pb-24">
       {/* Header S-22 */}
-      <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-1">
+      <div className="bg-card rounded-lg border border-border p-4 shadow-xs space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider bg-neutral-100 px-2 py-0.5 rounded-md border border-neutral-300">
+          <span className="text-[11px] font-bold text-foreground uppercase tracking-wider bg-muted px-2 py-0.5 rounded-md border border-border">
             S-22 · Hasil Kuis Akhir
           </span>
           <span
             className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
               resmi
-                ? 'bg-neutral-100 text-neutral-900 border border-neutral-300'
-                : 'bg-neutral-100 text-neutral-900 border border-neutral-300'
+                ? 'bg-muted text-foreground border border-border'
+                : 'bg-muted text-foreground border border-border'
             }`}
           >
             {resmi ? 'Data Resmi Penelitian' : `Mode Latihan (Ke-${percobaan_ke})`}
           </span>
         </div>
-        <h2 className="text-lg font-black text-neutral-900 leading-snug">
+        <h2 className="text-lg font-black text-foreground leading-snug">
           Laporan Hasil Evaluasi Mandiri
         </h2>
-        <p className="text-xs text-neutral-600 font-medium">
+        <p className="text-xs text-muted-foreground font-medium">
           Nilai dihitung otomatis di server dengan pembulatan ke bawah sesuai rumus BR-11.
         </p>
       </div>
 
       {/* Hero Skor Kuis */}
-      <div className="bg-neutral-100 text-white rounded-2xl p-5 shadow-md space-y-3 text-center">
-        <span className="text-xs font-bold uppercase tracking-widest text-neutral-400">
+      <div className="bg-secondary text-secondary-foreground rounded-lg p-5 shadow-md space-y-3 text-center">
+        <span className="text-xs font-bold uppercase tracking-widest text-secondary-foreground/90">
           Skor Akhir Siswa
         </span>
         <div className="flex items-baseline justify-center gap-1">
           <span className="text-5xl font-black tracking-tight">{nilai}</span>
-          <span className="text-lg font-bold text-neutral-400">/ 100</span>
+          <span className="text-lg font-bold text-secondary-foreground/85">/ 100</span>
         </div>
-        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs px-3 py-1.5 rounded-xl text-xs font-semibold text-neutral-400">
-          <CheckCircle2 className="w-4 h-4 text-neutral-400" />
+        <div className="inline-flex items-center gap-2 bg-card/15 backdrop-blur-xs px-3 py-1.5 rounded-md text-xs font-semibold text-secondary-foreground">
+          <CheckCircle2 className="w-4 h-4 text-secondary-foreground" />
           <span>
             Menjawab Benar <strong>{jumlah_benar}</strong> dari <strong>{jumlah_soal}</strong> Soal
           </span>
         </div>
-        <p className="text-[11px] text-neutral-400 leading-tight">
+        <p className="text-[11px] text-secondary-foreground/90 leading-tight">
           {nilai >= 80
-            ? 'Luar biasa! Pemahaman konsep tekanan zat padat Anda sangat baik.'
+            ? 'Luar biasa! Pemahaman konsep tekanan zat padat kamu sangat baik.'
             : nilai >= 60
-            ? 'Bagus! Anda telah menguasai sebagian besar konsep utama.'
-            : 'Perlu penguatan! Pelajari kembali materi dan catatan belajar di bawah.'}
+            ? 'Bagus! Kamu telah menguasai sebagian besar konsep utama.'
+            : 'Tetap semangat! Pelajari kembali materi dan catatan belajar di bawah untuk memperkuat pemahamanmu.'}
         </p>
       </div>
 
-      {/* Ringkasan Capaian per Komponen CT (FR-20) */}
-      <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-3">
+      {/* Ringkasan Capaian per Komponen CT */}
+      <div className="bg-card rounded-lg border border-border p-4 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-extrabold text-neutral-900">Analisis Komponen CT (FR-20)</h3>
-            <p className="text-[11px] text-neutral-600">Komponen dengan penguasaan terendah ditandai</p>
+            <h3 className="text-sm font-extrabold text-foreground">Analisis Komponen CT</h3>
+            <p className="text-[11px] text-muted-foreground">Komponen dengan penguasaan terendah ditandai</p>
           </div>
-          <div className="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-600 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-muted text-muted-foreground flex items-center justify-center">
             <BarChart3 className="w-4 h-4" />
           </div>
         </div>
@@ -211,18 +211,18 @@ function HasilKuisContent() {
             const meta = META_CT[ct.komponen] || {
               nama: ct.komponen,
               ikon: HelpCircle,
-              warna: 'text-neutral-600',
-              bg: 'bg-neutral-100 border-neutral-300',
+              warna: 'text-muted-foreground',
+              bg: 'bg-muted border-border',
             };
             const Ikon = meta.ikon;
 
             return (
               <div
                 key={ct.komponen}
-                className={`p-3 rounded-xl border transition-all ${
+                className={`p-3 rounded-md border transition-all ${
                   ct.lemah
-                    ? 'bg-neutral-100 border-neutral-300'
-                    : 'bg-neutral-100 border-neutral-300'
+                    ? 'bg-muted border-border'
+                    : 'bg-muted border-border'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -232,32 +232,32 @@ function HasilKuisContent() {
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-neutral-900">{meta.nama}</span>
+                        <span className="text-xs font-bold text-foreground">{meta.nama}</span>
                         {ct.lemah && (
-                          <span className="text-[9px] font-bold text-neutral-900 bg-neutral-200 px-1.5 py-0.2 rounded-sm flex items-center gap-0.5">
-                            <AlertTriangle className="w-2.5 h-2.5 text-neutral-900" />
+                          <span className="text-[9px] font-bold text-foreground bg-muted px-1.5 py-0.2 rounded-sm flex items-center gap-0.5">
+                            <AlertTriangle className="w-2.5 h-2.5 text-foreground" />
                             <span>Perlu Latihan</span>
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] text-neutral-600">
+                      <span className="text-[10px] text-muted-foreground">
                         {ct.jumlah_benar} dari {ct.jumlah_soal} soal tepat
                       </span>
                     </div>
                   </div>
                   <span
                     className={`text-xs font-black ${
-                      ct.lemah ? 'text-neutral-900' : 'text-neutral-900'
+                      ct.lemah ? 'text-foreground' : 'text-foreground'
                     }`}
                   >
                     {ct.persentase}%
                   </span>
                 </div>
 
-                <div className="w-full bg-neutral-200 h-1.5 rounded-full overflow-hidden mt-2">
+                <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-2">
                   <div
                     className={`h-full rounded-full ${
-                      ct.lemah ? 'bg-neutral-200' : 'bg-neutral-900'
+                      ct.lemah ? 'bg-muted' : 'bg-primary'
                     }`}
                     style={{ width: `${ct.persentase}%` }}
                   />
@@ -269,13 +269,13 @@ function HasilKuisContent() {
       </div>
 
       {/* Pembahasan & Catatan Belajar per Soal (FR-19, FR-21, BR-09) */}
-      <div className="bg-white rounded-2xl border border-neutral-300 p-4 shadow-xs space-y-4">
+      <div className="bg-card rounded-lg border border-border p-4 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-extrabold text-neutral-900">Pembahasan & Catatan Belajar</h3>
-            <p className="text-[11px] text-neutral-600">Kunci jawaban dan rekomendasi materi terkait</p>
+            <h3 className="text-sm font-extrabold text-foreground">Pembahasan & Catatan Belajar</h3>
+            <p className="text-[11px] text-muted-foreground">Kunci jawaban dan rekomendasi materi terkait</p>
           </div>
-          <div className="w-7 h-7 rounded-lg bg-neutral-100 text-neutral-600 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-muted text-muted-foreground flex items-center justify-center">
             <FileText className="w-4 h-4" />
           </div>
         </div>
@@ -287,25 +287,25 @@ function HasilKuisContent() {
             return (
               <div
                 key={item.soal_id}
-                className={`p-4 rounded-xl border space-y-3 ${
+                className={`p-4 rounded-md border space-y-3 ${
                   item.benar
-                    ? 'bg-neutral-100 border-neutral-300'
-                    : 'bg-neutral-100 border-neutral-300'
+                    ? 'bg-muted border-border'
+                    : 'bg-muted border-border'
                 }`}
               >
                 {/* Header Butir */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black text-neutral-900">Soal {idx + 1}</span>
+                    <span className="text-xs font-black text-foreground">Soal {idx + 1}</span>
                     {metaCT && (
-                      <span className="text-[10px] font-bold text-neutral-600 bg-white px-2 py-0.5 rounded-md border border-neutral-300">
+                      <span className="text-[10px] font-bold text-muted-foreground bg-card px-2 py-0.5 rounded-md border border-border">
                         {metaCT.nama}
                       </span>
                     )}
                   </div>
                   <div
                     className={`flex items-center gap-1 text-xs font-bold ${
-                      item.benar ? 'text-neutral-900' : 'text-neutral-900'
+                      item.benar ? 'text-foreground' : 'text-foreground'
                     }`}
                   >
                     {item.benar ? (
@@ -323,40 +323,40 @@ function HasilKuisContent() {
                 </div>
 
                 {/* Teks Pertanyaan */}
-                <div className="text-xs text-neutral-900 font-medium leading-relaxed bg-white/70 p-2.5 rounded-lg border border-neutral-300">
+                <div className="text-xs text-foreground font-medium leading-relaxed bg-card/70 p-2.5 rounded-lg border border-border">
                   {item.konten?.pertanyaan || item.konten?.instruksi || 'Soal interaktif tekanan zat padat.'}
                 </div>
 
                 {/* Kunci Jawaban Resmi yang Terungkap (FR-21) */}
-                <div className="p-3 bg-white rounded-xl border border-neutral-300 space-y-1">
-                  <span className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider">
+                <div className="p-3 bg-card rounded-md border border-border space-y-1">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                     Kunci Jawaban Resmi:
                   </span>
-                  <p className="text-xs font-bold text-neutral-900">
+                  <p className="text-xs font-bold text-foreground">
                     {typeof item.kunci_terungkap === 'object'
                       ? JSON.stringify(item.kunci_terungkap)
                       : String(item.kunci_terungkap || 'Tertera pada pembahasan')}
                   </p>
-                  <p className="text-xs text-neutral-600 pt-1 leading-relaxed border-t border-neutral-300">
+                  <p className="text-xs text-muted-foreground pt-1 leading-relaxed border-t border-border">
                     <strong>Alasan / Pembahasan:</strong> {item.pembahasan}
                   </p>
                 </div>
 
                 {/* Catatan Belajar & Miskonsepsi Otomatis (FR-19, BR-09) */}
                 {item.catatan_belajar && !item.benar && (
-                  <div className="p-3 bg-neutral-100 border border-neutral-300 rounded-xl space-y-2">
-                    <div className="flex items-center gap-1.5 text-neutral-900">
-                      <Sparkles className="w-4 h-4 text-neutral-600" />
+                  <div className="p-3 bg-muted border border-border rounded-md space-y-2">
+                    <div className="flex items-center gap-1.5 text-foreground">
+                      <Sparkles className="w-4 h-4 text-muted-foreground" />
                       <span className="text-xs font-extrabold uppercase tracking-wide">
                         Catatan Belajar: Penguatan Konsep
                       </span>
                     </div>
 
-                    <div className="space-y-1 text-xs text-neutral-900">
+                    <div className="space-y-1 text-xs text-foreground">
                       <p>
                         <strong>Miskonsepsi:</strong> {item.catatan_belajar.miskonsepsi}
                       </p>
-                      <p className="text-[11px] text-neutral-900 leading-relaxed font-normal">
+                      <p className="text-[11px] text-foreground leading-relaxed font-normal">
                         {item.catatan_belajar.penjelasan}
                       </p>
                     </div>
@@ -364,7 +364,7 @@ function HasilKuisContent() {
                     {item.catatan_belajar.materi && (
                       <Link
                         href={`/materi/${item.catatan_belajar.materi.kode}`}
-                        className="inline-flex items-center gap-1.5 py-2 px-3 bg-neutral-900 hover:bg-neutral-900 text-white rounded-lg text-xs font-bold min-h-[44px] transition-colors"
+                        className="inline-flex items-center gap-1.5 py-2 px-3 bg-primary hover:bg-primary text-primary-foreground rounded-lg text-xs font-bold min-h-[44px] transition-colors"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>
@@ -385,7 +385,7 @@ function HasilKuisContent() {
       <div className="space-y-2 pt-2">
         <Link
           href="/kuis"
-          className="w-full py-3 px-4 bg-neutral-900 hover:bg-neutral-900 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors shadow-xs"
+          className="w-full py-3 px-4 bg-primary hover:bg-primary text-primary-foreground text-xs font-bold rounded-md flex items-center justify-center gap-2 min-h-[44px] transition-colors shadow-xs"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Ulangi Kuis (Mode Latihan)</span>
@@ -393,15 +393,15 @@ function HasilKuisContent() {
 
         <Link
           href="/progres"
-          className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-bold rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
+          className="w-full py-2.5 px-4 bg-muted hover:bg-muted/80 text-foreground text-xs font-bold rounded-md flex items-center justify-center gap-2 min-h-[44px] transition-colors"
         >
-          <BarChart3 className="w-4 h-4 text-neutral-600" />
-          <span>Buka Ringkasan Progres Belajar (S-19)</span>
+          <BarChart3 className="w-4 h-4 text-muted-foreground" />
+          <span>Buka Ringkasan Progres Belajar</span>
         </Link>
 
         <Link
           href="/beranda"
-          className="w-full py-2.5 px-4 bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-900 text-xs font-bold rounded-xl flex items-center justify-center gap-2 min-h-[44px] transition-colors"
+          className="w-full py-2.5 px-4 bg-card hover:bg-muted border border-border text-foreground text-xs font-bold rounded-md flex items-center justify-center gap-2 min-h-[44px] transition-colors"
         >
           <span>Kembali ke Beranda</span>
           <ArrowRight className="w-4 h-4" />
@@ -416,9 +416,9 @@ export default function HasilKuisPage() {
     <Suspense
       fallback={
         <div className="max-w-md mx-auto space-y-4 pb-16 animate-pulse">
-          <div className="h-32 bg-neutral-200 rounded-2xl w-full" />
-          <div className="h-44 bg-neutral-200 rounded-2xl w-full" />
-          <div className="h-64 bg-neutral-200 rounded-2xl w-full" />
+          <div className="h-32 bg-muted rounded-lg w-full" />
+          <div className="h-44 bg-muted rounded-lg w-full" />
+          <div className="h-64 bg-muted rounded-lg w-full" />
         </div>
       }
     >

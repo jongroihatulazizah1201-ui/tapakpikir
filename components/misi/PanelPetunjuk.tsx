@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { HelpCircle, Lock, X, Check } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { HelpCircle, Lock, X, Check, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -18,6 +18,7 @@ interface PanelPetunjukProps {
   petunjukTerbuka: PetunjukTerbukaItem[];
   onRequestPetunjuk: (tingkat: number) => Promise<void>;
   loadingRequest?: boolean;
+  jumlahSalah?: number;
 }
 
 export function PanelPetunjuk({
@@ -28,10 +29,18 @@ export function PanelPetunjuk({
   petunjukTerbuka = [],
   onRequestPetunjuk,
   loadingRequest = false,
+  jumlahSalah = 0,
 }: PanelPetunjukProps) {
   const [tabAktif, setTabAktif] = useState<number>(() => {
     return tingkatTertinggi > 0 ? tingkatTertinggi : 1;
   });
+  const [konfirmasiT3, setKonfirmasiT3] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setKonfirmasiT3(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -60,32 +69,37 @@ export function PanelPetunjuk({
   petunjukTerbuka.forEach((p) => petunjukMap.set(p.tingkat, p.isi));
 
   const isiAktif = petunjukMap.get(tabAktif);
-  const bisaDiminta = dapatDiminta.includes(tabAktif);
+  const perluCobaLagiUntukT3 = tabAktif === 3 && jumlahSalah < 2;
+  const bisaDiminta = dapatDiminta.includes(tabAktif) && !perluCobaLagiUntukT3;
   const sudahBuka = tabAktif <= tingkatTertinggi && Boolean(isiAktif);
   const isTerkunci = !sudahBuka && !bisaDiminta;
   const infoAktif = infoTingkat[tabAktif - 1];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50">
+    <div
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-foreground/45 backdrop-blur-[2px]"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-[480px] bg-white rounded-t-lg border-t-2 border-x-2 border-neutral-300 p-5 space-y-4 max-h-[85vh] overflow-y-auto"
+        className="w-full max-w-[480px] bg-card rounded-t-2xl border-t-2 border-x-2 border-border p-5 pb-7 space-y-4 max-h-[85dvh] overflow-y-auto overscroll-contain shadow-xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-petunjuk"
+        onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-neutral-200 text-neutral-900 border-2 border-neutral-300 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-full bg-muted text-foreground border-2 border-border flex items-center justify-center shrink-0">
               <HelpCircle className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <h3
                 id="judul-petunjuk"
-                className="text-[22px] leading-[28px] font-bold text-neutral-900"
+                className="text-[22px] leading-[28px] font-bold text-foreground"
               >
                 Petunjuk Bertingkat
               </h3>
-              <p className="text-[14px] leading-[20px] font-bold text-neutral-600">
+              <p className="text-[14px] leading-[20px] font-bold text-muted-foreground">
                 Pakai petunjuk ini untuk membantumu berpikir.
               </p>
             </div>
@@ -95,7 +109,7 @@ export function PanelPetunjuk({
             type="button"
             onClick={onClose}
             aria-label="Tutup panel petunjuk"
-            className="w-12 h-12 rounded-full bg-neutral-100 border-2 border-neutral-300 text-neutral-900 flex items-center justify-center shrink-0"
+            className="w-12 h-12 rounded-full bg-muted border-2 border-border text-foreground flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -106,19 +120,24 @@ export function PanelPetunjuk({
           {infoTingkat.map((it) => {
             const isTabThis = tabAktif === it.tingkat;
             const isUnlocked = it.tingkat <= tingkatTertinggi;
-            const canUnlock = dapatDiminta.includes(it.tingkat);
+            const canUnlock =
+              dapatDiminta.includes(it.tingkat) &&
+              !(it.tingkat === 3 && jumlahSalah < 2);
             const terkunci = !isUnlocked && !canUnlock;
 
             return (
               <button
                 key={it.tingkat}
                 type="button"
-                onClick={() => setTabAktif(it.tingkat)}
+                onClick={() => {
+                  setTabAktif(it.tingkat);
+                  setKonfirmasiT3(false);
+                }}
                 className={cn(
                   'min-h-[48px] px-2 py-2 rounded-full text-[15px] font-extrabold border-2 inline-flex items-center justify-center gap-1.5',
-                  isTabThis && 'bg-neutral-900 text-white border-neutral-300',
-                  !isTabThis && !terkunci && 'bg-white text-neutral-900 border-neutral-300',
-                  !isTabThis && terkunci && 'bg-neutral-100 text-neutral-400 border-neutral-200'
+                  isTabThis && 'bg-primary text-primary-foreground border-border',
+                  !isTabThis && !terkunci && 'bg-card text-foreground border-border',
+                  !isTabThis && terkunci && 'bg-muted text-muted-foreground border-border'
                 )}
               >
                 {isUnlocked && <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />}
@@ -130,54 +149,105 @@ export function PanelPetunjuk({
         </div>
 
         {/* Panel putih di dalam kartu accentSoft (DESIGN.md 3.6) */}
-        <div className="p-4 rounded-md bg-neutral-100 border-2 border-neutral-300 space-y-3">
-          <div className="p-4 rounded-sm bg-white border-2 border-neutral-300 space-y-3">
+        <div className="p-4 rounded-md bg-muted border-2 border-border space-y-3">
+          <div className="p-4 rounded-sm bg-card border-2 border-border space-y-3">
             {sudahBuka && isiAktif ? (
               <div className="space-y-2">
-                <p className="text-[14px] font-extrabold text-neutral-900">
+                <p className="text-[14px] font-extrabold text-foreground">
                   {infoAktif.nama}
                 </p>
-                <p className="text-[16px] leading-[25px] font-semibold text-neutral-900">
+                <p className="text-[16px] leading-[25px] font-semibold text-foreground">
                   {isiAktif}
                 </p>
               </div>
             ) : bisaDiminta ? (
               <div className="space-y-3">
-                <p className="text-[16px] leading-[24px] font-semibold text-neutral-900">
+                <p className="text-[16px] leading-[24px] font-semibold text-foreground">
                   {infoAktif.deskripsi}
                 </p>
-                <Button
-                  type="button"
-                  variant="tersier"
-                  size="ringkas"
-                  disabled={loadingRequest}
-                  onClick={() => onRequestPetunjuk(tabAktif)}
-                  className="w-full"
-                >
-                  <span>
-                    {loadingRequest
-                      ? 'Membuka...'
-                      : `Buka ${infoAktif.nama}`}
-                  </span>
-                </Button>
+
+                {tabAktif === 3 && (
+                  <div className="p-3 rounded-sm bg-muted border-2 border-[#FE4F2D]/50 flex items-start gap-2 text-[13px] leading-[19px] font-bold text-foreground">
+                    <AlertTriangle
+                      className="w-4 h-4 text-[#FE4F2D] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Perhatian: Jika kamu membuka Petunjuk 3 dan salah mencapai 3 kali,
+                      aktivitas ini dicatat sebagai <strong>Dibantu</strong> (bukan Selesai
+                      mandiri) di laporan guru.
+                    </span>
+                  </div>
+                )}
+
+                {tabAktif === 3 && konfirmasiT3 ? (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="nonaktif"
+                      size="ringkas"
+                      disabled={loadingRequest}
+                      onClick={() => setKonfirmasiT3(false)}
+                      className="flex-1"
+                    >
+                      Batal
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="utama"
+                      size="ringkas"
+                      disabled={loadingRequest}
+                      onClick={async () => {
+                        await onRequestPetunjuk(3);
+                        setKonfirmasiT3(false);
+                      }}
+                      className="flex-1"
+                    >
+                      {loadingRequest ? 'Membuka...' : 'Yakin, Buka Petunjuk 3'}
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="tersier"
+                    size="ringkas"
+                    disabled={loadingRequest}
+                    onClick={() => {
+                      if (tabAktif === 3) {
+                        setKonfirmasiT3(true);
+                      } else {
+                        onRequestPetunjuk(tabAktif);
+                      }
+                    }}
+                    className="w-full"
+                  >
+                    <span>
+                      {loadingRequest
+                        ? 'Membuka...'
+                        : `Buka ${infoAktif.nama}`}
+                    </span>
+                  </Button>
+                )}
               </div>
             ) : (
-              <div className="flex items-start gap-2.5 text-neutral-400">
+              <div className="flex items-start gap-2.5 text-muted-foreground">
                 <Lock className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="space-y-1">
-                  <p className="text-[15px] font-extrabold text-neutral-900">
+                  <p className="text-[15px] font-extrabold text-foreground">
                     {infoAktif.nama} belum terbuka
                   </p>
-                  <p className="text-[14px] leading-[20px] font-bold text-neutral-600">
-                    {infoAktif.alasanKunci}
+                  <p className="text-[14px] leading-[20px] font-bold text-muted-foreground">
+                    {perluCobaLagiUntukT3 && dapatDiminta.includes(3)
+                      ? 'Coba jawab minimal 1 kali lagi setelah membuka Petunjuk 2 sebelum membuka Petunjuk 3.'
+                      : infoAktif.alasanKunci}
                   </p>
                 </div>
               </div>
             )}
           </div>
           {isTerkunci && (
-            <p className="text-[14px] font-bold text-neutral-600">
-              Memakai petunjuk hanya mengurangi XP bonus, tidak ada hukuman.
+            <p className="text-[14px] font-bold text-muted-foreground">
+              Menggunakan petunjuk hingga Petunjuk 3 dengan 3x salah akan mencatat aktivitas sebagai Dibantu (bukan Selesai mandiri).
             </p>
           )}
         </div>

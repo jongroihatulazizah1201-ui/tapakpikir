@@ -32,7 +32,7 @@ export default async function SiswaLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 antialiased">
+    <div className="min-h-screen flex flex-col text-foreground antialiased">
       <TopAppBar
         nama={profil.nama}
         peran={profil.peran}

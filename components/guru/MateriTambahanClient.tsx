@@ -300,10 +300,10 @@ export default function MateriTambahanClient({
               setTab(kode);
               setPesan(null);
             }}
-            className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+            className={`min-h-[44px] px-4 py-2 rounded-md text-sm font-bold transition-colors ${
               tab === kode
-                ? 'bg-neutral-900 text-white'
-                : 'bg-white border border-neutral-300 text-neutral-900 hover:bg-neutral-100'
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-card border border-border text-foreground hover:bg-muted'
             }`}
           >
             {label}
@@ -313,10 +313,10 @@ export default function MateriTambahanClient({
 
       {pesan && (
         <div
-          className={`p-3.5 rounded-xl border text-sm font-semibold ${
+          className={`p-3.5 rounded-md border text-sm font-semibold ${
             pesan.tipe === 'sukses'
-              ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
-              : 'bg-neutral-100 border-neutral-300 text-neutral-900'
+              ? 'bg-muted border-border text-foreground'
+              : 'bg-muted border-border text-foreground'
           }`}
         >
           {pesan.teks}
@@ -325,10 +325,10 @@ export default function MateriTambahanClient({
 
       {/* G-06: Daftar Materi Tambahan */}
       {tab === 'daftar' && (
-        <section className="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-5 shadow-xs space-y-4">
-          <h2 className="font-bold text-lg text-neutral-900">Kelola Materi Tambahan</h2>
+        <section className="bg-card rounded-lg border border-border p-4 sm:p-5 shadow-xs space-y-4">
+          <h2 className="font-bold text-lg text-foreground">Kelola Materi Tambahan</h2>
           {items.length === 0 ? (
-            <p className="text-sm text-neutral-600 py-6 text-center">
+            <p className="text-sm text-muted-foreground py-6 text-center">
               Belum ada materi tambahan. Gunakan tab di atas untuk mengunggah PDF, menambah video, atau membuat kuis.
             </p>
           ) : (
@@ -340,26 +340,26 @@ export default function MateriTambahanClient({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      {item.jenis === 'pdf' && <FileText className="w-4 h-4 text-neutral-600" />}
-                      {item.jenis === 'video' && <Film className="w-4 h-4 text-neutral-900" />}
-                      {item.jenis === 'kuis' && <ListChecks className="w-4 h-4 text-neutral-600" />}
-                      <span className="font-bold text-neutral-900">{item.judul}</span>
+                      {item.jenis === 'pdf' && <FileText className="w-4 h-4 text-muted-foreground" />}
+                      {item.jenis === 'video' && <Film className="w-4 h-4 text-foreground" />}
+                      {item.jenis === 'kuis' && <ListChecks className="w-4 h-4 text-muted-foreground" />}
+                      <span className="font-bold text-foreground">{item.judul}</span>
                       <span
                         className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                           item.status === 'terbit'
-                            ? 'bg-neutral-100 text-neutral-900'
-                            : 'bg-neutral-100 text-neutral-600'
+                            ? 'bg-muted text-foreground'
+                            : 'bg-muted text-muted-foreground'
                         }`}
                       >
                         {item.status === 'terbit' ? 'Terbit' : 'Draf'}
                       </span>
                       {item.terkunci && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-900">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-muted text-foreground">
                           <Lock className="w-3 h-3" /> Terkunci (Sudah Dikerjakan)
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-neutral-600">
+                    <p className="text-xs text-muted-foreground">
                       {item.jenis === 'pdf' &&
                         `PDF · ${item.ukuran_byte ? `${(item.ukuran_byte / 1024 / 1024).toFixed(2)} MB` : ''}`}
                       {item.jenis === 'video' && `Video · ${item.video_url}`}
@@ -372,7 +372,7 @@ export default function MateriTambahanClient({
                       type="button"
                       disabled={item.terkunci}
                       onClick={() => handleToggleTerbit(item)}
-                      className="min-h-[44px] px-3.5 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-bold text-neutral-900 disabled:opacity-40"
+                      className="min-h-[44px] px-3.5 py-2 rounded-md border border-border bg-card hover:bg-muted text-xs font-bold text-foreground disabled:opacity-40"
                     >
                       {item.status === 'terbit' ? 'Kembalikan ke Draf' : 'Terbitkan'}
                     </button>
@@ -388,30 +388,30 @@ export default function MateriTambahanClient({
       {tab === 'pdf' && (
         <form
           onSubmit={handleUnggahPdf}
-          className="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-6 shadow-xs space-y-4 max-w-2xl"
+          className="bg-card rounded-lg border border-border p-4 sm:p-6 shadow-xs space-y-4 max-w-2xl"
         >
-          <h2 className="font-bold text-lg text-neutral-900">Unggah Modul PDF (Maks 10 MB)</h2>
+          <h2 className="font-bold text-lg text-foreground">Unggah Modul PDF (Maks 10 MB)</h2>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-900 mb-1">Judul PDF</label>
+            <label className="block text-sm font-semibold text-foreground mb-1">Judul PDF</label>
             <input
               type="text"
               required
               value={pdfJudul}
               onChange={(e) => setPdfJudul(e.target.value)}
               placeholder="Contoh: Rangkuman Tekanan Zat Padat"
-              className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
+              className="w-full min-h-[44px] px-3 rounded-md border border-border text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-900 mb-1">
+            <label className="block text-sm font-semibold text-foreground mb-1">
               Syarat Baca Materi (FR-31)
             </label>
             <select
               value={pdfSyaratId}
               onChange={(e) => setPdfSyaratId(e.target.value)}
-              className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm bg-white"
+              className="w-full min-h-[44px] px-3 rounded-md border border-border text-sm bg-card"
             >
               <option value="">Tanpa syarat baca</option>
               {materiBagianList.map((m) => (
@@ -423,24 +423,24 @@ export default function MateriTambahanClient({
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-900 mb-1">
+            <label className="block text-sm font-semibold text-foreground mb-1">
               Berkas PDF (application/pdf, maks 10 MB)
             </label>
             <input
               type="file"
               accept="application/pdf,.pdf"
               onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
-              className="block w-full text-sm text-neutral-900 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-neutral-100 file:text-neutral-900"
+              className="block w-full text-sm text-foreground file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-bold file:bg-muted file:text-foreground"
             />
           </div>
 
           <div>
-            <span className="block text-sm font-semibold text-neutral-900 mb-1.5">Kelas Sasaran</span>
+            <span className="block text-sm font-semibold text-foreground mb-1.5">Kelas Sasaran</span>
             <div className="flex flex-wrap gap-2">
               {kelasList.map((k) => (
                 <label
                   key={k.id}
-                  className="min-h-[44px] px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-100 inline-flex items-center gap-2 text-sm cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-md border border-border bg-muted inline-flex items-center gap-2 text-sm cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -456,7 +456,7 @@ export default function MateriTambahanClient({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+            className="min-h-[44px] px-5 py-2.5 rounded-md bg-primary text-primary-foreground font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
           >
             <Upload className="w-4 h-4" />
             <span>{loading ? 'Mengunggah...' : 'Unggah & Terbitkan PDF'}</span>
@@ -468,24 +468,24 @@ export default function MateriTambahanClient({
       {tab === 'video' && (
         <form
           onSubmit={handleTambahVideo}
-          className="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-6 shadow-xs space-y-4 max-w-2xl"
+          className="bg-card rounded-lg border border-border p-4 sm:p-6 shadow-xs space-y-4 max-w-2xl"
         >
-          <h2 className="font-bold text-lg text-neutral-900">Tambah Video Pembelajaran (Tautan)</h2>
+          <h2 className="font-bold text-lg text-foreground">Tambah Video Pembelajaran (Tautan)</h2>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-900 mb-1">Judul Video</label>
+            <label className="block text-sm font-semibold text-foreground mb-1">Judul Video</label>
             <input
               type="text"
               required
               value={vidJudul}
               onChange={(e) => setVidJudul(e.target.value)}
               placeholder="Contoh: Demonstrasi Tekanan Paku & Balon"
-              className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
+              className="w-full min-h-[44px] px-3 rounded-md border border-border text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-900 mb-1">
+            <label className="block text-sm font-semibold text-foreground mb-1">
               Tautan Video (YouTube, Vimeo, Loom, Google Drive, atau .mp4)
             </label>
             <input
@@ -494,17 +494,17 @@ export default function MateriTambahanClient({
               value={vidUrl}
               onChange={(e) => setVidUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
+              className="w-full min-h-[44px] px-3 rounded-md border border-border text-sm"
             />
           </div>
 
           <div>
-            <span className="block text-sm font-semibold text-neutral-900 mb-1.5">Kelas Sasaran</span>
+            <span className="block text-sm font-semibold text-foreground mb-1.5">Kelas Sasaran</span>
             <div className="flex flex-wrap gap-2">
               {kelasList.map((k) => (
                 <label
                   key={k.id}
-                  className="min-h-[44px] px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-100 inline-flex items-center gap-2 text-sm cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-md border border-border bg-muted inline-flex items-center gap-2 text-sm cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -520,7 +520,7 @@ export default function MateriTambahanClient({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+            className="min-h-[44px] px-5 py-2.5 rounded-md bg-primary text-primary-foreground font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{loading ? 'Menyimpan...' : 'Simpan & Terbitkan Video'}</span>
@@ -532,34 +532,34 @@ export default function MateriTambahanClient({
       {tab === 'kuis' && (
         <form
           onSubmit={handleBuatKuis}
-          className="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-6 shadow-xs space-y-5 max-w-3xl"
+          className="bg-card rounded-lg border border-border p-4 sm:p-6 shadow-xs space-y-5 max-w-3xl"
         >
           <div>
-            <h2 className="font-bold text-lg text-neutral-900">Buat Kuis Latihan Tambahan (G-09)</h2>
-            <p className="text-xs text-neutral-600 mt-1">
+            <h2 className="font-bold text-lg text-foreground">Buat Kuis Latihan Tambahan (G-09)</h2>
+            <p className="text-xs text-muted-foreground mt-1">
               Kuis hanya untuk latihan kelas dan tidak boleh berisi soal tes diagnostik/pretest/posttest. Setelah ada siswa mengerjakan, soal terkunci.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-neutral-900 mb-1">Judul Kuis</label>
+              <label className="block text-sm font-semibold text-foreground mb-1">Judul Kuis</label>
               <input
                 type="text"
                 required
                 value={kuisJudul}
                 onChange={(e) => setKuisJudul(e.target.value)}
                 placeholder="Latihan Tambahan Pertemuan 2"
-                className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm"
+                className="w-full min-h-[44px] px-3 rounded-md border border-border text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-neutral-900 mb-1">Status Awal</label>
+              <label className="block text-sm font-semibold text-foreground mb-1">Status Awal</label>
               <select
                 value={kuisStatus}
                 onChange={(e) => setKuisStatus(e.target.value as 'draf' | 'terbit')}
-                className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 text-sm bg-white"
+                className="w-full min-h-[44px] px-3 rounded-md border border-border text-sm bg-card"
               >
                 <option value="draf">Simpan sebagai Draf</option>
                 <option value="terbit">Langsung Terbitkan</option>
@@ -568,12 +568,12 @@ export default function MateriTambahanClient({
           </div>
 
           <div>
-            <span className="block text-sm font-semibold text-neutral-900 mb-1.5">Kelas Sasaran</span>
+            <span className="block text-sm font-semibold text-foreground mb-1.5">Kelas Sasaran</span>
             <div className="flex flex-wrap gap-2">
               {kelasList.map((k) => (
                 <label
                   key={k.id}
-                  className="min-h-[44px] px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-100 inline-flex items-center gap-2 text-sm cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-md border border-border bg-muted inline-flex items-center gap-2 text-sm cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -588,14 +588,14 @@ export default function MateriTambahanClient({
 
           <div className="space-y-4">
             {soalList.map((soal, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-neutral-100 border border-neutral-300 space-y-3">
+              <div key={idx} className="p-4 rounded-md bg-muted border border-border space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-neutral-900">Soal #{idx + 1}</span>
+                  <span className="font-bold text-sm text-foreground">Soal #{idx + 1}</span>
                   {soalList.length > 1 && (
                     <button
                       type="button"
                       onClick={() => setSoalList((prev) => prev.filter((_, i) => i !== idx))}
-                      className="min-h-[44px] px-2.5 text-neutral-600 hover:bg-neutral-100 rounded-lg text-xs font-bold inline-flex items-center gap-1"
+                      className="min-h-[44px] px-2.5 text-muted-foreground hover:bg-muted rounded-lg text-xs font-bold inline-flex items-center gap-1"
                     >
                       <Trash2 className="w-4 h-4" /> Hapus
                     </button>
@@ -612,7 +612,7 @@ export default function MateriTambahanClient({
                     )
                   }
                   placeholder="Tulis pertanyaan soal..."
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-neutral-300 bg-white text-sm"
+                  className="w-full min-h-[44px] px-3 rounded-md border border-border bg-card text-sm"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -649,7 +649,7 @@ export default function MateriTambahanClient({
                           )
                         }
                         placeholder={`Opsi ${o.id}`}
-                        className="flex-1 min-h-[44px] px-3 rounded-xl border border-neutral-300 bg-white text-sm"
+                        className="flex-1 min-h-[44px] px-3 rounded-md border border-border bg-card text-sm"
                       />
                     </div>
                   ))}
@@ -674,7 +674,7 @@ export default function MateriTambahanClient({
                   },
                 ])
               }
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-dashed border-neutral-300 text-neutral-900 font-bold text-sm inline-flex items-center gap-1.5 hover:bg-neutral-100"
+              className="min-h-[44px] px-4 py-2 rounded-md border border-dashed border-border text-foreground font-bold text-sm inline-flex items-center gap-1.5 hover:bg-muted"
             >
               <Plus className="w-4 h-4" /> Tambah Soal
             </button>
@@ -683,7 +683,7 @@ export default function MateriTambahanClient({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+            className="min-h-[44px] px-5 py-2.5 rounded-md bg-primary text-primary-foreground font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{loading ? 'Menyimpan...' : 'Simpan Kuis Tambahan'}</span>

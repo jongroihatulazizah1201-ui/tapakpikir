@@ -113,6 +113,7 @@ export function RendererAktivitas({
           pertanyaan={konten.pertanyaan}
           opsi={konten.opsi || []}
           pilihanTerpilih={jawaban?.pilihan || []}
+          isGanda={Boolean(konten.is_ganda)}
           onChange={onChange}
           disabled={disabled}
           detailItem={detailItem}
@@ -121,7 +122,7 @@ export function RendererAktivitas({
 
     default:
       return (
-        <div className="p-4 bg-neutral-100 rounded-xl border border-neutral-300 text-neutral-900 text-xs">
+        <div className="p-4 bg-muted rounded-md border border-border text-foreground text-xs">
           Tipe interaksi <span className="font-mono font-bold">{jenis}</span> belum dikenali.
         </div>
       );

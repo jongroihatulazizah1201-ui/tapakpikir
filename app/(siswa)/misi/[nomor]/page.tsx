@@ -18,9 +18,11 @@ import {
   Compass,
 } from 'lucide-react';
 import { StatusNode } from '@/lib/engine/penguncian';
+import { PetaMisiSkeleton } from '@/components/ui/skeleton';
 import { HalamanTerkunci } from '@/components/misi/HalamanTerkunci';
 import PopUpP01Terkunci from '@/components/PopUpP01Terkunci';
 import PopUpP03SesiDitutup from '@/components/PopUpP03SesiDitutup';
+import { IlustrasiTantanganMisi } from '@/components/misi/IlustrasiTantanganMisi';
 
 interface FaseAktivitasItem {
   id: string;
@@ -154,18 +156,7 @@ export default function PengantarMisiPage({
   }, [nomorMisi]);
 
   if (loading) {
-    return (
-      <div className="space-y-4 py-6 max-w-lg mx-auto">
-        <div className="h-6 w-32 bg-neutral-200 rounded animate-pulse" />
-        <div className="h-10 w-3/4 bg-neutral-200 rounded animate-pulse" />
-        <div className="h-44 bg-neutral-100 rounded-3xl animate-pulse" />
-        <div className="space-y-3 pt-3">
-          <div className="h-20 bg-neutral-100 rounded-2xl animate-pulse" />
-          <div className="h-20 bg-neutral-100 rounded-2xl animate-pulse" />
-          <div className="h-20 bg-neutral-100 rounded-2xl animate-pulse" />
-        </div>
-      </div>
-    );
+    return <PetaMisiSkeleton />;
   }
 
   // Tampilkan Halaman Terkunci jika 403 TERKUNCI (user-flow.md Bagian 2.1 & 3.1)
@@ -214,29 +205,29 @@ export default function PengantarMisiPage({
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/peta"
-          className="inline-flex items-center gap-2 text-[14px] font-extrabold text-neutral-900 hover:bg-neutral-100 min-h-[48px] px-3 rounded-full border-2 border-neutral-300 bg-white"
+          className="inline-flex items-center gap-2 text-[14px] font-extrabold text-foreground hover:bg-muted min-h-[48px] px-3 rounded-full border-2 border-border bg-card"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Peta Belajar</span>
         </Link>
 
-        <span className="text-[14px] font-extrabold px-3.5 py-1 bg-neutral-100 text-neutral-900 rounded-full border-2 border-neutral-300">
+        <span className="text-[14px] font-extrabold px-3.5 py-1 bg-muted text-foreground rounded-full border-2 border-border">
           Misi {nomorMisi} dari 3
         </span>
       </div>
 
       {/* 2. Judul Misi */}
       <div>
-        <h1 className="text-[28px] leading-[34px] font-extrabold text-neutral-900">
+        <h1 className="text-[28px] leading-[34px] font-extrabold text-foreground">
           {misi.judul}
         </h1>
-        <p className="text-[16px] leading-[24px] text-neutral-600 font-semibold mt-1">
+        <p className="text-[16px] leading-[24px] text-muted-foreground font-semibold mt-1">
           Selesaikan 5 langkah penyelidikan berikut secara berurutan.
         </p>
       </div>
 
       {/* 3. Kartu Konteks Masalah */}
-      <div className="bg-neutral-900 text-white p-5 rounded-md border-2 border-neutral-300 space-y-3">
+      <div className="bg-primary text-primary-foreground p-5 rounded-md border-2 border-border space-y-3">
         <div className="flex items-center gap-2 text-white font-extrabold text-[18px]">
           <Target className="w-5 h-5" aria-hidden="true" />
           <span>Tantangan Masalah</span>
@@ -245,6 +236,8 @@ export default function PengantarMisiPage({
         <p className="text-[16px] leading-[25px] text-white font-semibold">
           {misi.konteks_masalah}
         </p>
+
+        <IlustrasiTantanganMisi nomorMisi={misi.nomor} />
 
         <div className="pt-2.5 flex items-center gap-2 text-[14px] text-bg/90 font-bold border-t-2 border-bg/20">
           <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -255,10 +248,10 @@ export default function PengantarMisiPage({
       {/* 4. Daftar 5 Fase PBL (Wireframe S-09) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs sm:text-sm font-extrabold text-neutral-900 uppercase tracking-wider">
+          <h2 className="text-xs sm:text-sm font-extrabold text-foreground uppercase tracking-wider">
             Alur 5 Fase Investigasi
           </h2>
-          <span className="text-xs text-neutral-600 font-semibold">
+          <span className="text-xs text-muted-foreground font-semibold">
             {fase.filter((f) => f.status === 'selesai' || f.status === 'dibantu').length} dari 5 Fase
           </span>
         </div>
@@ -280,38 +273,38 @@ export default function PengantarMisiPage({
               <div
                 key={f.id}
                 onClick={() => handleKlikFase(f)}
-                className={`w-full p-4 rounded-2xl border text-left transition-all cursor-pointer min-h-[44px] flex items-start justify-between gap-3 ${
+                className={`w-full p-4 rounded-lg border text-left transition-all cursor-pointer min-h-[44px] flex items-start justify-between gap-3 ${
                   isTerkunci
-                    ? 'bg-neutral-100 border-neutral-300 text-neutral-400 opacity-75'
+                    ? 'bg-muted border-border text-muted-foreground opacity-90'
                     : isSelesai
-                    ? 'bg-neutral-100 border-neutral-300 hover:border-neutral-300 shadow-2xs'
+                    ? 'bg-muted border-border hover:border-border shadow-2xs'
                     : isDibantu
-                    ? 'bg-neutral-100 border-neutral-300 hover:border-neutral-300 shadow-2xs'
-                    : 'bg-white border-neutral-300 hover:border-neutral-300 shadow-xs ring-1 ring-neutral-400'
+                    ? 'bg-muted border-border hover:border-border shadow-2xs'
+                    : 'bg-card border-border hover:border-border shadow-xs ring-1 ring-neutral-400'
                 }`}
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[11px] font-extrabold text-neutral-600">
+                    <span className="text-[11px] font-extrabold text-muted-foreground">
                       FASE {f.nomor}
                     </span>
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-900">
+                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-muted text-foreground">
                       {info.labelCt}
                     </span>
                     {isSelesai && (
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-900 inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3 text-neutral-600" />
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-muted text-foreground inline-flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3 text-muted-foreground" />
                         Selesai
                       </span>
                     )}
                     {isDibantu && (
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-900 inline-flex items-center gap-1">
-                        <HelpCircle className="w-3 h-3 text-neutral-600" />
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-muted text-foreground inline-flex items-center gap-1">
+                        <HelpCircle className="w-3 h-3 text-muted-foreground" />
                         Dibantu
                       </span>
                     )}
                     {isTerbuka && (
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-neutral-900 text-white animate-pulse">
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-primary text-primary-foreground animate-pulse">
                         Sedang Aktif
                       </span>
                     )}
@@ -319,17 +312,17 @@ export default function PengantarMisiPage({
 
                   <h3
                     className={`text-sm font-bold leading-snug ${
-                      isTerkunci ? 'text-neutral-600' : 'text-neutral-900'
+                      isTerkunci ? 'text-muted-foreground' : 'text-foreground'
                     }`}
                   >
                     {info.judul}
                   </h3>
 
-                  <p className="text-[11px] text-neutral-600 font-normal leading-relaxed line-clamp-2">
+                  <p className="text-[11px] text-muted-foreground font-normal leading-relaxed line-clamp-2">
                     {info.deskripsi}
                   </p>
 
-                  <div className="pt-1 flex items-center gap-2 text-[10px] text-neutral-400 font-medium">
+                  <div className="pt-1 flex items-center gap-2 text-[10px] text-muted-foreground font-medium">
                     <span>
                       {f.aktivitasSelesai} dari {f.totalAktivitas} aktivitas tuntas
                     </span>
@@ -338,19 +331,19 @@ export default function PengantarMisiPage({
 
                 <div className="self-center flex-shrink-0">
                   {isTerkunci ? (
-                    <div className="w-9 h-9 rounded-xl bg-neutral-200 text-neutral-400 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-md bg-muted text-muted-foreground flex items-center justify-center">
                       <Lock className="w-4 h-4" />
                     </div>
                   ) : isSelesai ? (
-                    <div className="w-9 h-9 rounded-xl bg-neutral-100 text-neutral-900 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-md bg-muted text-foreground flex items-center justify-center">
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
                   ) : isDibantu ? (
-                    <div className="w-9 h-9 rounded-xl bg-neutral-100 text-neutral-900 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-md bg-muted text-foreground flex items-center justify-center">
                       <HelpCircle className="w-5 h-5" />
                     </div>
                   ) : (
-                    <div className="w-9 h-9 rounded-xl bg-neutral-900 text-white flex items-center justify-center shadow-xs">
+                    <div className="w-9 h-9 rounded-md bg-primary text-primary-foreground flex items-center justify-center shadow-xs">
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     </div>
                   )}
@@ -366,13 +359,13 @@ export default function PengantarMisiPage({
         {misi.semua_fase_selesai ? (
           misi.refleksi_tersimpan ? (
             <div className="space-y-3">
-              <div className="p-4 bg-neutral-100 border-2 border-neutral-300 rounded-md flex items-center gap-2.5 text-neutral-900 text-[15px] font-extrabold">
-                <CheckCircle2 className="w-5 h-5 text-neutral-900 shrink-0" aria-hidden="true" />
+              <div className="p-4 bg-muted border-2 border-border rounded-md flex items-center gap-2.5 text-foreground text-[15px] font-extrabold">
+                <CheckCircle2 className="w-5 h-5 text-foreground shrink-0" aria-hidden="true" />
                 <span>Semua 5 fase dan refleksi Misi {nomorMisi} sudah selesai!</span>
               </div>
               <Link
                 href={`/misi/${nomorMisi}/refleksi`}
-                className="w-full min-h-[56px] px-6 py-3 bg-white text-neutral-900 border-2 border-neutral-300 rounded-full font-extrabold text-[18px] flex items-center justify-center gap-2"
+                className="w-full min-h-[56px] px-6 py-3 bg-card text-foreground border-2 border-border rounded-full font-extrabold text-[18px] flex items-center justify-center gap-2"
               >
                 <span>Lihat Catatan Refleksi</span>
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -381,7 +374,7 @@ export default function PengantarMisiPage({
           ) : (
             <Link
               href={`/misi/${nomorMisi}/refleksi`}
-              className="w-full min-h-[56px] px-6 py-3 bg-neutral-900 text-surface border-2 border-neutral-300 rounded-full font-extrabold text-[19px] flex items-center justify-center gap-2"
+              className="w-full min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-border rounded-full font-extrabold text-[19px] flex items-center justify-center gap-2"
             >
               <span>Tulis Refleksi Misi</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -390,7 +383,7 @@ export default function PengantarMisiPage({
         ) : (
           <Link
             href={`/misi/${nomorMisi}/fase/${faseAktif.nomor}`}
-            className="w-full min-h-[56px] px-6 py-3 bg-neutral-900 text-surface border-2 border-neutral-300 rounded-full font-extrabold text-[19px] flex items-center justify-center gap-2"
+            className="w-full min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-border rounded-full font-extrabold text-[19px] flex items-center justify-center gap-2"
           >
             <Play className="w-5 h-5 fill-current" aria-hidden="true" />
             <span>

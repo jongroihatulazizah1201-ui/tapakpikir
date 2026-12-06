@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { AlertCircle, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { acakDeterministik } from '@/lib/utils/acak';
 
 interface OpsiButir {
   id: string;
@@ -30,6 +31,8 @@ export function PilihanKartu({
   disabled = false,
   detailItem,
 }: PilihanKartuProps) {
+  const opsiAcak = useMemo(() => acakDeterministik(opsi), [opsi]);
+
   function handleSelect(id: string) {
     if (disabled) return;
     if (isGanda) {
@@ -55,13 +58,13 @@ export function PilihanKartu({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-[16px] leading-[24px] text-neutral-600 font-semibold">
+        <p className="text-[16px] leading-[24px] text-muted-foreground font-semibold">
           {instruksi}
         </p>
       )}
 
       {pertanyaan && (
-        <h3 className="text-[18px] leading-[28px] font-semibold text-neutral-900">
+        <h3 className="text-[18px] leading-[28px] font-semibold text-foreground">
           {pertanyaan}
         </h3>
       )}
@@ -70,7 +73,7 @@ export function PilihanKartu({
         role={isGanda ? 'group' : 'radiogroup'}
         className="space-y-3 pt-1"
       >
-        {opsi.map((op, idx) => {
+        {opsiAcak.map((op, idx) => {
           const isSelected = selectedArray.includes(op.id);
           const isEvaluated = detailItem && op.id in detailItem;
           const tepat = isEvaluated ? detailItem[op.id] : undefined;
@@ -95,20 +98,20 @@ export function PilihanKartu({
               onClick={() => handleSelect(op.id)}
               className={cn(
                 'w-full text-left p-4 rounded-[16px] min-h-[60px] flex items-center justify-between gap-3 transition-all',
-                status === 'biasa' && 'bg-white border-2 border-neutral-300',
-                status === 'dipilih' && 'bg-neutral-100 border-2 border-neutral-300',
-                status === 'benar' && 'bg-neutral-100 border-2 border-neutral-300',
-                status === 'belum_tepat' && 'bg-neutral-100 border-2 border-neutral-900'
+                status === 'biasa' && 'bg-card border-2 border-border',
+                status === 'dipilih' && 'bg-muted border-2 border-border',
+                status === 'benar' && 'bg-muted border-2 border-border',
+                status === 'belum_tepat' && 'bg-muted border-2 border-primary'
               )}
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <span
                   className={cn(
                     'w-9 h-9 rounded-full flex items-center justify-center text-[18px] font-extrabold shrink-0 border-2',
-                    status === 'biasa' && 'bg-white border-neutral-300 text-neutral-900',
+                    status === 'biasa' && 'bg-card border-border text-foreground',
                     (status === 'dipilih' || status === 'benar') &&
-                      'bg-neutral-900 border-neutral-300 text-white',
-                    status === 'belum_tepat' && 'bg-neutral-900 border-neutral-300 text-white'
+                      'bg-primary border-border text-white',
+                    status === 'belum_tepat' && 'bg-primary border-border text-white'
                   )}
                   aria-hidden="true"
                 >
@@ -121,23 +124,23 @@ export function PilihanKartu({
                   )}
                 </span>
 
-                <span className="text-[16px] leading-[24px] font-bold text-neutral-900">
+                <span className="text-[16px] leading-[24px] font-bold text-foreground">
                   {op.teks}
                 </span>
               </div>
 
               {status === 'dipilih' && (
-                <span className="shrink-0 text-[14px] font-extrabold text-neutral-900 px-2.5 py-0.5 rounded-full bg-white border-2 border-neutral-300">
+                <span className="shrink-0 text-[14px] font-extrabold text-foreground px-2.5 py-0.5 rounded-full bg-card border-2 border-border">
                   Dipilih
                 </span>
               )}
               {status === 'benar' && (
-                <span className="shrink-0 text-[14px] font-extrabold text-neutral-900 px-2.5 py-0.5 rounded-full bg-white border-2 border-neutral-300">
+                <span className="shrink-0 text-[14px] font-extrabold text-foreground px-2.5 py-0.5 rounded-full bg-card border-2 border-border">
                   Benar!
                 </span>
               )}
               {status === 'belum_tepat' && (
-                <span className="shrink-0 text-[14px] font-extrabold text-neutral-900 px-2.5 py-0.5 rounded-full bg-white border-2 border-neutral-900">
+                <span className="shrink-0 text-[14px] font-extrabold text-foreground px-2.5 py-0.5 rounded-full bg-card border-2 border-primary">
                   Belum tepat
                 </span>
               )}

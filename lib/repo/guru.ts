@@ -92,8 +92,122 @@ export async function cekIzinKelasGuru(
   return Boolean(data);
 }
 
+async function ambilRingkasanKelasFallback(
+  supabase: ReturnType<typeof createServiceClient>,
+  kelasId: string
+): Promise<RingkasanSiswaRow[]> {
+  const { data: siswaRows, error: errSiswa } = await supabase
+    .from('profiles')
+    .select('id, nama, username, is_active')
+    .eq('peran', 'siswa')
+    .eq('kelas_id', kelasId)
+    .order('nama', { ascending: true });
+
+  if (errSiswa) {
+    throw new Error(errSiswa.message || 'Gagal memuat daftar siswa kelas.');
+  }
+  if (!siswaRows || siswaRows.length === 0) {
+    return [];
+  }
+
+  const siswaIds = siswaRows.map((s) => s.id);
+
+  const [
+    { count: totalMateri },
+    { data: misiRows },
+    { data: faseRows },
+    { data: aktRows },
+    { data: refleksiRows },
+    { data: aktProgRows },
+    { data: kuisRows },
+    { data: petunjukRows },
+    { data: progMateriRows },
+  ] = await Promise.all([
+    supabase.from('materi_bagian').select('*', { count: 'exact', head: true }).eq('terbit', true),
+    supabase.from('misi').select('id, nomor'),
+    supabase.from('fase').select('id, misi_id'),
+    supabase.from('aktivitas').select('id, fase_id'),
+    supabase.from('refleksi').select('siswa_id, misi_id').in('siswa_id', siswaIds),
+    supabase
+      .from('aktivitas_progres')
+      .select('siswa_id, aktivitas_id, status, jumlah_salah')
+      .in('siswa_id', siswaIds),
+    supabase
+      .from('kuis_percobaan')
+      .select('siswa_id, percobaan_ke, nilai, kirim_pada')
+      .in('siswa_id', siswaIds)
+      .not('kirim_pada', 'is', null),
+    supabase
+      .from('pemakaian_petunjuk')
+      .select('siswa_id, tingkat')
+      .in('siswa_id', siswaIds),
+    supabase
+      .from('progres_materi')
+      .select('siswa_id, dibaca_pada')
+      .in('siswa_id', siswaIds)
+      .not('dibaca_pada', 'is', null),
+  ]);
+
+  const misiNomorById = new Map<string, number>((misiRows || []).map((m) => [m.id, m.nomor]));
+  const misiIdByFaseId = new Map<string, string>((faseRows || []).map((f) => [f.id, f.misi_id]));
+  const misiNomorByAktId = new Map<string, number>();
+  for (const a of aktRows || []) {
+    const mId = misiIdByFaseId.get(a.fase_id);
+    const nomor = mId ? misiNomorById.get(mId) : undefined;
+    if (nomor !== undefined) misiNomorByAktId.set(a.id, nomor);
+  }
+
+  const materiTotal = Number(totalMateri || 0);
+
+  return siswaRows.map((s) => {
+    const refSet = new Set(
+      (refleksiRows || [])
+        .filter((r) => r.siswa_id === s.id)
+        .map((r) => misiNomorById.get(r.misi_id))
+        .filter((n): n is number => n !== undefined)
+    );
+    const myAktProg = (aktProgRows || []).filter((ap) => ap.siswa_id === s.id);
+    const startedMisiSet = new Set(
+      myAktProg
+        .map((ap) => misiNomorByAktId.get(ap.aktivitas_id))
+        .filter((n): n is number => n !== undefined)
+    );
+
+    const statusMisi = (nomor: number) =>
+      refSet.has(nomor) ? 'selesai' : startedMisiSet.has(nomor) ? 'berlangsung' : 'belum_mulai';
+
+    const myKuis = (kuisRows || []).filter((k) => k.siswa_id === s.id && k.nilai !== null);
+    const kuis1 = myKuis.filter((k) => k.percobaan_ke === 1).map((k) => Number(k.nilai));
+    const kuisAll = myKuis.map((k) => Number(k.nilai));
+
+    const myPetunjuk = (petunjukRows || []).filter((p) => p.siswa_id === s.id);
+    const myMateriDibaca = (progMateriRows || []).filter((pm) => pm.siswa_id === s.id).length;
+
+    return {
+      siswa_id: s.id,
+      nama: s.nama,
+      username: s.username,
+      is_active: Boolean(s.is_active),
+      misi1_status: statusMisi(1),
+      misi2_status: statusMisi(2),
+      misi3_status: statusMisi(3),
+      nilai_kuis_resmi: kuis1.length > 0 ? Math.max(...kuis1) : null,
+      nilai_kuis_terbaik: kuisAll.length > 0 ? Math.max(...kuisAll) : null,
+      total_petunjuk: myPetunjuk.length,
+      petunjuk_t1: myPetunjuk.filter((p) => p.tingkat === 1).length,
+      petunjuk_t2: myPetunjuk.filter((p) => p.tingkat === 2).length,
+      petunjuk_t3: myPetunjuk.filter((p) => p.tingkat === 3).length,
+      jumlah_dibantu: myAktProg.filter((ap) => ap.status === 'dibantu').length,
+      materi_dibaca: myMateriDibaca,
+      materi_total: materiTotal,
+      macet: myAktProg.some((ap) => ap.status === 'berlangsung' && Number(ap.jumlah_salah || 0) >= 3),
+    };
+  });
+}
+
 /**
  * Memanggil fungsi SQL ringkasan_kelas(p_kelas) untuk mendapatkan progres siswa di kelas.
+ * Jika fungsi RPC belum tersedia di schema cache Supabase, otomatis fallback ke query tabel.
  */
 export async function ambilRingkasanKelas(
   kelasId: string
@@ -104,7 +218,11 @@ export async function ambilRingkasanKelas(
   });
 
   if (error) {
-    throw new Error(error.message || 'Gagal memuat ringkasan kelas.');
+    const msg = error.message || '';
+    if (error.code === 'PGRST202' || msg.includes('schema cache') || msg.includes('ringkasan_kelas')) {
+      return ambilRingkasanKelasFallback(supabase, kelasId);
+    }
+    throw new Error(msg || 'Gagal memuat ringkasan kelas.');
   }
 
   return (data || []).map((row: any) => ({
@@ -168,7 +286,9 @@ export async function ambilDetailSiswaUntukGuru(
       .eq('terbit', true),
     supabase
       .from('aktivitas_progres')
-      .select('aktivitas_id, status, jumlah_salah, tingkat_tertinggi, dibuka_pada, selesai_pada')
+      .select(
+        'aktivitas_id, status, jumlah_salah, tingkat_tertinggi, dibuka_pada, selesai_pada, jumlah_keluar_layar, durasi_keluar_detik'
+      )
       .eq('siswa_id', siswaId),
     supabase
       .from('pemakaian_petunjuk')
@@ -190,7 +310,9 @@ export async function ambilDetailSiswaUntukGuru(
       .eq('siswa_id', siswaId),
     supabase
       .from('kuis_percobaan')
-      .select('id, percobaan_ke, resmi, nilai, jumlah_benar, jumlah_soal, ringkasan_ct, kirim_pada')
+      .select(
+        'id, percobaan_ke, resmi, nilai, jumlah_benar, jumlah_soal, ringkasan_ct, kirim_pada, jumlah_keluar_layar, durasi_keluar_detik'
+      )
       .eq('siswa_id', siswaId)
       .not('kirim_pada', 'is', null)
       .order('percobaan_ke', { ascending: true }),
@@ -224,6 +346,8 @@ export async function ambilDetailSiswaUntukGuru(
         jumlah_salah: prog?.jumlah_salah ?? 0,
         tingkat_tertinggi: prog?.tingkat_tertinggi ?? 0,
         selesai_pada: prog?.selesai_pada ?? null,
+        jumlah_keluar_layar: prog?.jumlah_keluar_layar ?? 0,
+        durasi_keluar_detik: prog?.durasi_keluar_detik ?? 0,
         macet: prog?.status === 'berlangsung' && (prog?.jumlah_salah ?? 0) >= 3,
       };
     });

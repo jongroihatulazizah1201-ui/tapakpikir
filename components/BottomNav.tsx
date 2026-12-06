@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, Compass, BarChart3, BookOpen } from 'lucide-react';
@@ -12,12 +12,15 @@ interface NavDestination {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const DESTINATIONS: NavDestination[] = [
-  { label: 'Beranda', href: '/beranda', icon: Home },
-  { label: 'Misi', href: '/peta', icon: Compass },
-  { label: 'Progres', href: '/progres', icon: BarChart3 },
-  { label: 'Materi', href: '/tambahan', icon: BookOpen },
-];
+const DESTINATIONS: (NavDestination & { matchPrefixes?: string[] })[] = [
+  { label: 'Beranda', href: '/beranda' },
+  { label: 'Misi', href: '/peta', matchPrefixes: ['/peta', '/misi', '/kuis'] },
+  { label: 'Progres', href: '/progres', matchPrefixes: ['/progres'] },
+  { label: 'Materi', href: '/tambahan', matchPrefixes: ['/tambahan', '/materi'] },
+].map((d, idx) => ({
+  ...d,
+  icon: [Home, Compass, BarChart3, BookOpen][idx],
+}));
 
 /**
  * Bilah Navigasi Bawah (DESIGN.md Bagian 3.8):
@@ -27,11 +30,18 @@ const DESTINATIONS: NavDestination[] = [
  */
 export default function BottomNav() {
   const pathname = usePathname();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
+  const activePath = pendingHref || pathname;
 
   return (
     <nav
       aria-label="Navigasi Utama"
-      className="fixed bottom-0 left-0 right-0 z-50 w-full bg-white border-t-2 border-neutral-300"
+      className="fixed bottom-0 left-0 right-0 z-50 w-full bg-card border-t-2 border-border"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}
@@ -40,19 +50,23 @@ export default function BottomNav() {
         {DESTINATIONS.map((item) => {
           const Icon = item.icon;
           const isActive =
-            pathname === item.href ||
-            (item.href !== '/beranda' && pathname?.startsWith(item.href));
+            activePath === item.href ||
+            (item.matchPrefixes
+              ? item.matchPrefixes.some((p) => activePath?.startsWith(p))
+              : false);
 
           return (
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
+              onClick={() => setPendingHref(item.href)}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex flex-col items-center justify-center flex-1 min-h-[48px] py-1.5 px-2 rounded-full transition-colors select-none border-2',
+                'flex flex-col items-center justify-center flex-1 min-h-[48px] py-1.5 px-2 rounded-full transition-all active:scale-95 select-none border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 isActive
-                  ? 'bg-neutral-100 border-neutral-300 text-neutral-900 font-extrabold'
-                  : 'border-transparent text-neutral-600 hover:text-neutral-900 font-bold'
+                  ? 'bg-muted border-border text-foreground font-extrabold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground font-bold'
               )}
             >
               <Icon className="w-5 h-5 mb-0.5 shrink-0" aria-hidden="true" />

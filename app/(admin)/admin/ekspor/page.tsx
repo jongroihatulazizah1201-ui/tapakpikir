@@ -45,15 +45,15 @@ export default function EksporPenelitianPage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h2 className="text-xl font-extrabold text-neutral-900">Ekspor Data Penelitian (A-05)</h2>
-        <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+        <h2 className="text-xl font-extrabold text-foreground">Ekspor Data Penelitian (A-05)</h2>
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
           Menghasilkan berkas Excel (.xlsx) dengan streaming per 1.000 baris, waktu WIB, kode aktivitas M2-F3-A1, dan hanya menyertakan akun siswa (data Mode Uji Validasi dikecualikan).
         </p>
       </div>
 
-      <section className="bg-white rounded-2xl border border-neutral-300 p-5 sm:p-6 shadow-xs space-y-5">
+      <section className="bg-card rounded-lg border border-border p-5 sm:p-6 shadow-xs space-y-5">
         <div className="space-y-2">
-          <span className="block text-xs font-bold uppercase text-neutral-600">
+          <span className="block text-xs font-bold uppercase text-muted-foreground">
             Pilih Jenis Ekspor
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -80,23 +80,23 @@ export default function EksporPenelitianPage() {
                 key={kode}
                 type="button"
                 onClick={() => setJenis(kode)}
-                className={`p-4 rounded-xl border text-left transition-colors ${
+                className={`p-4 rounded-md border text-left transition-colors ${
                   jenis === kode
-                    ? 'border-neutral-300 bg-neutral-100'
-                    : 'border-neutral-300 bg-white hover:bg-neutral-100'
+                    ? 'border-border bg-muted'
+                    : 'border-border bg-card hover:bg-muted'
                 }`}
               >
-                <div className="font-bold text-sm text-neutral-900 flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-neutral-900" />
+                <div className="font-bold text-sm text-foreground flex items-center gap-2">
+                  <FileSpreadsheet className="w-4 h-4 text-foreground" />
                   <span>{judul}</span>
                 </div>
-                <p className="text-xs text-neutral-600 mt-1">{ket}</p>
+                <p className="text-xs text-muted-foreground mt-1">{ket}</p>
               </button>
             ))}
           </div>
         </div>
 
-        <label className="min-h-[44px] p-3.5 rounded-xl bg-neutral-100 border border-neutral-300 flex items-start gap-3 cursor-pointer">
+        <label className="min-h-[44px] p-3.5 rounded-md bg-muted border border-border flex items-start gap-3 cursor-pointer">
           <input
             type="checkbox"
             checked={anonim}
@@ -104,24 +104,24 @@ export default function EksporPenelitianPage() {
             className="mt-1"
           />
           <div>
-            <div className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-neutral-600" />
+            <div className="font-bold text-sm text-foreground flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-muted-foreground" />
               <span>Mode Anonim (?anonim=1) untuk Lampiran Skripsi</span>
             </div>
-            <p className="text-xs text-neutral-600 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Mengganti nama siswa dengan kode anonim (S-001, dst.) pada seluruh lembar kecuali lembar Siswa.
             </p>
           </div>
         </label>
 
         {galat && (
-          <div className="p-3 rounded-xl bg-neutral-100 border border-neutral-300 text-sm text-neutral-900 font-semibold">
+          <div className="p-3 rounded-md bg-muted border border-border text-sm text-foreground font-semibold">
             {galat}
           </div>
         )}
 
         {sukses && (
-          <div className="p-3 rounded-xl bg-neutral-100 border border-neutral-300 text-sm text-neutral-900 font-semibold flex items-center gap-2">
+          <div className="p-3 rounded-md bg-muted border border-border text-sm text-foreground font-semibold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4" />
             <span>Berkas ekspor penelitian (.xlsx) berhasil diunduh.</span>
           </div>
@@ -131,7 +131,7 @@ export default function EksporPenelitianPage() {
           type="button"
           onClick={handleUnduh}
           disabled={loading}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-900 text-white font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
+          className="min-h-[44px] px-5 py-2.5 rounded-md bg-primary hover:bg-primary text-primary-foreground font-bold text-sm inline-flex items-center gap-2 disabled:opacity-50"
         >
           <Download className="w-4 h-4" />
           <span>{loading ? 'Menyiapkan Ekspor...' : 'Unduh Ekspor Penelitian (.xlsx)'}</span>

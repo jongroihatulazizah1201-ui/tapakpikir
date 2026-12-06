@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { PenandaItem } from './PenandaItem';
+import { acakDeterministik } from '@/lib/utils/acak';
 
 interface KolomDef {
   id: string;
@@ -32,6 +33,8 @@ export function SortirKolom({
   disabled = false,
   detailItem,
 }: SortirKolomProps) {
+  const butirAcak = useMemo(() => acakDeterministik(butir, true), [butir]);
+
   function handlePindahKolom(butirId: string, targetKolomId: string) {
     if (disabled) return;
     const baru = { ...petaTerpilih, [butirId]: targetKolomId };
@@ -50,19 +53,19 @@ export function SortirKolom({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-xs text-neutral-600 font-medium leading-relaxed">
+        <p className="text-xs text-muted-foreground font-medium leading-relaxed">
           {instruksi}
         </p>
       )}
 
       {/* Rangkuman Kolom Target */}
-      <div className="grid grid-cols-3 gap-2 bg-neutral-100 p-2.5 rounded-xl border border-neutral-300 text-center">
+      <div className="grid grid-cols-3 gap-2 bg-muted p-2.5 rounded-md border border-border text-center">
         {kolom.map((k) => (
-          <div key={k.id} className="bg-white p-2 rounded-lg border border-neutral-300 shadow-2xs">
-            <span className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider block truncate">
+          <div key={k.id} className="bg-card p-2 rounded-lg border border-border shadow-2xs">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block truncate">
               {k.label}
             </span>
-            <span className="text-sm font-extrabold text-neutral-900">
+            <span className="text-sm font-extrabold text-foreground">
               {hitungPerKolom[k.id] || 0} Butir
             </span>
           </div>
@@ -71,21 +74,21 @@ export function SortirKolom({
 
       {/* Daftar Kartu Butir */}
       <div className="space-y-3">
-        {butir.map((b) => {
+        {butirAcak.map((b) => {
           const kolomSekarang = petaTerpilih[b.id] || '';
           const tepat = detailItem ? detailItem[b.id] : undefined;
 
           return (
             <div
               key={b.id}
-              className={`p-3.5 rounded-xl border transition-all bg-white space-y-2.5 ${
+              className={`p-3.5 rounded-md border transition-all bg-card space-y-2.5 ${
                 kolomSekarang
-                  ? 'border-neutral-300 shadow-2xs'
-                  : 'border-neutral-300 bg-neutral-100'
+                  ? 'border-border shadow-2xs'
+                  : 'border-border bg-muted'
               }`}
             >
               <div className="flex items-start justify-between gap-2.5">
-                <p className="text-xs sm:text-sm font-semibold text-neutral-900 leading-relaxed">
+                <p className="text-xs sm:text-sm font-semibold text-foreground leading-relaxed">
                   {b.teks}
                 </p>
 
@@ -98,7 +101,7 @@ export function SortirKolom({
 
               {/* Selector Kolom (Touch Target >= 44px) */}
               <div className="space-y-1">
-                <span className="text-[11px] font-medium text-neutral-400 block">
+                <span className="text-[11px] font-medium text-muted-foreground block">
                   Pilih Kolom:
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -112,8 +115,8 @@ export function SortirKolom({
                         onClick={() => handlePindahKolom(b.id, k.id)}
                         className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all min-h-[44px] flex items-center justify-center text-center ${
                           isAktif
-                            ? 'bg-neutral-900 text-white shadow-xs'
-                            : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                            ? 'bg-primary text-primary-foreground shadow-xs'
+                            : 'bg-muted text-muted-foreground hover:bg-muted/80'
                         } ${disabled ? 'cursor-default' : 'active:scale-95'}`}
                       >
                         {k.label}

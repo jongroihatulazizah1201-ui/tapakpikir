@@ -20,30 +20,17 @@ export async function GET(
 
     const supabase = createServiceClient();
 
-    // 1. Cek Sesi Belajar (Guru menutup sesi -> 423 SESI_DITUTUP)
-    if (konteks.profil.peran === 'siswa' && konteks.profil.kelas_id) {
-      const { data: sesi } = await supabase
-        .from('sesi_belajar')
-        .select('terbuka')
-        .eq('kelas_id', konteks.profil.kelas_id)
-        .maybeSingle();
+    // 1 & 2. Cek Sesi Belajar + Ambil Data Aktivitas beserta Fase & Misi secara paralel
+    const sesiPromise =
+      konteks.profil.peran === 'siswa' && konteks.profil.kelas_id
+        ? supabase
+            .from('sesi_belajar')
+            .select('terbuka')
+            .eq('kelas_id', konteks.profil.kelas_id)
+            .maybeSingle()
+        : Promise.resolve({ data: null });
 
-      if (sesi && !sesi.terbuka) {
-        return NextResponse.json(
-          {
-            ok: false,
-            error: {
-              kode: 'SESI_DITUTUP',
-              pesan: 'Sesi belajar untuk kelas Anda sedang ditutup oleh guru.',
-            },
-          },
-          { status: 423 }
-        );
-      }
-    }
-
-    // 2. Ambil Data Aktivitas beserta Fase & Misi
-    const { data: aktivitas, error: errAkt } = await supabase
+    const aktivitasPromise = supabase
       .from('aktivitas')
       .select(`
         id, urutan, jenis, komponen_ct, konten, terbit,
@@ -57,6 +44,24 @@ export async function GET(
       .eq('id', id)
       .maybeSingle();
 
+    const [{ data: sesi }, { data: aktivitas, error: errAkt }] = await Promise.all([
+      sesiPromise,
+      aktivitasPromise,
+    ]);
+
+    if (sesi && !sesi.terbuka) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: {
+            kode: 'SESI_DITUTUP',
+            pesan: 'Sesi belajar untuk kelas Anda sedang ditutup oleh guru.',
+          },
+        },
+        { status: 423 }
+      );
+    }
+
     if (errAkt || !aktivitas || !aktivitas.terbit) {
       return NextResponse.json(
         { ok: false, error: { kode: 'TIDAK_ADA', pesan: 'Aktivitas tidak ditemukan.' } },
@@ -67,136 +72,149 @@ export async function GET(
     const fase = (aktivitas as any).fase;
     const misi = fase?.misi;
 
-    // 3. Pengecekan Penguncian (FR-03, BR-02)
-    // Lewati jika Mode Uji Validasi (BR-14)
+    // 3. Pengecekan Penguncian (FR-03, BR-02) secara paralel
     if (!konteks.bypassKunci) {
-      // A. Cek Misi Sebelumnya Selesai
-      if (misi.nomor > 1) {
-        const { data: misiSebelum } = await supabase
-          .from('misi')
-          .select('id, nomor, judul')
-          .eq('nomor', misi.nomor - 1)
-          .single();
+      const [{ data: misiSebelum }, { data: faseSebelum }, { data: aktSebelum }] =
+        await Promise.all([
+          misi.nomor > 1
+            ? supabase
+                .from('misi')
+                .select('id, nomor, judul')
+                .eq('nomor', misi.nomor - 1)
+                .single()
+            : Promise.resolve({ data: null }),
+          fase.nomor > 1
+            ? supabase
+                .from('fase')
+                .select('id, nomor, jenis')
+                .eq('misi_id', misi.id)
+                .eq('nomor', fase.nomor - 1)
+                .single()
+            : Promise.resolve({ data: null }),
+          aktivitas.urutan > 1
+            ? supabase
+                .from('aktivitas')
+                .select('id, urutan')
+                .eq('fase_id', fase.id)
+                .eq('urutan', aktivitas.urutan - 1)
+                .maybeSingle()
+            : Promise.resolve({ data: null }),
+        ]);
 
-        if (misiSebelum) {
-          const { data: refleksiSebelum } = await supabase
-            .from('refleksi')
-            .select('id')
-            .eq('siswa_id', konteks.user.id)
-            .eq('misi_id', misiSebelum.id)
-            .maybeSingle();
+      const [{ data: refleksiSebelum }, { data: aktSebelumList }, { data: progSebelum }] =
+        await Promise.all([
+          misiSebelum
+            ? supabase
+                .from('refleksi')
+                .select('id')
+                .eq('siswa_id', konteks.user.id)
+                .eq('misi_id', misiSebelum.id)
+                .maybeSingle()
+            : Promise.resolve({ data: null }),
+          faseSebelum
+            ? supabase
+                .from('aktivitas')
+                .select('id')
+                .eq('fase_id', faseSebelum.id)
+                .eq('terbit', true)
+            : Promise.resolve({ data: null }),
+          aktSebelum
+            ? supabase
+                .from('aktivitas_progres')
+                .select('status')
+                .eq('siswa_id', konteks.user.id)
+                .eq('aktivitas_id', aktSebelum.id)
+                .maybeSingle()
+            : Promise.resolve({ data: null }),
+        ]);
 
-          if (!refleksiSebelum) {
-            return NextResponse.json(
-              {
-                ok: false,
-                error: {
-                  kode: 'TERKUNCI',
-                  pesan: `Misi ${misi.nomor} belum terbuka. Tuntaskan Misi ${misiSebelum.nomor} (${misiSebelum.judul}) terlebih dahulu.`,
-                  rincian: { misi_sebelum: misiSebelum.nomor },
-                },
+      if (misiSebelum && !refleksiSebelum) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: {
+              kode: 'TERKUNCI',
+              pesan: `Misi ${misi.nomor} belum terbuka. Tuntaskan Misi ${misiSebelum.nomor} (${misiSebelum.judul}) terlebih dahulu.`,
+              rincian: { misi_sebelum: misiSebelum.nomor },
+            },
+          },
+          { status: 403 }
+        );
+      }
+
+      if (faseSebelum && aktSebelumList && aktSebelumList.length > 0) {
+        const aktIds = aktSebelumList.map((a) => a.id);
+        const { data: progList } = await supabase
+          .from('aktivitas_progres')
+          .select('status')
+          .eq('siswa_id', konteks.user.id)
+          .in('aktivitas_id', aktIds);
+
+        const selesaiCount = (progList || []).filter(
+          (p) => p.status === 'selesai' || p.status === 'dibantu'
+        ).length;
+
+        if (selesaiCount < aktSebelumList.length) {
+          return NextResponse.json(
+            {
+              ok: false,
+              error: {
+                kode: 'TERKUNCI',
+                pesan: `Fase ${fase.nomor} belum terbuka. Selesaikan seluruh aktivitas pada Fase ${faseSebelum.nomor} terlebih dahulu.`,
+                rincian: { fase_sebelum: faseSebelum.nomor },
               },
-              { status: 403 }
-            );
-          }
+            },
+            { status: 403 }
+          );
         }
       }
 
-      // B. Cek Fase Sebelumnya Selesai
-      if (fase.nomor > 1) {
-        const { data: faseSebelum } = await supabase
-          .from('fase')
-          .select('id, nomor, jenis')
-          .eq('misi_id', misi.id)
-          .eq('nomor', fase.nomor - 1)
-          .single();
-
-        if (faseSebelum) {
-          const { data: aktSebelumList } = await supabase
-            .from('aktivitas')
-            .select('id')
-            .eq('fase_id', faseSebelum.id)
-            .eq('terbit', true);
-
-          if (aktSebelumList && aktSebelumList.length > 0) {
-            const aktIds = aktSebelumList.map((a) => a.id);
-            const { data: progList } = await supabase
-              .from('aktivitas_progres')
-              .select('status')
-              .eq('siswa_id', konteks.user.id)
-              .in('aktivitas_id', aktIds);
-
-            const selesaiCount = (progList || []).filter(
-              (p) => p.status === 'selesai' || p.status === 'dibantu'
-            ).length;
-
-            if (selesaiCount < aktSebelumList.length) {
-              return NextResponse.json(
-                {
-                  ok: false,
-                  error: {
-                    kode: 'TERKUNCI',
-                    pesan: `Fase ${fase.nomor} belum terbuka. Selesaikan seluruh aktivitas pada Fase ${faseSebelum.nomor} terlebih dahulu.`,
-                    rincian: { fase_sebelum: faseSebelum.nomor },
-                  },
-                },
-                { status: 403 }
-              );
-            }
-          }
-        }
-      }
-
-      // C. Cek Aktivitas Sebelumnya di Fase yang Sama Selesai
-      if (aktivitas.urutan > 1) {
-        const { data: aktSebelum } = await supabase
-          .from('aktivitas')
-          .select('id, urutan')
-          .eq('fase_id', fase.id)
-          .eq('urutan', aktivitas.urutan - 1)
-          .maybeSingle();
-
-        if (aktSebelum) {
-          const { data: progSebelum } = await supabase
-            .from('aktivitas_progres')
-            .select('status')
-            .eq('siswa_id', konteks.user.id)
-            .eq('aktivitas_id', aktSebelum.id)
-            .maybeSingle();
-
-          if (!progSebelum || (progSebelum.status !== 'selesai' && progSebelum.status !== 'dibantu')) {
-            return NextResponse.json(
-              {
-                ok: false,
-                error: {
-                  kode: 'TERKUNCI',
-                  pesan: `Aktivitas ${aktivitas.urutan} belum terbuka. Selesaikan aktivitas ${aktSebelum.urutan} terlebih dahulu.`,
-                  rincian: { aktivitas_sebelum: aktSebelum.urutan },
-                },
-              },
-              { status: 403 }
-            );
-          }
-        }
+      if (
+        aktSebelum &&
+        (!progSebelum || (progSebelum.status !== 'selesai' && progSebelum.status !== 'dibantu'))
+      ) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: {
+              kode: 'TERKUNCI',
+              pesan: `Aktivitas ${aktivitas.urutan} belum terbuka. Selesaikan aktivitas ${aktSebelum.urutan} terlebih dahulu.`,
+              rincian: { aktivitas_sebelum: aktSebelum.urutan },
+            },
+          },
+          { status: 403 }
+        );
       }
     }
 
-    // 4. Ambil Progres Siswa untuk Aktivitas Ini
-    const { data: progresDb } = await supabase
-      .from('aktivitas_progres')
-      .select('status, jumlah_salah, tingkat_tertinggi')
-      .eq('siswa_id', konteks.user.id)
-      .eq('aktivitas_id', aktivitas.id)
-      .maybeSingle();
+    // 4, 6, 8. Ambil Progres, Daftar Petunjuk, dan Perbarui posisi_terakhir secara paralel
+    const [{ data: progresDb }, { data: semuaPetunjuk }] = await Promise.all([
+      supabase
+        .from('aktivitas_progres')
+        .select('status, jumlah_salah, tingkat_tertinggi')
+        .eq('siswa_id', konteks.user.id)
+        .eq('aktivitas_id', aktivitas.id)
+        .maybeSingle(),
+      supabase
+        .from('petunjuk')
+        .select('tingkat, isi')
+        .eq('aktivitas_id', aktivitas.id)
+        .order('tingkat'),
+      konteks.simpan
+        ? supabase.from('posisi_terakhir').upsert({
+            siswa_id: konteks.user.id,
+            jenis: 'misi',
+            rujukan_id: aktivitas.id,
+            diubah_pada: new Date().toISOString(),
+          })
+        : Promise.resolve(null),
+    ]);
 
     const status: StatusAktivitas = progresDb?.status || 'berlangsung';
     const jumlahSalah = progresDb?.jumlah_salah || 0;
     const tingkatTertinggi = progresDb?.tingkat_tertinggi || 0;
 
-    // 5. Hitung `dapat_diminta` (Tingkat petunjuk yang sah untuk diminta saat ini)
-    // T1: selalu dapat diminta jika belum dibuka
-    // T2: dapat diminta jika T1 sudah terbuka dan jumlahSalah >= 1
-    // T3: dapat diminta jika T2 sudah terbuka dan jumlahSalah >= 1
+    // 5. Hitung `dapat_diminta`
     const dapatDiminta: number[] = [];
     if (status === 'berlangsung') {
       if (tingkatTertinggi === 0) {
@@ -208,24 +226,10 @@ export async function GET(
       }
     }
 
-    // 6. Ambil Petunjuk yang Sudah Sah Terbuka (Isi T1, T2, T3)
-    let petunjukTerbuka: Array<{ tingkat: number; isi: string }> = [];
-    if (tingkatTertinggi > 0 || konteks.bypassKunci) {
-      let q = supabase
-        .from('petunjuk')
-        .select('tingkat, isi')
-        .eq('aktivitas_id', aktivitas.id)
-        .order('tingkat');
-
-      if (!konteks.bypassKunci) {
-        q = q.lte('tingkat', tingkatTertinggi);
-      }
-
-      const { data: petunjukList } = await q;
-      if (petunjukList) {
-        petunjukTerbuka = petunjukList;
-      }
-    }
+    // 6. Filter Petunjuk yang Sudah Sah Terbuka
+    const petunjukTerbuka = (semuaPetunjuk || []).filter(
+      (p) => konteks.bypassKunci || p.tingkat <= tingkatTertinggi
+    );
 
     // 7. Ambil Pembahasan (HANYA jika status === 'dibantu' atau bypassKunci)
     let pembahasan: string | null = null;
@@ -242,16 +246,6 @@ export async function GET(
             ? kunciData.pembahasan
             : kunciData.pembahasan.penjelasan || JSON.stringify(kunciData.pembahasan);
       }
-    }
-
-    // 8. Perbarui posisi_terakhir (NFR-03, FR-02)
-    if (konteks.simpan) {
-      await supabase.from('posisi_terakhir').upsert({
-        siswa_id: konteks.user.id,
-        jenis: 'misi',
-        rujukan_id: aktivitas.id,
-        diubah_pada: new Date().toISOString(),
-      });
     }
 
     return NextResponse.json({
