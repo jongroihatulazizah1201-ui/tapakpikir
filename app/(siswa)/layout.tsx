@@ -18,7 +18,7 @@ export default async function SiswaLayout({
 
   const { profil } = konteks;
 
-  let namaKelas = 'IX-A';
+  let namaKelas = 'IX-E';
   if (profil.kelas_id && profil.kelas_id !== 'mock-kelas-id') {
     try {
       const supabaseAdmin = createServiceClient();

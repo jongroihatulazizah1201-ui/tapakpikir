@@ -58,7 +58,7 @@ test.describe('Spesifikasi Bagian 4 & 11: Endpoint Admin dan Mode Uji Validasi',
     // Coba kirim data lebih dari 50 baris -> harus ditolak 400
     const banyakBaris = Array.from({ length: 51 }, (_, i) => ({
       nama: `Siswa Batch ${i + 1}`,
-      kelas: 'IX-A',
+      kelas: 'IX-E',
     }));
 
     const resBatas = await page.request.post('/api/admin/akun/massal', {
@@ -75,8 +75,8 @@ test.describe('Spesifikasi Bagian 4 & 11: Endpoint Admin dan Mode Uji Validasi',
     const resValid = await page.request.post('/api/admin/akun/massal', {
       data: {
         baris: [
-          { nama: `Uji Massal ${ts}A`, kelas: 'IX-A' },
-          { nama: `Uji Massal ${ts}B`, kelas: 'IX-A' },
+          { nama: `Uji Massal ${ts}A`, kelas: 'IX-E' },
+          { nama: `Uji Massal ${ts}B`, kelas: 'IX-E' },
         ],
       },
       headers: { Accept: 'application/json' },

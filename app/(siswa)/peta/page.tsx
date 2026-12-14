@@ -10,6 +10,7 @@ import {
   Trophy,
   Compass,
   ArrowRight,
+  Footprints,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import ModalTerkunci from '@/components/ModalTerkunci';
@@ -120,6 +121,28 @@ export default function PetaBelajarPage() {
           </div>
         </div>
       </div>
+
+      {/* Kartu Apersepsi Pemantik & Akses Info Media (Non-Blocking) */}
+      <TpCard variant="info" className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wider text-muted-foreground">
+            <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Apersepsi Pemantik</span>
+          </span>
+          <Link
+            href="/info-media"
+            className="inline-flex items-center gap-1 text-[12px] font-extrabold text-foreground underline underline-offset-2 shrink-0"
+          >
+            <span>Info Media &amp; Glosarium</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+        <p className="text-[13px] leading-[19px] italic text-foreground">
+          &ldquo;Pernahkah kamu berjalan tanpa alas kaki di atas jalan berkerikil tajam dan
+          membandingkannya dengan berjalan di atas batu pipih yang lebar? Mengapa menginjak kerikil
+          kecil terasa jauh lebih sakit? Ayo selidiki rahasianya bersama Piki!&rdquo;
+        </p>
+      </TpCard>
 
       {/* Kartu Materi Dasar */}
       <TpCard variant="misi" className="space-y-4">
