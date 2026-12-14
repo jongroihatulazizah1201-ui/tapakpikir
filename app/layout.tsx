@@ -1,7 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import './globals.css';
 import { ambilKonteks } from '@/lib/konteks';
+import BannerKoneksi from '@/components/BannerKoneksi';
 import BannerModeValidasi from '@/components/BannerModeValidasi';
 import SplashScreen from '@/components/SplashScreen';
 import { AmbientBackground } from '@/components/ui/AmbientBackground';
@@ -10,12 +11,29 @@ import { cn } from "@/lib/utils";
 
 const roboto = Roboto({subsets:['latin'],variable:'--font-sans'});
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#015551',
+};
+
 export const metadata: Metadata = {
   title: 'Tapak Pikir — Belajar Tekanan Zat Padat Berbasis PBL & CT',
   description:
     'Aplikasi Pembelajaran PBL dengan Scaffolding untuk Computational Thinking (SMPN 24 Semarang)',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Tapak Pikir',
+  },
   icons: {
-    icon: '/images/logo-tapak-pikir.svg',
+    icon: [
+      { url: '/images/logo-tapak-pikir.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
 
@@ -47,6 +65,7 @@ export default async function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <AmbientBackground />
         <SplashScreen />
+        <BannerKoneksi />
         <BannerModeValidasi aktif={modeValidasiAktif} peran={peranAktif} />
         {children}
       </body>

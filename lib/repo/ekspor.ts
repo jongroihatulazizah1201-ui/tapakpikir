@@ -34,15 +34,19 @@ function buatWorkbookStreaming(): {
   return { workbook, stream, toBuffer };
 }
 
-function tambahHeader(
-  sheet: ExcelJS.Worksheet,
+function buatSheetDenganHeader(
+  workbook: ExcelJS.stream.xlsx.WorkbookWriter,
+  nama: string,
   kolom: Array<{ header: string; key: string; width?: number }>
 ) {
+  const sheet = workbook.addWorksheet(nama, {
+    views: [{ state: 'frozen', ySplit: 1 }],
+  });
   sheet.columns = kolom.map((k) => ({ header: k.header, key: k.key, width: k.width ?? 18 }));
-  sheet.views = [{ state: 'frozen', ySplit: 1 }];
   const headerRow = sheet.getRow(1);
   headerRow.font = { bold: true };
   headerRow.commit();
+  return sheet;
 }
 
 /**
@@ -144,8 +148,7 @@ export async function bangunEksporPeneliti(opsi: {
   }
 
   // Lembar 1: Siswa (selalu tampilkan nama asli di lembar Siswa sesuai spesifikasi 11.2)
-  const wsSiswa = workbook.addWorksheet('Siswa');
-  tambahHeader(wsSiswa, [
+  const wsSiswa = buatSheetDenganHeader(workbook, 'Siswa', [
     { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
     { header: 'nama', key: 'nama', width: 28 },
     { header: 'kelas', key: 'kelas', width: 14 },
@@ -159,8 +162,7 @@ export async function bangunEksporPeneliti(opsi: {
   const sertakanLengkap = !opsi.jenis || opsi.jenis === 'lengkap';
 
   if (sertakanLengkap) {
-    const wsRespons = workbook.addWorksheet('Respons');
-    tambahHeader(wsRespons, [
+    const wsRespons = buatSheetDenganHeader(workbook, 'Respons', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'kode_aktivitas', key: 'kode_aktivitas', width: 16 },
@@ -205,8 +207,7 @@ export async function bangunEksporPeneliti(opsi: {
 
   // Lembar 3: Aktivitas
   if (sertakanLengkap || opsi.jenis === 'ringkasan') {
-    const wsAktivitas = workbook.addWorksheet('Aktivitas');
-    tambahHeader(wsAktivitas, [
+    const wsAktivitas = buatSheetDenganHeader(workbook, 'Aktivitas', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'kode_aktivitas', key: 'kode_aktivitas', width: 16 },
@@ -244,8 +245,7 @@ export async function bangunEksporPeneliti(opsi: {
 
   // Lembar 4: Petunjuk
   if (sertakanLengkap || opsi.jenis === 'ringkasan') {
-    const wsPetunjuk = workbook.addWorksheet('Petunjuk');
-    tambahHeader(wsPetunjuk, [
+    const wsPetunjuk = buatSheetDenganHeader(workbook, 'Petunjuk', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'kode_aktivitas', key: 'kode_aktivitas', width: 16 },
@@ -284,8 +284,7 @@ export async function bangunEksporPeneliti(opsi: {
 
   // Lembar 5: Materi
   if (sertakanLengkap || opsi.jenis === 'ringkasan') {
-    const wsMateri = workbook.addWorksheet('Materi');
-    tambahHeader(wsMateri, [
+    const wsMateri = buatSheetDenganHeader(workbook, 'Materi', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'kode_bagian', key: 'kode_bagian', width: 14 },
@@ -329,8 +328,7 @@ export async function bangunEksporPeneliti(opsi: {
     { siswa_id: string; percobaan_ke: number; resmi: boolean }
   >();
   if (sertakanLengkap || opsi.jenis === 'ringkasan') {
-    const wsKuis = workbook.addWorksheet('Kuis');
-    tambahHeader(wsKuis, [
+    const wsKuis = buatSheetDenganHeader(workbook, 'Kuis', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'percobaan_ke', key: 'percobaan_ke', width: 14 },
@@ -393,8 +391,7 @@ export async function bangunEksporPeneliti(opsi: {
 
   // Lembar 7: Kuis_Jawaban
   if (sertakanLengkap) {
-    const wsKuisJawaban = workbook.addWorksheet('Kuis_Jawaban');
-    tambahHeader(wsKuisJawaban, [
+    const wsKuisJawaban = buatSheetDenganHeader(workbook, 'Kuis_Jawaban', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'percobaan_ke', key: 'percobaan_ke', width: 14 },
@@ -438,8 +435,7 @@ export async function bangunEksporPeneliti(opsi: {
 
   // Lembar 8: Refleksi
   if (sertakanLengkap || opsi.jenis === 'refleksi') {
-    const wsRefleksi = workbook.addWorksheet('Refleksi');
-    tambahHeader(wsRefleksi, [
+    const wsRefleksi = buatSheetDenganHeader(workbook, 'Refleksi', [
       { header: 'kode_siswa', key: 'kode_siswa', width: 14 },
       { header: 'nama', key: 'nama', width: 24 },
       { header: 'misi_nomor', key: 'misi_nomor', width: 12 },
@@ -477,8 +473,7 @@ export async function bangunEksporPeneliti(opsi: {
   }
 
   // Lembar 9: Kamus
-  const wsKamus = workbook.addWorksheet('Kamus');
-  tambahHeader(wsKamus, [
+  const wsKamus = buatSheetDenganHeader(workbook, 'Kamus', [
     { header: 'kategori', key: 'kategori', width: 18 },
     { header: 'kode_atau_kolom', key: 'kode_atau_kolom', width: 26 },
     { header: 'arti_keterangan', key: 'arti_keterangan', width: 56 },
@@ -523,8 +518,9 @@ export async function bangunRingkasanGuru(kelasList: KelasGuruItem[]): Promise<B
   const { workbook, toBuffer } = buatWorkbookStreaming();
 
   if (kelasList.length === 0) {
-    const ws = workbook.addWorksheet('Kosong');
-    tambahHeader(ws, [{ header: 'keterangan', key: 'keterangan', width: 40 }]);
+    const ws = buatSheetDenganHeader(workbook, 'Kosong', [
+      { header: 'keterangan', key: 'keterangan', width: 40 },
+    ]);
     ws.addRow({ keterangan: 'Belum ada kelas yang diampu.' }).commit();
     await ws.commit();
     await workbook.commit();
@@ -534,8 +530,7 @@ export async function bangunRingkasanGuru(kelasList: KelasGuruItem[]): Promise<B
   for (const kelas of kelasList) {
     // Nama sheet Excel maks 31 karakter dan tanpa karakter terlarang
     const namaSheet = kelas.nama.replace(/[\\/*?:[\]]/g, '_').slice(0, 31) || 'Kelas';
-    const ws = workbook.addWorksheet(namaSheet);
-    tambahHeader(ws, [
+    const ws = buatSheetDenganHeader(workbook, namaSheet, [
       { header: 'No', key: 'no', width: 6 },
       { header: 'Nama Siswa', key: 'nama', width: 28 },
       { header: 'Username', key: 'username', width: 18 },
