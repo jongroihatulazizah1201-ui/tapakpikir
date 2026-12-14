@@ -20,6 +20,8 @@ import {
 import PelacakBaca from '@/components/PelacakBaca';
 import { MateriSkeleton } from '@/components/ui/skeleton';
 import SimulasiGayaLuas from '@/components/SimulasiGayaLuas';
+import IlustrasiMateri from '@/components/materi/IlustrasiMateri';
+import KontenMateriMarkdown from '@/components/materi/KontenMateriMarkdown';
 import PopUpP01Terkunci from '@/components/PopUpP01Terkunci';
 import PopUpP03SesiDitutup from '@/components/PopUpP03SesiDitutup';
 
@@ -131,6 +133,7 @@ export default function MateriBagianPage({
   }
 
   useEffect(() => {
+    setLayarAktif(0);
     muatMateri();
   }, [kode]);
 
@@ -205,18 +208,14 @@ export default function MateriBagianPage({
 
   const { bagian, progres, batas_detik, soal_cek } = data;
 
-  // Pemecahan teks materi ~60 kata per layar (NFR-05, Spesifikasi Bagian 10)
-  // Memecah berdasarkan kalimat atau pemisah paragraf
-  const kalimatSemua = bagian.isi_md.split('. ').filter(Boolean);
-  const jumlahLayar = Math.max(1, Math.ceil(kalimatSemua.length / 2));
-  const potonganLayar = kalimatSemua
-    .slice(layarAktif * 2, (layarAktif + 1) * 2)
-    .join('. ')
-    .trim();
-  const teksLayar =
-    potonganLayar && !/[.!?]$/.test(potonganLayar)
-      ? `${potonganLayar}.`
-      : potonganLayar;
+  // Pemecahan teks materi per layar berdasarkan pemisah '---' (~60 kata/layar, NFR-05)
+  const daftarLayar = bagian.isi_md
+    .split(/\r?\n\s*---\s*\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const jumlahLayar = Math.max(1, daftarLayar.length);
+  const indeksLayarAman = Math.min(layarAktif, jumlahLayar - 1);
+  const teksLayar = daftarLayar[indeksLayarAman] ?? '';
 
   // Tab simulasi interaktif (FR-06, S-06) selalu dapat dicoba siswa di materi
   const punyaSimulasi = true;
@@ -300,9 +299,12 @@ export default function MateriBagianPage({
           </div>
         </div>
 
-        {/* Teks Materi Ringkas (16px base, WCAG AA contrast) */}
-        <div className="text-foreground text-sm sm:text-base leading-relaxed font-normal min-h-[90px]">
-          <p>{teksLayar}</p>
+        {/* Ilustrasi Diagram Kontekstual per Materi & Layar */}
+        <IlustrasiMateri kode={bagian.kode} layar={indeksLayarAman + 1} />
+
+        {/* Teks Materi Terstruktur (15px, leading 1.7, WCAG AA contrast) */}
+        <div className="min-h-[90px]">
+          <KontenMateriMarkdown isi={teksLayar} />
         </div>
 
         {/* Navigasi Layar Teks */}

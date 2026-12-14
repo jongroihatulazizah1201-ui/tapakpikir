@@ -33,7 +33,8 @@ Aplikasi Tapak Pikir tidak hanya menyajikan teks bacaan pasif, melainkan dilengk
 * **Visualisasi Animasi Kedalaman Amblas:** Animasi balok atau objek yang menekan permukaan tanah/lumpur disertai mistar ukur kedalaman amblas secara real-time pada skala 0 mm hingga 40 mm.  
 * **Isolasi Variabel Terkontrol (Controlled Variable Locking):** Fitur penguncian otomatis salah satu variabel (misalnya Gaya Tekan F terkunci pada 600 N saat siswa mengeksplorasi slider Luas Bidang Sentuh A dari 50 cm² hingga 500 cm²) untuk mencegah beban kognitif berlebih dan membantu siswa mengamati hubungan sebab-akibat secara terarah.  
 * **Representasi Ganda (Multiple Representations):** Menampilkan secara serentak dalam satu layar gawai: (1) visualisasi animasi tekanan dan amblas, (2) nilai tekanan digital dalam Pascal & kilopascal (misalnya 30.000 Pa / 30 kPa), (3) indikator bar spektrum Level Tekanan (Kecil – Sedang – Besar), (4) konversi otomatis cm² ke m², serta (5) panel Langkah Matematis (SI) yang bergerak dinamis mengikuti setiap pergeseran slider.  
-* **Ilustrasi Animasi Interaktif Tantangan Masalah (Toggle Sebelum vs. Sesudah di Setiap Misi):** Pada kartu Tantangan Masalah di halaman pembuka Misi 1, Misi 2, dan Misi 3 (tahap Orientasi Siswa pada Masalah dalam sintaks PBL), siswa dapat menekan tombol perbandingan dua keadaan secara langsung (misalnya pada Misi 2: tombol 'Sepatu Bot (0,04 m²)' yang menampilkan animasi karakter dengan gaya berat F \= 600 N amblas sedalam 25 cm akibat tekanan 15.000 Pa melampaui batas salju 2.000 Pa, dibandingkan dengan tombol 'Pakai Papan Salju' yang menampilkan animasi karakter berdiri aman di permukaan salju karena tekanan turun menjadi ≤ 2.000 Pa). Fitur ini membantu siswa memvisualisasikan masalah kontekstual secara konkret sebelum masuk ke fase dekomposisi dan perhitungan.
+* **Ilustrasi Animasi Interaktif Tantangan Masalah (Toggle Sebelum vs. Sesudah di Setiap Misi):** Pada kartu Tantangan Masalah di halaman pembuka Misi 1, Misi 2, dan Misi 3 (tahap Orientasi Siswa pada Masalah dalam sintaks PBL), siswa dapat menekan tombol perbandingan dua keadaan secara langsung (misalnya pada Misi 2: tombol 'Sepatu Bot (0,04 m²)' yang menampilkan animasi karakter dengan gaya berat F \= 600 N amblas sedalam 25 cm akibat tekanan 15.000 Pa melampaui batas salju 2.000 Pa, dibandingkan dengan tombol 'Pakai Papan Salju' yang menampilkan animasi karakter berdiri aman di permukaan salju karena tekanan turun menjadi ≤ 2.000 Pa). Fitur ini membantu siswa memvisualisasikan masalah kontekstual secara konkret sebelum masuk ke fase dekomposisi dan perhitungan.  
+* **Ilustrasi Diagram Kontekstual Khusus di Setiap Sub-Materi (M-01 s.d. M-05):** Selain simulator interaktif, setiap layar bacaan M-01 hingga M-05 dilengkapi diagram visual SVG kontekstual yang menggambarkan secara langsung isi konsep pada layar tersebut (perbandingan kerikil runcing vs batu rata dan sepatu hak tinggi vs sol olahraga pada M-01; arah gaya tegak lurus 90° vs miring serta konversi massa ke gaya berat F \= m × g pada M-02; perbandingan gaya pukul dan posisi balok berdiri vs rebah pada M-03; kartu segitiga rumus P \= F ÷ A dan tangga konversi 1 m² \= 10.000 cm² pada M-04; serta perbandingan jarum suntik vs truk alat berat pada M-05).
 
 # **BAGIAN B. NASKAH BAGIAN PENDAHULUAN MEDIA (ORIENTASI PEMBELAJARAN)**
 
@@ -64,10 +65,18 @@ Berdasarkan aturan logika *lib/engine/penguncian.ts*, sub-materi M-01 dan M-02 t
 ## **Sub-Materi M-01: Fenomena Tekanan Zat Padat di Sekitar Kita**
 
 * **Uraian Materi:**  
-  Pernahkah kamu membandingkan rasa di telapak kaki saat menginjak kerikil kecil yang runcing dengan saat menginjak batu besar yang permukaannya rata? Walaupun berat tubuhmu sama, menginjak kerikil kecil terasa jauh lebih sakit. Fenomena serupa juga dapat kita amati pada ujung paku yang dibuat runcing, mata pisau yang diasah tipis, serta selaput pada kaki bebek.  
-  Semua peristiwa tersebut menunjukkan cara kerja tekanan pada zat padat. Ujung paku dan mata pisau dibuat memiliki permukaan sentuh yang sangat sempit agar dorongan gaya terpusat di satu titik kecil, sehingga tekanannya besar dan mudah menembus kayu atau memotong benda. Sebaliknya, selaput kaki bebek dan alas sepatu olahraga memperlebar permukaan pijakan agar tekanan menyebar merata, sehingga tidak mudah terperosok di tanah berlumpur.  
-* **Komponen Visualisasi & Simulasi Interaktif di Layar:**  
-  Simulator Tekanan dengan Preset Objek Sehari-hari (Balok Uji 200 cm², Ujung Paku 50 cm², Kepala Paku 150 cm², Kaki Ayam 75 cm², Kaki Bebek 350 cm²), visualisasi animasi kedalaman amblas pada lumpur/pasir (0–40 mm), indikator Level Tekanan (Kecil–Sedang–Besar), Gaya Tekan (F) terkunci pada 600 N agar siswa fokus menggeser slider Luas Bidang Sentuh (A: 50–500 cm²), serta panel Langkah Matematis (SI).  
+  **\[Layar 1\]**  
+  Pernahkah kamu membandingkan rasa di telapak kaki saat menginjak kerikil kecil yang runcing dengan batu besar yang rata?  
+  Meski berat tubuhmu sama, menginjak kerikil terasa jauh lebih sakit. Mengapa?  
+  • Kerikil runcing: permukaan sentuh sempit → gaya terpusat → **tekanan besar**.  
+  • Batu rata: permukaan sentuh lebar → gaya menyebar → **tekanan kecil**.
+
+  **\[Layar 2\]**  
+  Prinsip tekanan zat padat ini banyak diterapkan di sekitar kita:  
+  • **Memperbesar tekanan (ujung sempit):** ujung paku dibuat runcing dan mata pisau diasah tipis agar mudah menembus kayu atau memotong benda.  
+  • **Memperkecil tekanan (alas lebar):** selaput kaki bebek dan sol sepatu olahraga memperlebar bidang pijakan agar tidak mudah amblas di lumpur.  
+* **Visualisasi Kontekstual & Simulator di Layar:**  
+  Diagram perbandingan telapak kaki menginjak kerikil runcing vs batu rata dan sepatu hak tinggi vs sepatu olahraga di tanah liat, serta Simulator Tekanan dengan Preset Objek Sehari-hari (Balok Uji 200 cm², Ujung Paku 50 cm², Kepala Paku 150 cm², Kaki Ayam 75 cm², Kaki Bebek 350 cm²).  
 * **Soal Cek Pemahaman M-01:**  
   Seorang anak berjalan melewati tanah liat yang lembek menggunakan dua jenis sepatu berbeda secara bergantian: sepatu hak tinggi dan sepatu olahraga bersol datar. Sepatu manakah yang meninggalkan bekas pijakan lebih dalam, dan mengapa?  
   * a. Sepatu olahraga, karena solnya lebih lebar sehingga gaya berat anak bertambah besar  
@@ -78,10 +87,16 @@ Berdasarkan aturan logika *lib/engine/penguncian.ts*, sub-materi M-01 dan M-02 t
 ## **Sub-Materi M-02: Pengertian Tekanan, Gaya Tekan, dan Gaya Berat**
 
 * **Uraian Materi:**  
-  Dalam fisika, tekanan pada zat padat didefinisikan sebagai besarnya gaya tekan yang bekerja secara tegak lurus pada suatu permukaan dibagi dengan luas bidang sentuhnya. Arah gaya harus tegak lurus terhadap bidang agar seluruh dorongan bekerja efektif menekan permukaan.  
-  Dari mana gaya tekan (F) berasal? Gaya tekan dapat berupa dorongan tangan, pukulan palu, maupun gaya berat benda itu sendiri akibat tarikan gravitasi bumi. Jika suatu benda diletakkan diam di atas lantai datar dan baru diketahui massanya (m dalam satuan kilogram), maka gaya tekan yang bekerja pada lantai sama dengan gaya berat benda tersebut, yang dihitung dengan rumus: F \= m × g (dengan percepatan gravitasi bumi g ≈ 10 m/s²).  
-* **Komponen Visualisasi & Simulasi Interaktif di Layar:**  
-  Simulator interaksi gaya tekan tegak lurus (F) terhadap permukaan bidang sentuh dengan pembacaan tekanan real-time (Pa/kPa) dan panel Langkah Matematis (SI).  
+  **\[Layar 1\]**  
+  Tekanan pada zat padat adalah besarnya **gaya tekan** yang bekerja secara **tegak lurus** pada suatu permukaan dibagi dengan **luas bidang sentuhnya**.  
+  Arah gaya harus tegak lurus (90°) agar dorongan bekerja efektif. Itulah sebabnya kita memukul kepala paku lurus dari atas, bukan menyerong dari samping.
+
+  **\[Layar 2\]**  
+  Gaya tekan (F) bisa berasal dari dorongan tangan, pukulan palu, maupun gaya berat benda akibat gravitasi bumi.  
+  Jika benda diam di atas lantai dan diketahui massanya (m dalam kg), hitung gaya beratnya terlebih dahulu:  
+  **F \= m × g** (dengan gravitasi g ≈ 10 m/s²)  
+* **Visualisasi Kontekstual & Simulator di Layar:**  
+  Diagram arah gaya tegak lurus (90°) vs gaya miring pada kepala paku, diagram konversi massa peti (m \= 15 kg) menjadi gaya berat (F \= 150 N) di atas lantai, serta Simulator Tekanan interaktif.  
 * **Soal Cek Pemahaman M-02:**  
   Sebuah peti bermassa 15 kg diletakkan diam di atas lantai datar (g \= 10 m/s²). Berapa besar gaya tekan (F) yang diberikan peti tersebut terhadap permukaan lantai?  
   * a. 15 N, karena gaya tekan sama dengan angka massa benda  
@@ -92,12 +107,17 @@ Berdasarkan aturan logika *lib/engine/penguncian.ts*, sub-materi M-01 dan M-02 t
 ## **Sub-Materi M-03: Faktor-Faktor yang Memengaruhi Tekanan Zat Padat**
 
 * **Uraian Materi:**  
-  Besar kecilnya tekanan pada zat padat ditentukan oleh dua faktor utama yang bekerja bersamaan, yaitu besar gaya tekan (F) dan luas bidang sentuh (A):  
-  1. Pengaruh Gaya Tekan (Pola Berbanding Lurus): Jika luas bidang sentuh tetap, memperbesar gaya tekan akan memperbesar tekanan. Misalnya, memukul paku lebih kuat membuat paku masuk lebih dalam ke papan kayu.  
-  2. Pengaruh Luas Bidang Sentuh (Pola Berbanding Terbalik): Jika gaya tekan tetap, memperbesar luas bidang sentuh justru memperkecil tekanan. Sebaliknya, memperkecil luas bidang sentuh akan memperbesar tekanan.  
-     Oleh karena itu, saat membandingkan tekanan dua benda, kita tidak boleh hanya melihat beratnya saja, melainkan harus membandingkan rasio gaya tekan terhadap luas bidang sentuhnya.  
-* **Komponen Visualisasi & Simulasi Interaktif di Layar:**  
-  Simulator perbandingan dua variabel dengan pengaturan slider Gaya Tekan (F: 100–1.200 N) dan Luas Bidang Sentuh (A: 50–500 cm²) untuk mengamati pola berbanding lurus dan berbanding terbalik melalui animasi kedalaman amblas serta bar Level Tekanan.  
+  **\[Layar 1\]**  
+  Besar kecilnya tekanan pada zat padat ditentukan oleh dua faktor utama:  
+  **1\. Gaya Tekan (F) — Berbanding Lurus**  
+  Jika luas bidang sentuh tetap, memperbesar gaya tekan akan memperbesar tekanan. Contohnya, memukul paku lebih kuat membuat paku menancap lebih dalam.
+
+  **\[Layar 2\]**  
+  **2\. Luas Bidang Sentuh (A) — Berbanding Terbalik**  
+  Jika gaya tekan tetap, memperbesar luas bidang sentuh justru memperkecil tekanan.  
+  Sebaliknya, memperkecil luas pijakan akan memperbesar tekanan. Jadi, membandingkan tekanan dua benda harus melihat rasio gaya terhadap luas alasnya.  
+* **Visualisasi Kontekstual & Simulator di Layar:**  
+  Diagram perbandingan pukulan pelan vs pukulan kuat pada luas paku sama, perbandingan posisi balok berdiri (alas sempit 0,02 m²) vs balok rebah (alas lebar 0,08 m²) pada gaya berat sama 80 N, serta Simulator dua variabel F dan A.  
 * **Soal Cek Pemahaman M-03:**  
   Dua buah balok kayu identik memiliki gaya berat masing-masing 80 N. Balok X diletakkan pada posisi berdiri (luas alas 0,02 m²), sedangkan Balok Y diletakkan pada posisi rebah (luas alas 0,08 m²). Bagaimana perbandingan tekanan keduanya?  
   * a. Tekanan Balok X lebih besar daripada Balok Y karena luas bidang sentuh Balok X lebih kecil  
@@ -108,14 +128,23 @@ Berdasarkan aturan logika *lib/engine/penguncian.ts*, sub-materi M-01 dan M-02 t
 ## **Sub-Materi M-04: Persamaan Tekanan, Satuan SI, dan Konversi Satuan Luas**
 
 * **Uraian Materi:**  
-  Secara matematis, hubungan antara tekanan, gaya tekan, dan luas bidang sentuh dirumuskan sebagai P \= F / A (sehingga F \= P × A dan A \= F / P).  
+  **\[Layar 1\]**  
+  Hubungan antara tekanan, gaya tekan, dan luas bidang sentuh dirumuskan sebagai:  
+  **P \= F ÷ A** (sehingga **F \= P × A** dan **A \= F ÷ P**)  
   Keterangan satuan Sistem Internasional (SI):  
-  * P \= tekanan, bersatuan Pascal (Pa) atau N/m² (1 Pa \= 1 N/m²)  
-  * F \= gaya tekan tegak lurus, bersatuan Newton (N)  
-  * A \= luas bidang sentuh, bersatuan meter persegi (m²)  
-    Penting (Konversi Satuan Luas): Soal sering menyajikan luas alas dalam cm². Sebelum menghitung rumus, ubah terlebih dahulu ke m² dengan membagi 10.000 (karena 1 m² \= 10.000 cm²). Contoh: A \= 200 cm² \= 200 / 10.000 \= 0,02 m². Jika F \= 400 N, maka P \= 400 / 0,02 \= 20.000 Pa.  
-* **Komponen Visualisasi & Simulasi Interaktif di Layar:**  
-  Simulator konversi satuan otomatis (cm² ke m²) yang terhubung langsung dengan panel Langkah Matematis (SI) dinamis (menampilkan rumus P \= F / A, substitusi nilai aktual dalam satuan SI, dan hasil akhir dalam Pa dan kPa).  
+  • **P** \= tekanan, satuan Pascal (Pa) atau N/m²  
+  • **F** \= gaya tekan tegak lurus, satuan Newton (N)  
+  • **A** \= luas bidang sentuh, satuan meter persegi (m²)
+
+  **\[Layar 2\]**  
+  **Aturan Konversi Satuan Luas:**  
+  Soal sering menyajikan luas dalam cm². Ubah ke m² dengan dibagi 10.000 (1 m² \= 10.000 cm²).  
+  **Contoh Hitung:**  
+  Diketahui F \= 400 N dan A \= 200 cm².  
+  • Ubah luas: A \= 200 ÷ 10.000 \= 0,02 m²  
+  • Hitung tekanan: P \= 400 ÷ 0,02 \= 20.000 Pa  
+* **Visualisasi Kontekstual & Simulator di Layar:**  
+  Kartu visual hubungan rumus P \= F ÷ A beserta satuan SI, diagram alur konversi satuan luas (cm² ÷ 10.000 → m²) dengan contoh A \= 200 cm² \= 0,02 m², serta Simulator konversi otomatis.  
 * **Soal Cek Pemahaman M-04:**  
   Sebuah kotak perkakas memberikan gaya tekan 300 N pada meja dengan luas alas 300 cm². Berapa besar tekanan yang dialami permukaan meja dalam satuan SI?  
   * a. 1 Pa, karena 300 N dibagi 300 cm² sama dengan 1  
@@ -126,12 +155,17 @@ Berdasarkan aturan logika *lib/engine/penguncian.ts*, sub-materi M-01 dan M-02 t
 ## **Sub-Materi M-05: Penerapan Tekanan Zat Padat dan Pelurusan Miskonsepsi**
 
 * **Uraian Materi:**  
-  Banyak siswa mengira benda yang lebih berat pasti selalu menghasilkan tekanan lebih besar. Anggapan ini keliru. Jarum suntik yang sangat ringan mampu menembus kulit dengan mudah karena luas ujungnya sangat kecil sehingga tekanannya sangat tinggi. Sebaliknya, truk alat berat memakai roda berantai (track) atau banyak ban lebar, dan fondasi bangunan dibuat melebar di bagian bawah agar gaya berat yang besar tersebar luas sehingga tidak amblas ke tanah lunak.  
-  Jadi, penerapan tekanan zat padat selalu menyesuaikan tujuan:  
-  * Memperbesar tekanan (memperkecil luas A): ujung paku, mata kapak, pisau, jarum jahit, dan pul sepatu bola.  
-  * Memperkecil tekanan (memperbesar luas A): papan ski salju, tali tas ransel yang lebar, alas kaki furnitur, dan tapak fondasi gedung.  
-* **Komponen Visualisasi & Simulasi Interaktif di Layar:**  
-  Eksplorasi perbandingan objek ringan berujung sempit (seperti ujung paku 50 cm²) versus objek berbidang lebar (seperti kaki bebek 350 cm²) pada simulator untuk membuktikan bahwa tekanan bergantung pada rasio F/A, bukan berat benda semata.  
+  **\[Layar 1\]**  
+  Banyak siswa mengira benda yang lebih berat pasti selalu menghasilkan tekanan lebih besar. Anggapan ini keliru.  
+  • **Jarum suntik** sangat ringan, tetapi ujungnya sangat sempit sehingga tekanannya tinggi dan mudah menembus kulit.  
+  • **Truk alat berat** memakai banyak ban lebar agar bobotnya tersebar luas dan tidak amblas.
+
+  **\[Layar 2\]**  
+  Penerapan tekanan zat padat selalu menyesuaikan tujuan:  
+  • **Memperbesar tekanan (perkecil luas A):** ujung paku, mata kapak, pisau, jarum jahit, dan pul sepatu bola.  
+  • **Memperkecil tekanan (perbesar luas A):** papan ski salju, tali tas ransel lebar, alas kaki furnitur, dan tapak fondasi gedung.  
+* **Visualisasi Kontekstual & Simulator di Layar:**  
+  Diagram perbandingan visual jarum suntik ringan (luas sangat kecil → tekanan tinggi) vs truk/traktor berat berban lebar (luas besar → tekanan rendah) serta infografis dua kelompok penerapan sehari-hari.  
 * **Soal Cek Pemahaman M-05:**  
   Sebuah traktor pertanian berbobot 12.000 N menggunakan ban lebar sehingga tidak terperosok di sawah berlumpur, sedangkan seorang anak berbobot 400 N yang memakai sepatu berhak runcing justru terperosok. Kesimpulan fisika manakah yang paling tepat?  
   * a. Traktor menghasilkan tekanan lebih besar karena bobotnya 30 kali lebih berat daripada anak  

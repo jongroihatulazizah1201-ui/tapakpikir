@@ -59,10 +59,10 @@ export async function GET(
     // 2. Ambil seluruh jawaban kuis yang tersimpan untuk percobaan ini
     const { data: jawabanList } = await supabase
       .from('kuis_jawaban')
-      .select('kuis_soal_id, jawaban, benar, detail_item')
+      .select('soal_id, jawaban, benar')
       .eq('percobaan_id', percobaanId);
 
-    const mapJawaban = new Map((jawabanList || []).map((j) => [j.kuis_soal_id, j]));
+    const mapJawaban = new Map((jawabanList || []).map((j) => [j.soal_id, j]));
 
     // 3. Ambil data soal
     const { data: semuaSoal } = await supabase
@@ -107,9 +107,29 @@ export async function GET(
       const studentAns = jwb?.jawaban || null;
       const isBenar = jwb ? jwb.benar : false;
       const kunciObj = (mapKunci.get(soal.id) || {}) as Record<string, any>;
-      const teksPembahasan = kunciObj.pembahasan || kunciObj.alasan || 'Pembahasan soal.';
+      let teksPembahasan = 'Pembahasan soal.';
+      if (kunciObj.pembahasan) {
+        teksPembahasan =
+          typeof kunciObj.pembahasan === 'string'
+            ? kunciObj.pembahasan
+            : kunciObj.pembahasan.penjelasan || JSON.stringify(kunciObj.pembahasan);
+      } else if (kunciObj.alasan) {
+        teksPembahasan = kunciObj.alasan;
+      }
       const kunciTerungkap =
-        kunciObj.kunci || kunciObj.opsi_benar || kunciObj.urutan || kunciObj.peta || kunciObj.nilai || null;
+        kunciObj.benar ??
+        kunciObj.kunci ??
+        kunciObj.opsi_benar ??
+        kunciObj.urutan ??
+        kunciObj.peta ??
+        kunciObj.nilai ??
+        (kunciObj.keliru
+          ? {
+              keliru: kunciObj.keliru,
+              perbaikan: kunciObj.perbaikan,
+              hitung_ulang: kunciObj.hitung_ulang,
+            }
+          : null);
 
       // Filter catatan belajar jika ada jawaban salah
       const daftarCatatan = mapCatatan.get(soal.id) || [];

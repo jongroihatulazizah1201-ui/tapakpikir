@@ -123,25 +123,36 @@ export default function PetaBelajarPage() {
       </div>
 
       {/* Kartu Apersepsi Pemantik & Akses Info Media (Non-Blocking) */}
-      <TpCard variant="info" className="space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wider text-muted-foreground">
-            <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Apersepsi Pemantik</span>
+      <TpCard variant="misi" className="rounded-xl p-4 shadow-xs space-y-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-[#015551]/10 text-[#015551] flex items-center justify-center shrink-0">
+            <Footprints className="w-4 h-4" aria-hidden="true" />
+          </div>
+          <span className="text-[12px] font-extrabold uppercase tracking-wider text-[#015551]">
+            Apersepsi Pemantik
+          </span>
+        </div>
+
+        <div className="rounded-lg bg-[#fdfbee] border-l-4 border-[#57b4ba] px-3.5 py-2.5">
+          <p className="text-[13.5px] leading-[21px] text-foreground/90">
+            &ldquo;Pernahkah kamu berjalan tanpa alas kaki di atas jalan berkerikil tajam dan
+            membandingkannya dengan berjalan di atas batu pipih yang lebar? Mengapa menginjak kerikil
+            kecil terasa jauh lebih sakit? Ayo selidiki rahasianya bersama Piki!&rdquo;
+          </p>
+        </div>
+
+        <div className="pt-0.5 flex items-center justify-between gap-2">
+          <span className="text-[12px] font-semibold text-muted-foreground">
+            Tujuan, rangkuman &amp; istilah
           </span>
           <Link
             href="/info-media"
-            className="inline-flex items-center gap-1 text-[12px] font-extrabold text-foreground underline underline-offset-2 shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted hover:bg-muted/80 border border-border text-[12px] font-extrabold text-[#015551] transition-colors shrink-0"
           >
             <span>Info Media &amp; Glosarium</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
-        <p className="text-[13px] leading-[19px] italic text-foreground">
-          &ldquo;Pernahkah kamu berjalan tanpa alas kaki di atas jalan berkerikil tajam dan
-          membandingkannya dengan berjalan di atas batu pipih yang lebar? Mengapa menginjak kerikil
-          kecil terasa jauh lebih sakit? Ayo selidiki rahasianya bersama Piki!&rdquo;
-        </p>
       </TpCard>
 
       {/* Kartu Materi Dasar */}

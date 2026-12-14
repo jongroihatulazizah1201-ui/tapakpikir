@@ -79,9 +79,24 @@ export async function ambilKonteks(): Promise<KonteksPengguna | null> {
       return null;
     }
 
-    // Hitung sakelar Mode Uji Validasi (hanya berlaku jika peran peneliti_validator)
+    // Hitung sakelar Mode Uji Validasi:
+    // 1) Aktif langsung jika peneliti_validator menyalakan validation_mode pada profilnya
+    // 2) Aktif untuk akun audit khusus 'validator.ahli' jika peneliti_validator sedang mengaktifkan Mode Uji Validasi (A-04)
     const isValidator = profil.peran === 'peneliti_validator';
-    const isModeValidasi = isValidator && profil.validation_mode === true;
+    let isModeValidasi = isValidator && profil.validation_mode === true;
+
+    if (!isModeValidasi && profil.username === 'validator.ahli') {
+      const { data: penelitiAktif } = await supabaseAdmin
+        .from('profiles')
+        .select('id')
+        .eq('peran', 'peneliti_validator')
+        .eq('validation_mode', true)
+        .limit(1)
+        .maybeSingle();
+      if (penelitiAktif) {
+        isModeValidasi = true;
+      }
+    }
 
     return {
       user,
@@ -92,7 +107,7 @@ export async function ambilKonteks(): Promise<KonteksPengguna | null> {
         peran: profil.peran,
         kelas_id: profil.kelas_id,
         is_active: profil.is_active,
-        validation_mode: profil.validation_mode,
+        validation_mode: isModeValidasi,
       },
       bypassKunci: isModeValidasi,
       simpan: !isModeValidasi,

@@ -22,6 +22,8 @@ import {
   Sparkles,
   ExternalLink,
 } from 'lucide-react';
+import { IlustrasiSoalKuis } from '@/components/kuis/IlustrasiSoalKuis';
+import { TeksSoalTerformat } from '@/components/kuis/TeksSoalTerformat';
 
 interface CTResult {
   komponen: 'dekomposisi' | 'pengenalan_pola' | 'abstraksi' | 'desain_algoritma' | 'debugging';
@@ -91,6 +93,17 @@ function HasilKuisContent() {
         setErrorMsg('ID percobaan kuis tidak valid.');
         setLoading(false);
         return;
+      }
+
+      if (percobaanId.startsWith('validation-percobaan-')) {
+        try {
+          const cached = sessionStorage.getItem(`tp_hasil_validasi:${percobaanId}`);
+          if (cached) {
+            setData(JSON.parse(cached));
+            setLoading(false);
+            return;
+          }
+        } catch {}
       }
 
       try {
@@ -241,7 +254,8 @@ function HasilKuisContent() {
                         )}
                       </div>
                       <span className="text-[10px] text-muted-foreground">
-                        {ct.jumlah_benar} dari {ct.jumlah_soal} soal tepat
+                        {(ct as any).benar ?? ct.jumlah_benar ?? 0} dari{' '}
+                        {(ct as any).total ?? ct.jumlah_soal ?? 0} soal tepat
                       </span>
                     </div>
                   </div>
@@ -282,7 +296,10 @@ function HasilKuisContent() {
 
         <div className="space-y-4">
           {hasil_soal.map((item, idx) => {
-            const metaCT = META_CT[item.komponen_ct];
+            const ctKey = Array.isArray(item.komponen_ct)
+              ? item.komponen_ct[0]
+              : item.komponen_ct;
+            const metaCT = META_CT[ctKey];
 
             return (
               <div
@@ -294,8 +311,8 @@ function HasilKuisContent() {
                 }`}
               >
                 {/* Header Butir */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-xs font-black text-foreground">Soal {idx + 1}</span>
                     {metaCT && (
                       <span className="text-[10px] font-bold text-muted-foreground bg-card px-2 py-0.5 rounded-md border border-border">
@@ -304,43 +321,83 @@ function HasilKuisContent() {
                     )}
                   </div>
                   <div
-                    className={`flex items-center gap-1 text-xs font-bold ${
-                      item.benar ? 'text-foreground' : 'text-foreground'
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                      item.benar
+                        ? 'bg-[#015551]/10 text-[#015551] border-[#015551]/25'
+                        : 'bg-[#fe4f2d]/10 text-[#fe4f2d] border-[#fe4f2d]/25'
                     }`}
                   >
                     {item.benar ? (
                       <>
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Tepat</span>
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>Benar (+10 poin)</span>
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-4 h-4" />
-                        <span>Kurang Tepat</span>
+                        <XCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>Belum Tepat (0 poin)</span>
                       </>
                     )}
                   </div>
                 </div>
 
+                {/* Ilustrasi Ringkas */}
+                {item.konten?.ilustrasi && (
+                  <IlustrasiSoalKuis ilustrasi={item.konten.ilustrasi} kompak />
+                )}
+
                 {/* Teks Pertanyaan */}
-                <div className="text-xs text-foreground font-medium leading-relaxed bg-card/70 p-2.5 rounded-lg border border-border">
-                  {item.konten?.pertanyaan || item.konten?.instruksi || 'Soal interaktif tekanan zat padat.'}
+                <div className="bg-card/80 p-3 rounded-lg border border-border">
+                  <TeksSoalTerformat
+                    ukuran="kecil"
+                    teks={
+                      item.konten?.pertanyaan ||
+                      item.konten?.soal ||
+                      item.konten?.instruksi ||
+                      'Soal interaktif tekanan zat padat.'
+                    }
+                  />
                 </div>
 
-                {/* Kunci Jawaban Resmi yang Terungkap (FR-21) */}
-                <div className="p-3 bg-card rounded-md border border-border space-y-1">
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                    Kunci Jawaban Resmi:
-                  </span>
-                  <p className="text-xs font-bold text-foreground">
-                    {typeof item.kunci_terungkap === 'object'
-                      ? JSON.stringify(item.kunci_terungkap)
-                      : String(item.kunci_terungkap || 'Tertera pada pembahasan')}
-                  </p>
-                  <p className="text-xs text-muted-foreground pt-1 leading-relaxed border-t border-border">
-                    <strong>Alasan / Pembahasan:</strong> {item.pembahasan}
-                  </p>
-                </div>
+                {/* Kunci Jawaban Resmi & Pembahasan */}
+                {(() => {
+                  const rawPemb = item.pembahasan || '';
+                  const matchRujukan = rawPemb.match(/\(Rujukan:\s*([^)]+)\)/i);
+                  const rujukanTeks = matchRujukan ? matchRujukan[1].trim() : null;
+                  const pembBersih = rawPemb.replace(/\s*\(Rujukan:\s*[^)]+\)/i, '').trim();
+
+                  return (
+                    <div className="p-3.5 bg-[#fdfbee] rounded-lg border border-[#015551]/20 space-y-2.5">
+                      <div className="space-y-1">
+                        <span className="text-[10px] font-extrabold text-[#015551] uppercase tracking-wider">
+                          Kunci Jawaban Resmi:
+                        </span>
+                        <p className="text-xs font-bold text-foreground break-words">
+                          {typeof item.kunci_terungkap === 'object' && item.kunci_terungkap !== null
+                            ? JSON.stringify(item.kunci_terungkap)
+                            : String(item.kunci_terungkap ?? 'Tertera pada pembahasan')}
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-[#015551]/15 space-y-1.5">
+                        <span className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider block">
+                          Pembahasan:
+                        </span>
+                        <p className="text-[12.5px] leading-[1.65] text-foreground whitespace-pre-line break-words">
+                          {pembBersih}
+                        </p>
+                        {rujukanTeks && (
+                          <div className="pt-1">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#015551]/10 border border-[#015551]/20 text-[11px] font-extrabold text-[#015551]">
+                              <BookOpen className="w-3 h-3 shrink-0" />
+                              <span>Rujukan: {rujukanTeks}</span>
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Catatan Belajar & Miskonsepsi Otomatis (FR-19, BR-09) */}
                 {item.catatan_belajar && !item.benar && (

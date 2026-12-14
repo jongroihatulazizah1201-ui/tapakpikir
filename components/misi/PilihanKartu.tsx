@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { AlertCircle, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { acakDeterministik } from '@/lib/utils/acak';
+import { TeksSoalTerformat } from '@/components/kuis/TeksSoalTerformat';
 
 interface OpsiButir {
   id: string;
@@ -58,16 +59,12 @@ export function PilihanKartu({
   return (
     <div className="space-y-4">
       {instruksi && (
-        <p className="text-[16px] leading-[24px] text-muted-foreground font-semibold">
+        <p className="text-[14px] sm:text-[15px] leading-relaxed text-muted-foreground font-semibold">
           {instruksi}
         </p>
       )}
 
-      {pertanyaan && (
-        <h3 className="text-[18px] leading-[28px] font-semibold text-foreground">
-          {pertanyaan}
-        </h3>
-      )}
+      {pertanyaan && <TeksSoalTerformat teks={pertanyaan} />}
 
       <div
         role={isGanda ? 'group' : 'radiogroup'}

@@ -82,7 +82,7 @@ export default function PengantarKuisPage() {
       });
       const json = await res.json();
       if (json.ok && json.data) {
-        const percobaanId = json.data.percobaan_id;
+        const percobaanId = json.data.percobaan?.id || json.data.percobaan_id;
         router.push(`/kuis/kerjakan?id=${percobaanId}`);
       } else {
         setErrorMsg(json.error?.pesan || 'Gagal memulai percobaan kuis.');

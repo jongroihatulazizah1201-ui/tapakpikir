@@ -185,8 +185,8 @@ export default function InfoMediaPage() {
       {/* TAB 1: PENDAHULUAN & TUJUAN */}
       {tab === 'pendahuluan' && (
         <div className="space-y-4">
-          <TpCard variant="info" className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wider text-muted-foreground">
+          <TpCard variant="misi" className="space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wider text-[#015551]">
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               <span>Identitas Media</span>
             </div>
@@ -234,17 +234,23 @@ export default function InfoMediaPage() {
             </div>
           </TpCard>
 
-          <TpCard variant="info" className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wider text-muted-foreground">
-              <Footprints className="w-4 h-4" aria-hidden="true" />
-              <span>Apersepsi Pemantik</span>
+          <TpCard variant="misi" className="space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-[#015551]/10 text-[#015551] flex items-center justify-center shrink-0">
+                <Footprints className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span className="text-[12px] font-extrabold uppercase tracking-wider text-[#015551]">
+                Apersepsi Pemantik
+              </span>
             </div>
-            <p className="text-[14px] leading-[21px] italic text-foreground">
-              &ldquo;Pernahkah kamu berjalan tanpa alas kaki di atas jalan berkerikil tajam dan
-              membandingkannya dengan berjalan di atas batu pipih yang lebar? Meskipun berat tubuhmu
-              sama persis, menginjak kerikil kecil terasa jauh lebih sakit di telapak kaki. Mengapa
-              hal itu bisa terjadi? Ayo selidiki rahasianya bersama Piki!&rdquo;
-            </p>
+            <div className="rounded-lg bg-[#fdfbee] border-l-4 border-[#57b4ba] px-3.5 py-2.5">
+              <p className="text-[14px] leading-[22px] text-foreground/90">
+                &ldquo;Pernahkah kamu berjalan tanpa alas kaki di atas jalan berkerikil tajam dan
+                membandingkannya dengan berjalan di atas batu pipih yang lebar? Meskipun berat tubuhmu
+                sama persis, menginjak kerikil kecil terasa jauh lebih sakit di telapak kaki. Mengapa
+                hal itu bisa terjadi? Ayo selidiki rahasianya bersama Piki!&rdquo;
+              </p>
+            </div>
           </TpCard>
         </div>
       )}

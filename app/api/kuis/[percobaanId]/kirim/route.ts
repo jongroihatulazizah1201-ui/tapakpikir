@@ -152,7 +152,11 @@ export async function POST(
       const studentAns = jawaban[soal.id] || null;
 
       // Evaluasi jawaban
-      const hasilEval = evaluasiJawaban(soal.jenis, soal.konten, kunciObj, studentAns);
+      const hasilEval = studentAns
+        ? evaluasiJawaban(soal.jenis, kunciObj, studentAns, {
+            satuanDikunci: soal.konten?.satuan_dikunci ?? null,
+          })
+        : { benar: false };
       const isBenar = Boolean(hasilEval.benar);
 
       if (isBenar) {
@@ -197,7 +201,20 @@ export async function POST(
       }
 
       // Kunci yang baru diungkap setelah kuis dikirim (FR-21)
-      const kunciTerungkap = kunciObj.kunci || kunciObj.opsi_benar || kunciObj.urutan || kunciObj.peta || kunciObj.nilai || null;
+      const kunciTerungkap =
+        kunciObj.benar ??
+        kunciObj.kunci ??
+        kunciObj.opsi_benar ??
+        kunciObj.urutan ??
+        kunciObj.peta ??
+        kunciObj.nilai ??
+        (kunciObj.keliru
+          ? {
+              keliru: kunciObj.keliru,
+              perbaikan: kunciObj.perbaikan,
+              hitung_ulang: kunciObj.hitung_ulang,
+            }
+          : null);
 
       hasilSoalRinci.push({
         soal_id: soal.id,
