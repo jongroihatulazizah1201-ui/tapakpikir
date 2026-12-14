@@ -3,28 +3,37 @@
     {
       "kode": "M-01",
       "urutan": 1,
-      "judul": "Fenomena Sehari-hari",
+      "judul": "Fenomena Tekanan Zat Padat di Sekitar Kita",
       "visual_utama": "ilustrasi-tekanan",
       "terbit": true,
-      "isi_md": "Pernahkah kamu memperhatikan mengapa ujung paku dibuat runcing, mata pisau diasah tipis, dan kaki bebek memiliki selaput saat berjalan di lumpur? Semua fenomena itu berkaitan dengan cara kerja tekanan pada zat padat. Ujung paku dan mata pisau dibuat sangat sempit agar dorongan gaya terpusat di satu titik kecil, sehingga tekanan menjadi besar dan mudah menembus kayu atau memotong benda. Sebaliknya, selaput pada kaki bebek memperlebar permukaan pijakan agar tekanan menyebar merata, sehingga kaki bebek tidak mudah terperosok ke dalam lumpur.",
+      "isi_md": "Pernahkah kamu membandingkan rasa di telapak kaki saat menginjak kerikil kecil yang runcing dengan saat menginjak batu besar yang permukaannya rata? Walaupun berat tubuhmu sama, menginjak kerikil kecil terasa jauh lebih sakit. Fenomena serupa juga dapat kita amati pada ujung paku yang dibuat runcing, mata pisau yang diasah tipis, serta selaput pada kaki bebek.\n\n---\n\nSemua peristiwa tersebut menunjukkan cara kerja tekanan pada zat padat. Ujung paku dan mata pisau dibuat memiliki permukaan sentuh yang sangat sempit agar dorongan gaya terpusat di satu titik kecil, sehingga tekanannya besar dan mudah menembus kayu atau memotong benda. Sebaliknya, selaput kaki bebek dan alas sepatu olahraga memperlebar permukaan pijakan agar tekanan menyebar merata, sehingga tidak mudah terperosok di tanah berlumpur.",
       "cek": {
-        "pertanyaan": "Mengapa ujung paku dibuat runcing saat hendak ditancapkan ke dinding?",
+        "pertanyaan": "Seorang anak berjalan melewati tanah liat yang lembek menggunakan dua jenis sepatu berbeda secara bergantian: sepatu hak tinggi dan sepatu olahraga bersol datar. Sepatu manakah yang meninggalkan bekas pijakan lebih dalam, dan mengapa?",
         "opsi": [
-          { "id": "a", "teks": "Agar luas bidang sentuh kecil sehingga tekanan menjadi besar dengan gaya yang sama" },
-          { "id": "b", "teks": "Agar gaya tekan dari palu menjadi berkurang saat mengenai paku" },
-          { "id": "c", "teks": "Agar luas permukaan dinding bertambah lebar saat terkena paku" }
+          {
+            "id": "a",
+            "teks": "Sepatu olahraga, karena solnya lebih lebar sehingga gaya berat anak bertambah besar"
+          },
+          {
+            "id": "b",
+            "teks": "Sepatu hak tinggi, karena luas bidang sentuh bagian haknya kecil sehingga tekanannya lebih besar"
+          },
+          {
+            "id": "c",
+            "teks": "Keduanya meninggalkan bekas sama dalam karena berat anak tidak berubah"
+          }
         ],
-        "opsi_benar": "a",
+        "opsi_benar": "b",
         "catatan_belajar": [
           {
-            "opsi_id": "b",
-            "miskonsepsi": "Mengira bentuk ujung paku yang runcing berfungsi mengurangi gaya pukul.",
-            "penjelasan": "Bentuk ujung paku memperkecil luas bidang sentuh (A), bukan mengurangi gaya tekan (F) dari palu. Dengan luas sentuh kecil, tekanan yang dihasilkan menjadi besar."
+            "opsi_id": "a",
+            "miskonsepsi": "Mengira sol sepatu yang lebar memperbesar gaya berat dan tekanan.",
+            "penjelasan": "Sol sepatu olahraga yang lebar justru memperbesar luas bidang sentuh (A) sehingga tekanan mengecil dan pijakan tidak amblas dalam."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "Mengira ujung paku memperlebar permukaan dinding.",
-            "penjelasan": "Ujung paku justru memperkecil luas bidang sentuh antara paku dan dinding sehingga tekanan terpusat dan paku mudah menancap."
+            "miskonsepsi": "Mengira tekanan hanya bergantung pada berat badan tanpa dipengaruhi luas alas.",
+            "penjelasan": "Meskipun berat anak sama, luas bidang sentuh sepatu hak tinggi jauh lebih kecil sehingga menghasilkan tekanan lebih besar pada tanah liat."
           }
         ]
       }
@@ -32,28 +41,37 @@
     {
       "kode": "M-02",
       "urutan": 2,
-      "judul": "Pengertian Tekanan & Gaya Tekan",
+      "judul": "Pengertian Tekanan, Gaya Tekan, dan Gaya Berat",
       "visual_utama": "perbandingan-luas",
       "terbit": true,
-      "isi_md": "Tekanan pada zat padat adalah besarnya gaya tekan yang bekerja secara tegak lurus pada suatu permukaan dibagi dengan luas bidang sentuhnya. Gaya tekan ini bisa berasal dari dorongan tangan, pukulan palu, maupun gaya berat benda itu sendiri akibat gravitasi bumi. Semakin tegak lurus arah gaya mengenai permukaan, semakin efektif tekanan yang dihasilkan. Itulah sebabnya saat menancapkan paku ke papan, kita memukul kepala paku lurus dari atas, bukan menyerong dari samping.",
+      "isi_md": "Dalam fisika, tekanan pada zat padat didefinisikan sebagai besarnya gaya tekan yang bekerja secara tegak lurus pada suatu permukaan dibagi dengan luas bidang sentuhnya. Arah gaya harus tegak lurus terhadap bidang agar seluruh dorongan bekerja efektif menekan permukaan.\n\n---\n\nDari mana gaya tekan (F) berasal? Gaya tekan dapat berupa dorongan tangan, pukulan palu, maupun gaya berat benda itu sendiri akibat tarikan gravitasi bumi. Jika suatu benda diletakkan diam di atas lantai datar dan baru diketahui massanya (m dalam satuan kilogram), maka gaya tekan yang bekerja pada lantai sama dengan gaya berat benda tersebut, yang dihitung dengan rumus: F = m × g (dengan percepatan gravitasi bumi g ≈ 10 m/s²).",
       "cek": {
-        "pertanyaan": "Berdasarkan definisinya, apa yang dimaksud dengan tekanan pada zat padat?",
+        "pertanyaan": "Sebuah peti bermassa 15 kg diletakkan diam di atas lantai datar (g = 10 m/s²). Berapa besar gaya tekan (F) yang diberikan peti tersebut terhadap permukaan lantai?",
         "opsi": [
-          { "id": "a", "teks": "Total massa benda yang diletakkan pada permukaan bidang datar" },
-          { "id": "b", "teks": "Besarnya gaya tekan yang bekerja tegak lurus per satuan luas bidang sentuh" },
-          { "id": "c", "teks": "Jumlah energi yang dimiliki benda saat berada di atas lantai" }
+          {
+            "id": "a",
+            "teks": "15 N, karena gaya tekan sama dengan angka massa benda"
+          },
+          {
+            "id": "b",
+            "teks": "1,5 N, karena massa benda dibagi dengan percepatan gravitasi"
+          },
+          {
+            "id": "c",
+            "teks": "150 N, karena gaya tekan berasal dari gaya berat F = m × g = 15 kg × 10 m/s²"
+          }
         ],
-        "opsi_benar": "b",
+        "opsi_benar": "c",
         "catatan_belajar": [
           {
             "opsi_id": "a",
-            "miskonsepsi": "Menyamakan tekanan dengan massa benda.",
-            "penjelasan": "Tekanan bukan sekadar massa benda, melainkan besarnya gaya tekan yang bekerja tegak lurus dibagi luas bidang sentuhnya."
+            "miskonsepsi": "Menyamakan massa (kg) secara langsung dengan gaya tekan (N).",
+            "penjelasan": "Massa (15 kg) harus dikalikan percepatan gravitasi (g = 10 m/s²) terlebih dahulu untuk memperoleh gaya berat F = 150 N."
           },
           {
-            "opsi_id": "c",
-            "miskonsepsi": "Menyamakan tekanan dengan energi benda.",
-            "penjelasan": "Tekanan menyatakan gaya tekan per satuan luas permukaan (P = F / A), bukan jumlah energi yang dimiliki benda."
+            "opsi_id": "b",
+            "miskonsepsi": "Membagi massa dengan gravitasi (m / g) saat mencari gaya berat.",
+            "penjelasan": "Rumus gaya berat adalah F = m × g, bukan m / g. Jadi F = 15 × 10 = 150 N."
           }
         ]
       }
@@ -61,28 +79,37 @@
     {
       "kode": "M-03",
       "urutan": 3,
-      "judul": "Faktor yang Memengaruhi (Gaya & Luas)",
+      "judul": "Faktor-Faktor yang Memengaruhi Tekanan Zat Padat",
       "visual_utama": "simulasi-gaya-luas",
       "terbit": true,
-      "isi_md": "Besar kecilnya tekanan pada zat padat ditentukan oleh dua faktor utama, yaitu besar gaya tekan dan luas bidang sentuh. Pertama, tekanan berbanding lurus dengan gaya tekan: jika luas permukaan pijakan tetap, memperbesar gaya dorong akan membuat tekanan ikut membesar. Kedua, tekanan berbanding terbalik dengan luas bidang sentuh: jika gaya tekan tetap, memperluas area pijakan justru membuat tekanan mengecil. Prinsip inilah yang membuat papan ski atau sepatu lebar mencegah pemakainya amblas saat melintasi salju dan tanah gambut yang lunak.",
+      "isi_md": "Besar kecilnya tekanan pada zat padat ditentukan oleh dua faktor utama yang bekerja bersamaan, yaitu besar gaya tekan (F) dan luas bidang sentuh (A):\n\n1. Pengaruh Gaya Tekan (Pola Berbanding Lurus): Jika luas bidang sentuh tetap, memperbesar gaya tekan akan memperbesar tekanan. Misalnya, memukul paku lebih kuat membuat paku masuk lebih dalam ke papan kayu.\n\n---\n\n2. Pengaruh Luas Bidang Sentuh (Pola Berbanding Terbalik): Jika gaya tekan tetap, memperbesar luas bidang sentuh justru memperkecil tekanan. Sebaliknya, memperkecil luas bidang sentuh akan memperbesar tekanan.\n\nOleh karena itu, saat membandingkan tekanan dua benda, kita tidak boleh hanya melihat beratnya saja, melainkan harus membandingkan rasio gaya tekan terhadap luas bidang sentuhnya.",
       "cek": {
-        "pertanyaan": "Jika dua balok memiliki gaya tekan yang sama, balok manakah yang menghasilkan tekanan paling besar?",
+        "pertanyaan": "Dua buah balok kayu identik memiliki gaya berat masing-masing 80 N. Balok X diletakkan pada posisi berdiri (luas alas 0,02 m²), sedangkan Balok Y diletakkan pada posisi rebah (luas alas 0,08 m²). Bagaimana perbandingan tekanan keduanya?",
         "opsi": [
-          { "id": "a", "teks": "Balok dengan luas bidang sentuh paling kecil" },
-          { "id": "b", "teks": "Balok dengan luas bidang sentuh paling besar" },
-          { "id": "c", "teks": "Kedua balok menghasilkan tekanan sama persis karena gayanya sama" }
+          {
+            "id": "a",
+            "teks": "Tekanan Balok X lebih besar daripada Balok Y karena luas bidang sentuh Balok X lebih kecil"
+          },
+          {
+            "id": "b",
+            "teks": "Tekanan Balok Y lebih besar daripada Balok X karena bidang sentuhnya lebih lebar"
+          },
+          {
+            "id": "c",
+            "teks": "Tekanan kedua balok sama besar karena gaya berat keduanya sama-sama 80 N"
+          }
         ],
         "opsi_benar": "a",
         "catatan_belajar": [
           {
             "opsi_id": "b",
-            "miskonsepsi": "Mengira luas bidang sentuh yang besar menghasilkan tekanan lebih besar.",
-            "penjelasan": "Tekanan berbanding terbalik dengan luas bidang sentuh. Semakin kecil luas bidang sentuh pada gaya yang sama, semakin besar tekanannya."
+            "miskonsepsi": "Mengira luas bidang sentuh yang lebar menghasilkan tekanan lebih besar.",
+            "penjelasan": "Tekanan berbanding terbalik dengan luas bidang sentuh. Karena luas alas Balok X (0,02 m²) lebih kecil daripada Balok Y (0,08 m²), tekanan Balok X lebih besar."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "Mengira tekanan hanya bergantung pada gaya tekan dan mengabaikan luas alas.",
-            "penjelasan": "Selain gaya tekan (F), tekanan juga dipengaruhi oleh luas bidang sentuh (A). Luas yang berbeda menghasilkan tekanan berbeda meski gayanya sama."
+            "miskonsepsi": "Mengira gaya berat yang sama pasti menghasilkan tekanan sama tanpa melihat luas alas.",
+            "penjelasan": "Meskipun gaya berat sama-sama 80 N, luas bidang sentuh keduanya berbeda sehingga tekanannya berbeda."
           }
         ]
       }
@@ -90,28 +117,37 @@
     {
       "kode": "M-04",
       "urutan": 4,
-      "judul": "Persamaan dan Satuan (P = F/A)",
+      "judul": "Persamaan Tekanan, Satuan SI, dan Konversi Satuan Luas",
       "visual_utama": "rumus-satuan",
       "terbit": true,
-      "isi_md": "Secara matematis, tekanan dirumuskan sebagai P = F / A, dengan P adalah tekanan dalam satuan Pascal (Pa) atau N/m², F adalah gaya tekan dalam Newton (N), dan A adalah luas bidang sentuh dalam meter persegi (m²). Jika yang diketahui baru massa benda, hitung gaya beratnya lebih dulu dengan rumus F = m × g. Contoh: Sebuah peti memiliki gaya berat F = 400 N dan luas alas A = 200 cm². Ubah satuan luas ke meter persegi terlebih dahulu menjadi A = 0,02 m². Maka tekanannya adalah P = 400 / 0,02 = 20.000 Pa.",
+      "isi_md": "Secara matematis, hubungan antara tekanan, gaya tekan, dan luas bidang sentuh dirumuskan sebagai P = F / A (sehingga F = P × A dan A = F / P).\n\nKeterangan satuan Sistem Internasional (SI):\n- P = tekanan, bersatuan Pascal (Pa) atau N/m² (1 Pa = 1 N/m²)\n- F = gaya tekan tegak lurus, bersatuan Newton (N)\n- A = luas bidang sentuh, bersatuan meter persegi (m²)\n\n---\n\nPenting (Konversi Satuan Luas): Soal sering menyajikan luas alas dalam cm². Sebelum menghitung rumus, ubah terlebih dahulu ke m² dengan membagi 10.000 (karena 1 m² = 10.000 cm²). Contoh: A = 200 cm² = 200 / 10.000 = 0,02 m². Jika F = 400 N, maka P = 400 / 0,02 = 20.000 Pa.",
       "cek": {
-        "pertanyaan": "Sebuah balok memiliki gaya berat 300 N dan luas bidang sentuh 0,03 m². Berapa besar tekanan yang dihasilkan balok tersebut pada lantai?",
+        "pertanyaan": "Sebuah kotak perkakas memberikan gaya tekan 300 N pada meja dengan luas alas 300 cm². Berapa besar tekanan yang dialami permukaan meja dalam satuan SI?",
         "opsi": [
-          { "id": "a", "teks": "9 Pa" },
-          { "id": "b", "teks": "10.000 Pa" },
-          { "id": "c", "teks": "1.000 Pa" }
+          {
+            "id": "a",
+            "teks": "1 Pa, karena 300 N dibagi 300 cm² sama dengan 1"
+          },
+          {
+            "id": "b",
+            "teks": "10.000 Pa, karena luas 300 cm² diubah dulu menjadi 0,03 m², lalu P = 300 / 0,03"
+          },
+          {
+            "id": "c",
+            "teks": "1.000 Pa, karena luas 300 cm² diubah menjadi 0,3 m²"
+          }
         ],
         "opsi_benar": "b",
         "catatan_belajar": [
           {
             "opsi_id": "a",
-            "miskonsepsi": "Mengalikan gaya dengan luas alas (300 × 0,03) alih-alih membaginya.",
-            "penjelasan": "Rumus tekanan adalah P = F / A, bukan F × A. Jadi P = 300 N / 0,03 m² = 10.000 Pa."
+            "miskonsepsi": "Langsung membagi gaya (N) dengan luas dalam cm² tanpa konversi ke m².",
+            "penjelasan": "Satuan Pascal (Pa) mensyaratkan luas dalam m². Ubah 300 cm² menjadi 300 / 10.000 = 0,03 m², lalu hitung P = 300 / 0,03 = 10.000 Pa."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "Keliru menggeser koma desimal saat membagi dengan 0,03.",
-            "penjelasan": "Membagi 300 dengan 0,03 sama dengan 300 × 100 / 3 = 10.000 Pa, bukan 1.000 Pa."
+            "miskonsepsi": "Keliru membagi cm² dengan 1.000 alih-alih 10.000 saat konversi ke m².",
+            "penjelasan": "Karena 1 m² = 10.000 cm², maka 300 cm² = 300 / 10.000 = 0,03 m² (bukan 0,3 m²), sehingga P = 10.000 Pa."
           }
         ]
       }
@@ -119,28 +155,37 @@
     {
       "kode": "M-05",
       "urutan": 5,
-      "judul": "Penerapan & Pelurusan Miskonsepsi",
+      "judul": "Penerapan Tekanan Zat Padat dan Pelurusan Miskonsepsi",
       "visual_utama": "contoh-aplikasi",
       "terbit": true,
-      "isi_md": "Banyak orang mengira benda yang lebih berat pasti selalu menghasilkan tekanan lebih besar. Padahal, benda ringan dengan ujung sangat runcing seperti jarum suntik mampu menembus kulit dengan mudah karena luas bidang sentuhnya sangat kecil sehingga tekanannya melonjak tinggi. Sebaliknya, gajah yang bobotnya berton-ton memiliki telapak kaki lebar agar tekanan ke tanah tetap rendah. Dalam kehidupan sehari-hari, prinsip ini diterapkan sesuai kebutuhan: memperkecil luas permukaan untuk memotong atau menusuk, serta memperlebar alas pada fondasi bangunan dan roda traktor agar tidak amblas di tanah lunak.",
+      "isi_md": "Banyak siswa mengira benda yang lebih berat pasti selalu menghasilkan tekanan lebih besar. Anggapan ini keliru. Jarum suntik yang sangat ringan mampu menembus kulit dengan mudah karena luas ujungnya sangat kecil sehingga tekanannya sangat tinggi. Sebaliknya, truk alat berat memakai roda berantai (track) atau banyak ban lebar, dan fondasi bangunan dibuat melebar di bagian bawah agar gaya berat yang besar tersebar luas sehingga tidak amblas ke tanah lunak.\n\n---\n\nJadi, penerapan tekanan zat padat selalu menyesuaikan tujuan:\n- Memperbesar tekanan (memperkecil luas A): ujung paku, mata kapak, pisau, jarum jahit, dan pul sepatu bola.\n- Memperkecil tekanan (memperbesar luas A): papan ski salju, tali tas ransel yang lebar, alas kaki furnitur, dan tapak fondasi gedung.",
       "cek": {
-        "pertanyaan": "Apakah benda yang memiliki massa atau berat lebih besar pasti selalu menghasilkan tekanan yang lebih besar?",
+        "pertanyaan": "Sebuah traktor pertanian berbobot 12.000 N menggunakan ban lebar sehingga tidak terperosok di sawah berlumpur, sedangkan seorang anak berbobot 400 N yang memakai sepatu berhak runcing justru terperosok. Kesimpulan fisika manakah yang paling tepat?",
         "opsi": [
-          { "id": "a", "teks": "Ya, karena tekanan hanya ditentukan oleh berat benda semata" },
-          { "id": "b", "teks": "Tidak, karena tekanan juga sangat dipengaruhi oleh luas bidang sentuh" },
-          { "id": "c", "teks": "Ya, karena luas permukaan tidak berpengaruh pada zat padat" }
+          {
+            "id": "a",
+            "teks": "Traktor menghasilkan tekanan lebih besar karena bobotnya 30 kali lebih berat daripada anak"
+          },
+          {
+            "id": "b",
+            "teks": "Benda yang lebih ringan dapat menghasilkan tekanan lebih besar daripada benda berat jika luas bidang sentuhnya jauh lebih kecil"
+          },
+          {
+            "id": "c",
+            "teks": "Luas ban traktor tidak memengaruhi tekanan di tanah berlumpur"
+          }
         ],
         "opsi_benar": "b",
         "catatan_belajar": [
           {
             "opsi_id": "a",
-            "miskonsepsi": "Menganggap tekanan hanya ditentukan oleh berat atau massa benda.",
-            "penjelasan": "Benda ringan dengan luas alas sangat sempit bisa menghasilkan tekanan lebih besar daripada benda berat yang bertumpu pada alas lebar."
+            "miskonsepsi": "Mengira benda lebih berat selalu menghasilkan tekanan lebih besar.",
+            "penjelasan": "Ban lebar pada traktor menyebarkan gaya 12.000 N ke area yang luas sehingga tekanannya kecil. Sebaliknya, hak runcing memusatkan gaya 400 N ke titik sempit."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "Menganggap luas permukaan tidak memengaruhi tekanan zat padat.",
-            "penjelasan": "Luas bidang sentuh (A) berbanding terbalik dengan tekanan (P = F / A), sehingga sangat menentukan besar kecilnya tekanan pada zat padat."
+            "miskonsepsi": "Menganggap luas ban tidak memengaruhi tekanan pada permukaan lunak.",
+            "penjelasan": "Luas bidang sentuh (A) berbanding terbalik dengan tekanan (P = F / A), sehingga ban lebar sangat efektif memperkecil tekanan."
           }
         ]
       }
@@ -157,21 +202,37 @@
         {
           "nomor": 1,
           "jenis": "orientasi",
-          "ct_utama": ["dekomposisi"],
+          "ct_utama": [
+            "dekomposisi"
+          ],
           "aktivitas": [
             {
               "urutan": 1,
               "jenis": "pilih_tunggal",
-              "komponen_ct": ["dekomposisi"],
+              "komponen_ct": [
+                "dekomposisi"
+              ],
               "terbit": true,
               "konten": {
                 "jenis": "pilih_tunggal",
                 "pertanyaan": "[ISI KONTEKS] Pertanyaan identifikasi inti masalah pada Misi 1 Fase 1?",
                 "opsi": [
-                  { "id": "opt1", "teks": "[ISI KONTEKS] Pengecoh 1 Fase 1" },
-                  { "id": "opt2", "teks": "[ISI KONTEKS] Jawaban tepat Fase 1" },
-                  { "id": "opt3", "teks": "[ISI KONTEKS] Pengecoh 2 Fase 1" },
-                  { "id": "opt4", "teks": "[ISI KONTEKS] Pengecoh 3 Fase 1" }
+                  {
+                    "id": "opt1",
+                    "teks": "[ISI KONTEKS] Pengecoh 1 Fase 1"
+                  },
+                  {
+                    "id": "opt2",
+                    "teks": "[ISI KONTEKS] Jawaban tepat Fase 1"
+                  },
+                  {
+                    "id": "opt3",
+                    "teks": "[ISI KONTEKS] Pengecoh 2 Fase 1"
+                  },
+                  {
+                    "id": "opt4",
+                    "teks": "[ISI KONTEKS] Pengecoh 3 Fase 1"
+                  }
                 ]
               },
               "kunci": {
@@ -185,9 +246,18 @@
                 ]
               },
               "petunjuk": [
-                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 1: Amati ulang penyebab utama perbedaan tekanan pada masalah." },
-                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 1: Fokuskan pada besaran gaya tekan dan luas bidang sentuh." },
-                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 1: Bandingkan pengaruh luas permukaan terhadap tekanan yang dihasilkan." }
+                {
+                  "tingkat": 1,
+                  "isi": "[ISI KONTEKS] Petunjuk T1 Fase 1: Amati ulang penyebab utama perbedaan tekanan pada masalah."
+                },
+                {
+                  "tingkat": 2,
+                  "isi": "[ISI KONTEKS] Petunjuk T2 Fase 1: Fokuskan pada besaran gaya tekan dan luas bidang sentuh."
+                },
+                {
+                  "tingkat": 3,
+                  "isi": "[ISI KONTEKS] Petunjuk T3 Fase 1: Bandingkan pengaruh luas permukaan terhadap tekanan yang dihasilkan."
+                }
               ],
               "catatan_belajar": [
                 {
@@ -215,26 +285,53 @@
         {
           "nomor": 2,
           "jenis": "pengorganisasian",
-          "ct_utama": ["dekomposisi", "abstraksi"],
+          "ct_utama": [
+            "dekomposisi",
+            "abstraksi"
+          ],
           "aktivitas": [
             {
               "urutan": 1,
               "jenis": "sortir_kolom",
-              "komponen_ct": ["dekomposisi", "abstraksi"],
+              "komponen_ct": [
+                "dekomposisi",
+                "abstraksi"
+              ],
               "terbit": true,
               "konten": {
                 "jenis": "sortir_kolom",
                 "instruksi": "[ISI KONTEKS] Pilahlah data dari masalah Misi 1 ke kolom Diketahui, Ditanya, dan Tidak Relevan.",
                 "kolom": [
-                  { "id": "k_diketahui", "label": "Diketahui" },
-                  { "id": "k_ditanya", "label": "Ditanya" },
-                  { "id": "k_tidak_relevan", "label": "Tidak Relevan" }
+                  {
+                    "id": "k_diketahui",
+                    "label": "Diketahui"
+                  },
+                  {
+                    "id": "k_ditanya",
+                    "label": "Ditanya"
+                  },
+                  {
+                    "id": "k_tidak_relevan",
+                    "label": "Tidak Relevan"
+                  }
                 ],
                 "butir": [
-                  { "id": "b_gaya", "teks": "[ISI KONTEKS] Besaran gaya F (N)" },
-                  { "id": "b_luas", "teks": "[ISI KONTEKS] Besaran luas bidang sentuh A (cm2 / m2)" },
-                  { "id": "b_tekanan", "teks": "[ISI KONTEKS] Besar tekanan yang dicari (P)" },
-                  { "id": "b_pengecoh", "teks": "[ISI KONTEKS] Detail cerita tidak relevan" }
+                  {
+                    "id": "b_gaya",
+                    "teks": "[ISI KONTEKS] Besaran gaya F (N)"
+                  },
+                  {
+                    "id": "b_luas",
+                    "teks": "[ISI KONTEKS] Besaran luas bidang sentuh A (cm2 / m2)"
+                  },
+                  {
+                    "id": "b_tekanan",
+                    "teks": "[ISI KONTEKS] Besar tekanan yang dicari (P)"
+                  },
+                  {
+                    "id": "b_pengecoh",
+                    "teks": "[ISI KONTEKS] Detail cerita tidak relevan"
+                  }
                 ]
               },
               "kunci": {
@@ -253,9 +350,18 @@
                 ]
               },
               "petunjuk": [
-                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 2: Pisahkan data numerik fisika dari detail cerita." },
-                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 2: Cari besaran yang nilainya sudah ada dan besaran yang ditanyakan." },
-                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 2: Gaya dan luas masuk Diketahui, tekanan masuk Ditanya." }
+                {
+                  "tingkat": 1,
+                  "isi": "[ISI KONTEKS] Petunjuk T1 Fase 2: Pisahkan data numerik fisika dari detail cerita."
+                },
+                {
+                  "tingkat": 2,
+                  "isi": "[ISI KONTEKS] Petunjuk T2 Fase 2: Cari besaran yang nilainya sudah ada dan besaran yang ditanyakan."
+                },
+                {
+                  "tingkat": 3,
+                  "isi": "[ISI KONTEKS] Petunjuk T3 Fase 2: Gaya dan luas masuk Diketahui, tekanan masuk Ditanya."
+                }
               ],
               "catatan_belajar": []
             }
@@ -264,12 +370,18 @@
         {
           "nomor": 3,
           "jenis": "penyelidikan",
-          "ct_utama": ["pengenalan_pola", "abstraksi"],
+          "ct_utama": [
+            "pengenalan_pola",
+            "abstraksi"
+          ],
           "aktivitas": [
             {
               "urutan": 1,
               "jenis": "simulasi_pilih",
-              "komponen_ct": ["pengenalan_pola", "abstraksi"],
+              "komponen_ct": [
+                "pengenalan_pola",
+                "abstraksi"
+              ],
               "terbit": true,
               "konten": {
                 "jenis": "simulasi_pilih",
@@ -279,14 +391,29 @@
                 },
                 "pertanyaan": "[ISI KONTEKS] Amati simulasi gaya dan luas, lalu pilih dua pernyataan pola yang tepat.",
                 "pernyataan": [
-                  { "id": "p1", "teks": "[ISI KONTEKS] Pernyataan pola benar tentang gaya dan tekanan" },
-                  { "id": "p2", "teks": "[ISI KONTEKS] Pernyataan pola keliru 1" },
-                  { "id": "p3", "teks": "[ISI KONTEKS] Pernyataan pola benar tentang luas dan tekanan" },
-                  { "id": "p4", "teks": "[ISI KONTEKS] Pernyataan pola keliru 2" }
+                  {
+                    "id": "p1",
+                    "teks": "[ISI KONTEKS] Pernyataan pola benar tentang gaya dan tekanan"
+                  },
+                  {
+                    "id": "p2",
+                    "teks": "[ISI KONTEKS] Pernyataan pola keliru 1"
+                  },
+                  {
+                    "id": "p3",
+                    "teks": "[ISI KONTEKS] Pernyataan pola benar tentang luas dan tekanan"
+                  },
+                  {
+                    "id": "p4",
+                    "teks": "[ISI KONTEKS] Pernyataan pola keliru 2"
+                  }
                 ]
               },
               "kunci": {
-                "benar": ["p1", "p3"]
+                "benar": [
+                  "p1",
+                  "p3"
+                ]
               },
               "pembahasan": {
                 "ringkasan": "[ISI KONTEKS] Ringkasan pola hubungan gaya, luas, dan tekanan.",
@@ -296,9 +423,18 @@
                 ]
               },
               "petunjuk": [
-                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 3: Coba ubah satu variabel sambil menjaga variabel lain tetap." },
-                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 3: Amati perubahan nilai P ketika luas diperkecil." },
-                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 3: Pilih pernyataan yang memuat hubungan gaya sekaligus luas." }
+                {
+                  "tingkat": 1,
+                  "isi": "[ISI KONTEKS] Petunjuk T1 Fase 3: Coba ubah satu variabel sambil menjaga variabel lain tetap."
+                },
+                {
+                  "tingkat": 2,
+                  "isi": "[ISI KONTEKS] Petunjuk T2 Fase 3: Amati perubahan nilai P ketika luas diperkecil."
+                },
+                {
+                  "tingkat": 3,
+                  "isi": "[ISI KONTEKS] Petunjuk T3 Fase 3: Pilih pernyataan yang memuat hubungan gaya sekaligus luas."
+                }
               ],
               "catatan_belajar": [
                 {
@@ -320,25 +456,46 @@
         {
           "nomor": 4,
           "jenis": "pengembangan_solusi",
-          "ct_utama": ["desain_algoritma"],
+          "ct_utama": [
+            "desain_algoritma"
+          ],
           "aktivitas": [
             {
               "urutan": 1,
               "jenis": "susun_urutan",
-              "komponen_ct": ["desain_algoritma"],
+              "komponen_ct": [
+                "desain_algoritma"
+              ],
               "terbit": true,
               "konten": {
                 "jenis": "susun_urutan",
                 "instruksi": "[ISI KONTEKS] Urutkan langkah penyelesaian masalah tekanan zat padat secara runtut.",
                 "butir": [
-                  { "id": "u3", "teks": "[ISI KONTEKS] Hitung tekanan dengan rumus P = F / A" },
-                  { "id": "u1", "teks": "[ISI KONTEKS] Catat nilai gaya F dan luas A dari soal" },
-                  { "id": "u4", "teks": "[ISI KONTEKS] Tuliskan hasil beserta satuan Pa atau N/m2" },
-                  { "id": "u2", "teks": "[ISI KONTEKS] Konversi satuan luas ke meter persegi (m2)" }
+                  {
+                    "id": "u3",
+                    "teks": "[ISI KONTEKS] Hitung tekanan dengan rumus P = F / A"
+                  },
+                  {
+                    "id": "u1",
+                    "teks": "[ISI KONTEKS] Catat nilai gaya F dan luas A dari soal"
+                  },
+                  {
+                    "id": "u4",
+                    "teks": "[ISI KONTEKS] Tuliskan hasil beserta satuan Pa atau N/m2"
+                  },
+                  {
+                    "id": "u2",
+                    "teks": "[ISI KONTEKS] Konversi satuan luas ke meter persegi (m2)"
+                  }
                 ]
               },
               "kunci": {
-                "urutan": ["u1", "u2", "u3", "u4"]
+                "urutan": [
+                  "u1",
+                  "u2",
+                  "u3",
+                  "u4"
+                ]
               },
               "pembahasan": {
                 "ringkasan": "[ISI KONTEKS] Urutan algoritma perhitungan tekanan.",
@@ -349,16 +506,27 @@
                 ]
               },
               "petunjuk": [
-                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 4a: Mulai dengan mencatat besaran yang diketahui." },
-                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 4a: Pastikan satuan luas sudah sesuai sebelum membagi." },
-                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 4a: Urutannya adalah catat data, konversi satuan, hitung rumus, lalu simpulkan." }
+                {
+                  "tingkat": 1,
+                  "isi": "[ISI KONTEKS] Petunjuk T1 Fase 4a: Mulai dengan mencatat besaran yang diketahui."
+                },
+                {
+                  "tingkat": 2,
+                  "isi": "[ISI KONTEKS] Petunjuk T2 Fase 4a: Pastikan satuan luas sudah sesuai sebelum membagi."
+                },
+                {
+                  "tingkat": 3,
+                  "isi": "[ISI KONTEKS] Petunjuk T3 Fase 4a: Urutannya adalah catat data, konversi satuan, hitung rumus, lalu simpulkan."
+                }
               ],
               "catatan_belajar": []
             },
             {
               "urutan": 2,
               "jenis": "isian_angka",
-              "komponen_ct": ["desain_algoritma"],
+              "komponen_ct": [
+                "desain_algoritma"
+              ],
               "terbit": true,
               "konten": {
                 "jenis": "isian_angka",
@@ -369,7 +537,11 @@
               "kunci": {
                 "nilai": 10000,
                 "toleransi": 0.01,
-                "satuan": ["pa", "pascal", "n/m2"]
+                "satuan": [
+                  "pa",
+                  "pascal",
+                  "n/m2"
+                ]
               },
               "pembahasan": {
                 "ringkasan": "[ISI KONTEKS] Perhitungan tekanan menggunakan P = F / A.",
@@ -379,9 +551,18 @@
                 ]
               },
               "petunjuk": [
-                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 4b: Gunakan rumus dasar tekanan zat padat." },
-                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 4b: Ubah satuan cm2 menjadi m2 terlebih dahulu." },
-                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 4b: Bagi gaya tekan dengan luas dalam m2, lalu tuliskan satuannya dalam Pa." }
+                {
+                  "tingkat": 1,
+                  "isi": "[ISI KONTEKS] Petunjuk T1 Fase 4b: Gunakan rumus dasar tekanan zat padat."
+                },
+                {
+                  "tingkat": 2,
+                  "isi": "[ISI KONTEKS] Petunjuk T2 Fase 4b: Ubah satuan cm2 menjadi m2 terlebih dahulu."
+                },
+                {
+                  "tingkat": 3,
+                  "isi": "[ISI KONTEKS] Petunjuk T3 Fase 4b: Bagi gaya tekan dengan luas dalam m2, lalu tuliskan satuannya dalam Pa."
+                }
               ],
               "catatan_belajar": []
             }
@@ -390,12 +571,16 @@
         {
           "nomor": 5,
           "jenis": "analisis_evaluasi",
-          "ct_utama": ["debugging"],
+          "ct_utama": [
+            "debugging"
+          ],
           "aktivitas": [
             {
               "urutan": 1,
               "jenis": "tandai_langkah",
-              "komponen_ct": ["debugging"],
+              "komponen_ct": [
+                "debugging"
+              ],
               "terbit": true,
               "konten": {
                 "jenis": "tandai_langkah",
@@ -410,16 +595,28 @@
                     "id": "l2",
                     "teks": "[ISI KONTEKS] Langkah 2: Luas tidak dikonversi ke m2 (satuan keliru).",
                     "perbaikan": [
-                      { "id": "p_l2_a", "teks": "[ISI KONTEKS] Konversi satuan luas dari cm2 ke m2 dengan membagi 10.000." },
-                      { "id": "p_l2_b", "teks": "[ISI KONTEKS] Biarkan luas tetap dalam cm2." }
+                      {
+                        "id": "p_l2_a",
+                        "teks": "[ISI KONTEKS] Konversi satuan luas dari cm2 ke m2 dengan membagi 10.000."
+                      },
+                      {
+                        "id": "p_l2_b",
+                        "teks": "[ISI KONTEKS] Biarkan luas tetap dalam cm2."
+                      }
                     ]
                   },
                   {
                     "id": "l3",
                     "teks": "[ISI KONTEKS] Langkah 3: Menggunakan rumus terbalik P = A / F.",
                     "perbaikan": [
-                      { "id": "p_l3_a", "teks": "[ISI KONTEKS] Gunakan rumus yang benar yaitu P = F / A." },
-                      { "id": "p_l3_b", "teks": "[ISI KONTEKS] Gunakan rumus P = F x A." }
+                      {
+                        "id": "p_l3_a",
+                        "teks": "[ISI KONTEKS] Gunakan rumus yang benar yaitu P = F / A."
+                      },
+                      {
+                        "id": "p_l3_b",
+                        "teks": "[ISI KONTEKS] Gunakan rumus P = F x A."
+                      }
                     ]
                   },
                   {
@@ -434,7 +631,10 @@
                 }
               },
               "kunci": {
-                "keliru": ["l2", "l3"],
+                "keliru": [
+                  "l2",
+                  "l3"
+                ],
                 "perbaikan": {
                   "l2": "p_l2_a",
                   "l3": "p_l3_a"
@@ -446,7 +646,11 @@
                 "hitung_ulang": {
                   "nilai": 10000,
                   "toleransi": 0.01,
-                  "satuan": ["pa", "pascal", "n/m2"]
+                  "satuan": [
+                    "pa",
+                    "pascal",
+                    "n/m2"
+                  ]
                 }
               },
               "pembahasan": {
@@ -458,9 +662,18 @@
                 ]
               },
               "petunjuk": [
-                { "tingkat": 1, "isi": "[ISI KONTEKS] Petunjuk T1 Fase 5: Periksa kembali satuan luas dan rumus yang dipakai pada tiap langkah." },
-                { "tingkat": 2, "isi": "[ISI KONTEKS] Petunjuk T2 Fase 5: Ada dua kesalahan berbeda, yaitu pada konversi satuan dan penulisan rumus." },
-                { "tingkat": 3, "isi": "[ISI KONTEKS] Petunjuk T3 Fase 5: Tandai langkah yang memakai satuan cm2 langsung dan langkah yang membalik rumus F/A." }
+                {
+                  "tingkat": 1,
+                  "isi": "[ISI KONTEKS] Petunjuk T1 Fase 5: Periksa kembali satuan luas dan rumus yang dipakai pada tiap langkah."
+                },
+                {
+                  "tingkat": 2,
+                  "isi": "[ISI KONTEKS] Petunjuk T2 Fase 5: Ada dua kesalahan berbeda, yaitu pada konversi satuan dan penulisan rumus."
+                },
+                {
+                  "tingkat": 3,
+                  "isi": "[ISI KONTEKS] Petunjuk T3 Fase 5: Tandai langkah yang memakai satuan cm2 langsung dan langkah yang membalik rumus F/A."
+                }
               ],
               "catatan_belajar": []
             }

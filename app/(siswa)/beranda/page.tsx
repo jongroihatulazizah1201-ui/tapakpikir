@@ -230,6 +230,27 @@ export default function BerandaPage() {
         </div>
       </TpCard>
 
+      {/* Kartu Akses Informatif Non-Blocking: Info Media & Glosarium */}
+      <TpCard variant="info" className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0">
+            <h3 className="text-[17px] leading-[22px] font-extrabold text-foreground">
+              Info Media &amp; Glosarium
+            </h3>
+            <p className="text-[13px] leading-[18px] font-bold text-muted-foreground">
+              Tujuan belajar (CP/TP), rangkuman materi, glosarium istilah, &amp; referensi.
+            </p>
+          </div>
+          <BookOpen className="w-5 h-5 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
+        </div>
+        <Button asChild variant="outline" className="w-full justify-between">
+          <Link href="/info-media">
+            <span>Buka Info Media &amp; Glosarium</span>
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </Button>
+      </TpCard>
+
       <ModalOrientasi
         isOpen={modalOrientasiBuka}
         userId={profil.id}
