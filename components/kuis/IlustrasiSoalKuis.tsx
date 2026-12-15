@@ -203,13 +203,43 @@ function renderDiagram(kode: string) {
 
     case 'soal_9':
       return (
-        <svg viewBox="0 0 320 130" className="w-full h-auto" role="img" aria-label="Pendaki 500 N melintasi salju lunak batas maksimal 4000 Pa">
-          <rect x="10" y="84" width="300" height="36" rx="6" fill="#e0f2fe" stroke={C.teal} strokeWidth="1.5" />
-          <text x="160" y="106" textAnchor="middle" fontSize="10.5" fontWeight="bold" fill={C.teal}>Salju Lunak · Maks 4.000 Pa</text>
-          <circle cx="160" cy="26" r="10" fill={C.orange} />
-          <rect x="148" y="38" width="24" height="32" rx="4" fill={C.teal} />
-          <rect x="122" y="76" width="76" height="8" rx="3" fill={C.ink} />
-          <text x="232" y="48" fontSize="10.5" fontWeight="bold" fill={C.orange}>F = 500 N</text>
+        <svg viewBox="0 0 320 140" className="w-full h-auto" role="img" aria-label="Pendaki 500 N melintasi salju lunak batas maksimal 4000 Pa">
+          {/* Lapisan salju lunak */}
+          <rect x="10" y="92" width="300" height="38" rx="8" fill="#e0f2fe" stroke={C.teal} strokeWidth="1.5" />
+          <text x="160" y="115" textAnchor="middle" fontSize="10.5" fontWeight="bold" fill={C.teal}>
+            Salju Lunak · Maks 4.000 Pa
+          </text>
+
+          {/* Pendaki es (ransel, topi kupluk, jaket parka, tongkat, sepatu salju) */}
+          {/* Ransel */}
+          <rect x="131" y="34" width="12" height="24" rx="4" fill={C.orange} stroke={C.ink} strokeWidth="1.3" />
+          {/* Kepala & kupluk */}
+          <circle cx="152" cy="23" r="8" fill="#fde68a" stroke={C.ink} strokeWidth="1.3" />
+          <path d="M144,21 C145,13 159,13 160,21 Z" fill={C.orange} stroke={C.ink} strokeWidth="1.2" />
+          <circle cx="152" cy="12" r="2.5" fill={C.card} stroke={C.ink} strokeWidth="1" />
+          {/* Jaket parka */}
+          <rect x="142" y="32" width="20" height="28" rx="5" fill={C.teal} stroke={C.ink} strokeWidth="1.3" />
+          {/* Lengan & tongkat pendaki */}
+          <line x1="158" y1="38" x2="174" y2="52" stroke={C.teal} strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="174" y1="48" x2="174" y2="92" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
+          <circle cx="174" cy="87" r="3.5" fill={C.aqua} stroke={C.ink} strokeWidth="1" />
+          {/* Kaki & sepatu bot */}
+          <rect x="144" y="60" width="7" height="19" rx="2" fill={C.ink} />
+          <rect x="154" y="60" width="7" height="19" rx="2" fill={C.ink} />
+          <rect x="143" y="76" width="11" height="7" rx="2" fill={C.orange} stroke={C.ink} strokeWidth="1.1" />
+          <rect x="153" y="76" width="11" height="7" rx="2" fill={C.orange} stroke={C.ink} strokeWidth="1.1" />
+          {/* Alas sepatu salju lebar */}
+          <rect x="122" y="83" width="64" height="9" rx="4.5" fill={C.aqua} stroke={C.ink} strokeWidth="1.4" />
+
+          {/* Panah gaya berat F = 500 N */}
+          <line x1="226" y1="26" x2="226" y2="66" stroke={C.orange} strokeWidth="3" />
+          <polygon points="220,64 232,64 226,74" fill={C.orange} />
+          <text x="236" y="48" fontSize="10.5" fontWeight="bold" fill={C.orange}>
+            F = 500 N
+          </text>
+          <text x="154" y="102" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill={C.ink}>
+            Alas Sepatu (A)
+          </text>
         </svg>
       );
 
