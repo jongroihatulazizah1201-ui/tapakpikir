@@ -231,24 +231,27 @@ export default function BerandaPage() {
       </TpCard>
 
       {/* Kartu Akses Informatif Non-Blocking: Info Media & Glosarium */}
-      <TpCard variant="info" className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <h3 className="text-[17px] leading-[22px] font-extrabold text-foreground">
+      <TpCard variant="misi" className="space-y-3.5 shadow-xs">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#015551]/10 text-[#015551] flex items-center justify-center shrink-0">
+            <BookOpen className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div className="space-y-1 min-w-0 flex-1">
+            <h3 className="text-[16px] leading-[22px] font-extrabold text-foreground">
               Info Media &amp; Glosarium
             </h3>
-            <p className="text-[13px] leading-[18px] font-bold text-muted-foreground">
+            <p className="text-[13px] leading-[19px] text-muted-foreground">
               Tujuan belajar (CP/TP), rangkuman materi, glosarium istilah, &amp; referensi.
             </p>
           </div>
-          <BookOpen className="w-5 h-5 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
         </div>
-        <Button asChild variant="outline" className="w-full justify-between">
-          <Link href="/info-media">
-            <span>Buka Info Media &amp; Glosarium</span>
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
-        </Button>
+        <Link
+          href="/info-media"
+          className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-muted hover:bg-muted/80 border border-border text-[13px] font-extrabold text-[#015551] flex items-center justify-between transition-colors"
+        >
+          <span>Buka Info Media &amp; Glosarium</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </Link>
       </TpCard>
 
       <ModalOrientasi

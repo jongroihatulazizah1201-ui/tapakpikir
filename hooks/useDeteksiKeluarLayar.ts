@@ -18,7 +18,7 @@ export function useDeteksiKeluarLayar({
   aktif,
   tipe,
   targetId,
-  jedaToleransiDetik = 2,
+  jedaToleransiDetik = 1,
 }: UseDeteksiKeluarLayarOptions) {
   const [peringatan, setPeringatan] = useState<PeringatanKeluar | null>(null);
   const [totalKeluarSesi, setTotalKeluarSesi] = useState(0);
@@ -66,10 +66,11 @@ export function useDeteksiKeluarLayar({
 
     function kembaliKeLayar() {
       if (waktuKeluarRef.current === null) return;
-      const selisihDetik = Math.round((Date.now() - waktuKeluarRef.current) / 1000);
+      const selisihMs = Date.now() - waktuKeluarRef.current;
       waktuKeluarRef.current = null;
 
-      if (selisihDetik < jedaToleransiDetik) return;
+      if (selisihMs < jedaToleransiDetik * 1000) return;
+      const selisihDetik = Math.max(1, Math.round(selisihMs / 1000));
 
       jumlahSesiRef.current += 1;
       setTotalKeluarSesi(jumlahSesiRef.current);

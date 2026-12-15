@@ -63,18 +63,30 @@ export async function POST(request: NextRequest) {
       .eq('aktivitas_id', targetId)
       .maybeSingle();
 
-    if (!prog || prog.status !== 'berlangsung') {
+    if (prog && prog.status !== 'berlangsung') {
       return NextResponse.json({ ok: true, data: { diabaikan: true } });
     }
 
-    await supabase
-      .from('aktivitas_progres')
-      .update({
-        jumlah_keluar_layar: Number(prog.jumlah_keluar_layar || 0) + 1,
-        durasi_keluar_detik: Number(prog.durasi_keluar_detik || 0) + durasiDetik,
-      })
-      .eq('siswa_id', konteks.user.id)
-      .eq('aktivitas_id', targetId);
+    if (!prog) {
+      await supabase.from('aktivitas_progres').upsert({
+        siswa_id: konteks.user.id,
+        aktivitas_id: targetId,
+        status: 'berlangsung',
+        jumlah_salah: 0,
+        tingkat_tertinggi: 0,
+        jumlah_keluar_layar: 1,
+        durasi_keluar_detik: durasiDetik,
+      });
+    } else {
+      await supabase
+        .from('aktivitas_progres')
+        .update({
+          jumlah_keluar_layar: Number(prog.jumlah_keluar_layar || 0) + 1,
+          durasi_keluar_detik: Number(prog.durasi_keluar_detik || 0) + durasiDetik,
+        })
+        .eq('siswa_id', konteks.user.id)
+        .eq('aktivitas_id', targetId);
+    }
 
     return NextResponse.json({ ok: true, data: { tercatat: true } });
   } catch (err: any) {
