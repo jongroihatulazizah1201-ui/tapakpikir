@@ -61,7 +61,14 @@ export async function POST(request: Request) {
     const { error: updateError } = await supabaseAdmin
       .from('profiles')
       .update({ validation_mode: aktif })
-      .or(`id.eq.${konteks.user.id},username.eq.validator.ahli`);
+      .eq('id', konteks.user.id);
+
+    if (!updateError) {
+      await supabaseAdmin
+        .from('profiles')
+        .update({ validation_mode: aktif })
+        .eq('username', 'validator.ahli');
+    }
 
     if (updateError) {
       console.error('Galat saat memperbarui mode validasi:', updateError);
