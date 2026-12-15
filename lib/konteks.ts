@@ -83,7 +83,9 @@ export async function ambilKonteks(): Promise<KonteksPengguna | null> {
     // 1) Aktif langsung jika peneliti_validator menyalakan validation_mode pada profilnya
     // 2) Aktif untuk akun audit khusus 'validator.ahli' jika peneliti_validator sedang mengaktifkan Mode Uji Validasi (A-04)
     const isValidator = profil.peran === 'peneliti_validator';
-    let isModeValidasi = isValidator && profil.validation_mode === true;
+    let isModeValidasi =
+      (isValidator || profil.username === 'validator.ahli') &&
+      profil.validation_mode === true;
 
     if (!isModeValidasi && profil.username === 'validator.ahli') {
       const { data: penelitiAktif } = await supabaseAdmin
