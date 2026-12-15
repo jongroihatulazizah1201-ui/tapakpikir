@@ -119,8 +119,22 @@ function renderDiagram(kode: string) {
           <polygon points="52,28 84,22 84,54 52,46" fill={C.orange} stroke={C.ink} strokeWidth="1.5" />
           <text x="62" y="112" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.ink}>1. Mata Kapak</text>
           {/* Jarum suntik */}
-          <rect x="148" y="20" width="20" height="44" rx="3" fill={C.aqua} stroke={C.ink} strokeWidth="1.5" />
-          <line x1="158" y1="64" x2="158" y2="94" stroke={C.ink} strokeWidth="2" />
+          {/* Tutup & batang pendorong (plunger) */}
+          <rect x="149" y="13" width="18" height="4" rx="1.5" fill={C.teal} stroke={C.ink} strokeWidth="1.2" />
+          <rect x="156" y="17" width="4" height="17" fill="#cbd5e1" stroke={C.ink} strokeWidth="1.1" />
+          {/* Sayap pegangan tabung (flange) */}
+          <rect x="144" y="34" width="28" height="3.5" rx="1.5" fill={C.teal} stroke={C.ink} strokeWidth="1.1" />
+          {/* Tabung suntik + cairan + garis ukur */}
+          <rect x="150" y="37.5" width="16" height="30" rx="2" fill={C.card} stroke={C.ink} strokeWidth="1.4" />
+          <rect x="151" y="49" width="14" height="17.5" fill={C.aqua} opacity="0.85" />
+          <line x1="151" y1="44" x2="156" y2="44" stroke={C.ink} strokeWidth="1" />
+          <line x1="151" y1="50" x2="157" y2="50" stroke={C.ink} strokeWidth="1" />
+          <line x1="151" y1="56" x2="156" y2="56" stroke={C.ink} strokeWidth="1" />
+          <line x1="151" y1="62" x2="157" y2="62" stroke={C.ink} strokeWidth="1" />
+          {/* Leher kerucut jarum (hub) */}
+          <polygon points="154,67.5 162,67.5 160,74 156,74" fill={C.orange} stroke={C.ink} strokeWidth="1.2" />
+          {/* Jarum logam runcing */}
+          <polygon points="157.2,74 158.8,74 158.8,94 158,98 157.2,95" fill={C.ink} />
           <text x="158" y="112" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.ink}>2. Jarum Suntik</text>
           {/* Paku payung */}
           <ellipse cx="255" cy="38" rx="22" ry="8" fill={C.teal} stroke={C.ink} strokeWidth="1.5" />
