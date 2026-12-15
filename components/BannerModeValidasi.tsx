@@ -18,10 +18,10 @@ export default function BannerModeValidasi({ aktif, peran }: BannerModeValidasiP
     >
       <span className="inline-flex items-center gap-1.5">
         <FlaskConical className="w-4 h-4 shrink-0" />
-        <span>MODE UJI VALIDASI AKTIF</span>
+        <span>Mode Uji Validasi Aktif</span>
       </span>
       <span className="font-medium text-foreground">
-        Penguncian dilewati &amp; data tidak dicatat ke tabel penelitian.
+        &mdash; Semua materi, misi, dan kuis terbuka untuk peninjauan (data tidak dicatat).
       </span>
       {peran === 'peneliti_validator' && (
         <Link

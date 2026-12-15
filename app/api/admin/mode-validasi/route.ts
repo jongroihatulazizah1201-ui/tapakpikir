@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     const { error: updateError } = await supabaseAdmin
       .from('profiles')
       .update({ validation_mode: aktif })
-      .eq('id', konteks.user.id);
+      .eq('peran', 'peneliti_validator');
 
     if (!updateError) {
       await supabaseAdmin
