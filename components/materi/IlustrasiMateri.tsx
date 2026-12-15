@@ -384,10 +384,13 @@ function renderDiagram(kode: string, layar: number) {
             Ringan ≠ Tekanan Kecil
           </text>
           {/* Jarum suntik */}
-          <rect x="66" y="38" width="40" height="12" rx="3" fill={C.aqua} stroke={C.ink} strokeWidth="1.3" />
-          <rect x="78" y="50" width="16" height="22" fill="#e2e8f0" stroke={C.ink} strokeWidth="1.2" />
-          <line x1="86" y1="72" x2="86" y2="96" stroke={C.ink} strokeWidth="2" />
-          <polygon points="84,96 88,96 86,102" fill={C.orange} />
+          <rect x="78" y="34" width="16" height="3.5" rx="1.5" fill={C.teal} stroke={C.ink} strokeWidth="1" />
+          <rect x="84.5" y="37.5" width="3" height="8" fill="#cbd5e1" stroke={C.ink} strokeWidth="0.9" />
+          <rect x="74" y="45.5" width="24" height="3" rx="1.5" fill={C.teal} stroke={C.ink} strokeWidth="0.9" />
+          <rect x="79" y="48.5" width="14" height="22" rx="1.5" fill={C.card} stroke={C.ink} strokeWidth="1.2" />
+          <rect x="80" y="57" width="12" height="12.5" fill={C.aqua} opacity="0.85" />
+          <polygon points="83,70.5 89,70.5 87.5,76 84.5,76" fill={C.orange} stroke={C.ink} strokeWidth="1" />
+          <polygon points="85.3,76 86.7,76 86.7,97 86,101 85.3,98" fill={C.ink} />
           <text x="86" y="116" textAnchor="middle" fontSize="9" fontWeight="bold" fill={C.ink}>
             Jarum Suntik
           </text>
@@ -419,40 +422,99 @@ function renderDiagram(kode: string, layar: number) {
 
     case 'M-05-2':
       return (
-        <svg
-          viewBox="0 0 340 150"
-          className="w-full h-auto"
-          role="img"
+        <div
+          className="grid grid-cols-2 gap-2.5"
+          role="region"
           aria-label="Dua kelompok penerapan tekanan zat padat: perkecil luas A dan perbesar luas A"
         >
-          {/* Kiri: Perkecil A */}
-          <rect x="8" y="8" width="156" height="134" rx="10" fill={C.card} stroke="#fed7aa" strokeWidth="1.5" />
-          <rect x="18" y="16" width="136" height="24" rx="6" fill={C.orange} />
-          <text x="86" y="32" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.card}>
-            Perkecil Luas (A) → P Besar
-          </text>
-          <text x="24" y="58" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Ujung Paku</text>
-          <text x="24" y="76" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Mata Kapak &amp; Pisau</text>
-          <text x="24" y="94" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Jarum Jahit</text>
-          <text x="24" y="112" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Pul Sepatu Bola</text>
-          <text x="86" y="132" textAnchor="middle" fontSize="8.5" fill={C.orange}>
-            Agar mudah menembus / mencengkeram
-          </text>
+          {/* Kiri: Perkecil A -> P Besar */}
+          <div className="rounded-xl bg-white border border-[#fed7aa] p-2.5 flex flex-col justify-between gap-2 shadow-2xs">
+            <div className="space-y-2">
+              <div className="rounded-lg bg-[#fe4f2d] px-2 py-1.5 text-center">
+                <p className="text-[11px] leading-tight font-extrabold text-white">
+                  Perkecil Luas (A)
+                </p>
+                <p className="text-[10px] leading-tight font-bold text-[#fdfbee]">
+                  Tekanan Besar (P↑)
+                </p>
+              </div>
+              {/* Ikon mini: ujung runcing terpusat */}
+              <svg viewBox="0 0 120 34" className="w-full h-7 mx-auto" aria-hidden="true">
+                <polygon points="52,4 68,4 60,24" fill={C.orange} stroke={C.ink} strokeWidth="1.2" />
+                <line x1="25" y1="26" x2="95" y2="26" stroke={C.ink} strokeWidth="1.8" />
+                <line x1="60" y1="26" x2="60" y2="33" stroke={C.orange} strokeWidth="2" />
+              </svg>
+              <ul className="space-y-1 text-[11.5px] leading-[15px] font-semibold text-foreground/90">
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#fe4f2d] mt-[5px] shrink-0" />
+                  <span>Ujung paku</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#fe4f2d] mt-[5px] shrink-0" />
+                  <span>Mata kapak &amp; pisau</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#fe4f2d] mt-[5px] shrink-0" />
+                  <span>Jarum jahit</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#fe4f2d] mt-[5px] shrink-0" />
+                  <span>Pul sepatu bola</span>
+                </li>
+              </ul>
+            </div>
+            <div className="rounded-md bg-[#fe4f2d]/10 px-2 py-1 text-center">
+              <p className="text-[10.5px] leading-tight font-bold text-[#c8371b]">
+                Menembus / mencengkeram
+              </p>
+            </div>
+          </div>
 
-          {/* Kanan: Perbesar A */}
-          <rect x="176" y="8" width="156" height="134" rx="10" fill={C.card} stroke="#99f6e4" strokeWidth="1.5" />
-          <rect x="186" y="16" width="136" height="24" rx="6" fill={C.teal} />
-          <text x="254" y="32" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.card}>
-            Perbesar Luas (A) → P Kecil
-          </text>
-          <text x="192" y="58" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Papan Ski Salju</text>
-          <text x="192" y="76" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Tali Ransel Lebar</text>
-          <text x="192" y="94" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Alas Kaki Furnitur</text>
-          <text x="192" y="112" fontSize="9.5" fontWeight="bold" fill={C.ink}>• Tapak Fondasi Gedung</text>
-          <text x="254" y="132" textAnchor="middle" fontSize="8.5" fill={C.teal}>
-            Agar tidak amblas / lebih nyaman
-          </text>
-        </svg>
+          {/* Kanan: Perbesar A -> P Kecil */}
+          <div className="rounded-xl bg-white border border-[#99f6e4] p-2.5 flex flex-col justify-between gap-2 shadow-2xs">
+            <div className="space-y-2">
+              <div className="rounded-lg bg-[#015551] px-2 py-1.5 text-center">
+                <p className="text-[11px] leading-tight font-extrabold text-white">
+                  Perbesar Luas (A)
+                </p>
+                <p className="text-[10px] leading-tight font-bold text-[#fdfbee]">
+                  Tekanan Kecil (P↓)
+                </p>
+              </div>
+              {/* Ikon mini: alas lebar menyebar */}
+              <svg viewBox="0 0 120 34" className="w-full h-7 mx-auto" aria-hidden="true">
+                <rect x="26" y="8" width="68" height="14" rx="3" fill={C.aqua} stroke={C.ink} strokeWidth="1.2" />
+                <line x1="16" y1="26" x2="104" y2="26" stroke={C.ink} strokeWidth="1.8" />
+                <line x1="36" y1="26" x2="36" y2="32" stroke={C.teal} strokeWidth="1.5" />
+                <line x1="60" y1="26" x2="60" y2="32" stroke={C.teal} strokeWidth="1.5" />
+                <line x1="84" y1="26" x2="84" y2="32" stroke={C.teal} strokeWidth="1.5" />
+              </svg>
+              <ul className="space-y-1 text-[11.5px] leading-[15px] font-semibold text-foreground/90">
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#015551] mt-[5px] shrink-0" />
+                  <span>Papan ski salju</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#015551] mt-[5px] shrink-0" />
+                  <span>Tali ransel lebar</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#015551] mt-[5px] shrink-0" />
+                  <span>Alas kaki furnitur</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#015551] mt-[5px] shrink-0" />
+                  <span>Tapak fondasi</span>
+                </li>
+              </ul>
+            </div>
+            <div className="rounded-md bg-[#015551]/10 px-2 py-1 text-center">
+              <p className="text-[10.5px] leading-tight font-bold text-[#015551]">
+                Anti-amblas / lebih nyaman
+              </p>
+            </div>
+          </div>
+        </div>
       );
 
     default:
