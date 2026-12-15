@@ -35,7 +35,7 @@ export default function PopUpP02UnduhTerkunci({
   const waktuCukup = (syarat?.waktuAktifDetik || 0) >= (syarat?.batasDetik || 24);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary animate-in fade-in duration-200">
       <div className="bg-card rounded-lg shadow-xl max-w-sm w-full p-5 space-y-4 border border-border">
         <div className="flex items-start justify-between">
           <div className="w-12 h-12 rounded-lg bg-muted border border-border text-muted-foreground flex items-center justify-center">
