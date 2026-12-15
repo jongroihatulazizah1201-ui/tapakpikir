@@ -192,7 +192,7 @@ function HasilKuisContent() {
           <span className="text-5xl font-black tracking-tight">{nilai}</span>
           <span className="text-lg font-bold text-secondary-foreground/85">/ 100</span>
         </div>
-        <div className="inline-flex items-center gap-2 bg-card/15 backdrop-blur-xs px-3 py-1.5 rounded-md text-xs font-semibold text-secondary-foreground">
+        <div className="inline-flex items-center gap-2 bg-card/20 px-3 py-1.5 rounded-md text-xs font-semibold text-secondary-foreground">
           <CheckCircle2 className="w-4 h-4 text-secondary-foreground" />
           <span>
             Menjawab Benar <strong>{jumlah_benar}</strong> dari <strong>{jumlah_soal}</strong> Soal

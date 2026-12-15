@@ -78,7 +78,7 @@ export function PanelPetunjuk({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-foreground/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-foreground/55"
       onClick={onClose}
     >
       <div

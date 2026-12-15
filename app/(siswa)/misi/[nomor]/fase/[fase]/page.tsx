@@ -184,12 +184,30 @@ export default function AktivitasFasePage({
     setPetunjukTerbuka(pt || []);
     setPembahasan(pemb || null);
 
-    // Reset form jawaban saat berganti aktivitas
-    setJawaban(null);
+    // Pulihkan draf jawaban lokal jika masih berlangsung, atau reset saat selesai
+    let drafLokal: any = null;
+    if (prog.status === 'berlangsung' && typeof window !== 'undefined') {
+      try {
+        const raw = window.localStorage.getItem(`tp_aktivitas_draf_${akt.id}`);
+        if (raw) drafLokal = JSON.parse(raw);
+      } catch {}
+    }
+    setJawaban(drafLokal);
     setDetailItem(null);
     setUmpanBalik(null);
     waktuMulaiRef.current = Date.now();
   }
+
+  useEffect(() => {
+    if (!aktivitas?.id || statusAktivitas !== 'berlangsung' || typeof window === 'undefined') return;
+    try {
+      if (jawaban === null || jawaban === undefined) {
+        window.localStorage.removeItem(`tp_aktivitas_draf_${aktivitas.id}`);
+      } else {
+        window.localStorage.setItem(`tp_aktivitas_draf_${aktivitas.id}`, JSON.stringify(jawaban));
+      }
+    } catch {}
+  }, [aktivitas?.id, statusAktivitas, jawaban]);
 
   async function ambilDanCacheAktivitas(aktId: string) {
     const resAkt = await fetch(`/api/aktivitas/${aktId}`);
@@ -471,6 +489,11 @@ export default function AktivitasFasePage({
 
         // Jika berhasil, perbarui status fase & buka aktivitas berikutnya di navigasi
         if (d.status === 'selesai' || d.status === 'dibantu') {
+          if (typeof window !== 'undefined') {
+            try {
+              window.localStorage.removeItem(`tp_aktivitas_draf_${aktivitas.id}`);
+            } catch {}
+          }
           setFase((prev) => {
             if (!prev) return prev;
             const idxAkt = prev.aktivitas.findIndex((a) => a.id === aktivitas.id);

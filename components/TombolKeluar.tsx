@@ -36,7 +36,7 @@ export default function TombolKeluar() {
     modalBuka && typeof document !== 'undefined'
       ? createPortal(
           <div
-            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-foreground/50 backdrop-blur-sm animate-in fade-in duration-150"
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-foreground/55 animate-in fade-in duration-150"
             onClick={() => {
               if (!isLoading) setModalBuka(false);
             }}

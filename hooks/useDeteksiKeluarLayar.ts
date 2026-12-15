@@ -25,29 +25,43 @@ export function useDeteksiKeluarLayar({
 
   const waktuKeluarRef = useRef<number | null>(null);
   const jumlahSesiRef = useRef(0);
+  const terakhirKirimRef = useRef<number>(0);
 
   // Reset counter saat berganti target aktivitas/percobaan
   useEffect(() => {
     waktuKeluarRef.current = null;
     jumlahSesiRef.current = 0;
+    terakhirKirimRef.current = 0;
     setTotalKeluarSesi(0);
     setPeringatan(null);
   }, [tipe, targetId]);
 
   const catatKeluar = useCallback(
-    async (durasiDetik: number) => {
+    (durasiDetik: number) => {
       if (!targetId) return;
+      const sekarang = Date.now();
+      if (sekarang - terakhirKirimRef.current < 3000) return;
+      terakhirKirimRef.current = sekarang;
+
+      const payload = JSON.stringify({
+        tipe,
+        target_id: targetId,
+        durasi_detik: durasiDetik,
+      });
+
       try {
-        await fetch('/api/integritas/keluar-layar', {
+        if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          const blob = new Blob([payload], { type: 'application/json' });
+          const terkirim = navigator.sendBeacon('/api/integritas/keluar-layar', blob);
+          if (terkirim) return;
+        }
+
+        void fetch('/api/integritas/keluar-layar', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            tipe,
-            target_id: targetId,
-            durasi_detik: durasiDetik,
-          }),
+          body: payload,
           keepalive: true,
-        });
+        }).catch(() => {});
       } catch {
         // Abaikan galat jaringan sementara agar tidak mengganggu pengerjaan siswa
       }
@@ -79,7 +93,7 @@ export function useDeteksiKeluarLayar({
         durasiTerakhirDetik: selisihDetik,
       });
 
-      void catatKeluar(selisihDetik);
+      catatKeluar(selisihDetik);
     }
 
     function handleVisibilityChange() {

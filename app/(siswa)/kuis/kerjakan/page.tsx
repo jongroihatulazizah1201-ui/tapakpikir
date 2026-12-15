@@ -79,11 +79,24 @@ function KerjakanKuisContent() {
 
         if (json.ok && json.data) {
           const p = json.data.percobaan || json.data;
-          setPercobaanId(p.id || json.data.percobaan_id || null);
+          const pId = p.id || json.data.percobaan_id || null;
+          setPercobaanId(pId);
           setPercobaanKe(p.percobaan_ke ?? 1);
           setIsResmi(p.resmi ?? true);
           setSoalList(json.data.soal || []);
-          setJawabanMap(p.draf || {});
+          let drafAwal = p.draf || {};
+          if (pId && typeof window !== 'undefined') {
+            try {
+              const lokal = window.localStorage.getItem(`tp_kuis_draf_${pId}`);
+              if (lokal) {
+                const parsedLokal = JSON.parse(lokal);
+                if (parsedLokal && typeof parsedLokal === 'object') {
+                  drafAwal = { ...drafAwal, ...parsedLokal };
+                }
+              }
+            } catch {}
+          }
+          setJawabanMap(drafAwal);
         } else {
           setErrorMsg(json.error?.pesan || 'Gagal menyiapkan lembar soal kuis.');
         }
@@ -98,16 +111,30 @@ function KerjakanKuisContent() {
     inisialisasi();
   }, []);
 
-  // 2. Fungsi Simpan Draf Otomatis ke Server (NFR-03)
+  // 2. Fungsi Simpan Draf Otomatis ke Server (NFR-03) dengan AbortController
+  const drafAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+      drafAbortRef.current?.abort();
+    };
+  }, []);
+
   const simpanDraf = useCallback(
     async (drafTerbaru: Record<string, any>) => {
       if (!percobaanId) return;
+      drafAbortRef.current?.abort();
+      const controller = new AbortController();
+      drafAbortRef.current = controller;
+
       try {
         setStatusSimpanDraf('saving');
         const res = await fetch(`/api/kuis/${percobaanId}/draf`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ draf: drafTerbaru }),
+          signal: controller.signal,
         });
         const json = await res.json();
         if (json.ok) {
@@ -116,7 +143,8 @@ function KerjakanKuisContent() {
         } else {
           setStatusSimpanDraf('error');
         }
-      } catch (e) {
+      } catch (e: any) {
+        if (e?.name === 'AbortError') return;
         console.error('Gagal menyimpan draf kuis:', e);
         setStatusSimpanDraf('error');
       }
@@ -124,7 +152,7 @@ function KerjakanKuisContent() {
     [percobaanId]
   );
 
-  // Trigger simpan draf dengan debounce 1000ms
+  // Simpan instan (0 ms) ke localStorage lalu debounce 1000 ms ke Supabase
   function handleJawabanChange(val: any) {
     const currentSoal = soalList[indeksAktif];
     if (!currentSoal) return;
@@ -135,9 +163,16 @@ function KerjakanKuisContent() {
     };
     setJawabanMap(baru);
 
+    if (percobaanId && typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(`tp_kuis_draf_${percobaanId}`, JSON.stringify(baru));
+      } catch {}
+    }
+
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
     }
+    drafAbortRef.current?.abort();
     debounceTimerRef.current = setTimeout(() => {
       simpanDraf(baru);
     }, 1000);
@@ -192,6 +227,11 @@ function KerjakanKuisContent() {
           } catch {}
         }
         setShowPopUpP04(false);
+        if (typeof window !== 'undefined') {
+          try {
+            window.localStorage.removeItem(`tp_kuis_draf_${percobaanId}`);
+          } catch {}
+        }
         router.push(`/kuis/hasil?id=${percobaanId}`);
       } else {
         setErrorMsg(json.error?.pesan || 'Gagal mengirimkan jawaban kuis.');
