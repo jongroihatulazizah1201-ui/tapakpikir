@@ -37,10 +37,12 @@ export function PanelPetunjuk({
   const [konfirmasiT3, setKonfirmasiT3] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (isOpen) {
+      setTabAktif(tingkatTertinggi > 0 ? tingkatTertinggi : 1);
+    } else {
       setKonfirmasiT3(false);
     }
-  }, [isOpen]);
+  }, [isOpen, tingkatTertinggi]);
 
   if (!isOpen) return null;
 
@@ -55,13 +57,13 @@ export function PanelPetunjuk({
       tingkat: 2,
       nama: 'Petunjuk 2',
       deskripsi: 'Panduan langkah tanpa memberi tahu jawaban akhir.',
-      alasanKunci: 'Terbuka setelah Petunjuk 1 dibuka dan kamu mencoba menjawab lagi.',
+      alasanKunci: 'Terbuka berurutan setelah Petunjuk 1 dibuka dan kamu minimal 1 kali mencoba menjawab.',
     },
     {
       tingkat: 3,
       nama: 'Petunjuk 3',
       deskripsi: 'Strategi lebih rinci untuk membantumu menemukan pola.',
-      alasanKunci: 'Terbuka setelah Petunjuk 2 dibuka dan kamu mencoba menjawab lagi.',
+      alasanKunci: 'Terbuka berurutan setelah Petunjuk 2 dibuka dan kamu minimal 1 kali mencoba menjawab.',
     },
   ];
 
@@ -69,8 +71,7 @@ export function PanelPetunjuk({
   petunjukTerbuka.forEach((p) => petunjukMap.set(p.tingkat, p.isi));
 
   const isiAktif = petunjukMap.get(tabAktif);
-  const perluCobaLagiUntukT3 = tabAktif === 3 && jumlahSalah < 2;
-  const bisaDiminta = dapatDiminta.includes(tabAktif) && !perluCobaLagiUntukT3;
+  const bisaDiminta = dapatDiminta.includes(tabAktif);
   const sudahBuka = tabAktif <= tingkatTertinggi && Boolean(isiAktif);
   const isTerkunci = !sudahBuka && !bisaDiminta;
   const infoAktif = infoTingkat[tabAktif - 1];
@@ -120,9 +121,7 @@ export function PanelPetunjuk({
           {infoTingkat.map((it) => {
             const isTabThis = tabAktif === it.tingkat;
             const isUnlocked = it.tingkat <= tingkatTertinggi;
-            const canUnlock =
-              dapatDiminta.includes(it.tingkat) &&
-              !(it.tingkat === 3 && jumlahSalah < 2);
+            const canUnlock = dapatDiminta.includes(it.tingkat);
             const terkunci = !isUnlocked && !canUnlock;
 
             return (
@@ -237,9 +236,7 @@ export function PanelPetunjuk({
                     {infoAktif.nama} belum terbuka
                   </p>
                   <p className="text-[14px] leading-[20px] font-bold text-muted-foreground">
-                    {perluCobaLagiUntukT3 && dapatDiminta.includes(3)
-                      ? 'Coba jawab minimal 1 kali lagi setelah membuka Petunjuk 2 sebelum membuka Petunjuk 3.'
-                      : infoAktif.alasanKunci}
+                    {infoAktif.alasanKunci}
                   </p>
                 </div>
               </div>

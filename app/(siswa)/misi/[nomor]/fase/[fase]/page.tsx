@@ -518,7 +518,16 @@ export default function AktivitasFasePage({
         const d = json.data;
         setStatusAktivitas(d.status);
         setTingkatTertinggi(d.tingkat_tertinggi);
-        setPetunjukTerbuka(d.petunjuk_terbuka || []);
+        if (Array.isArray(d.petunjuk_terbuka) && d.petunjuk_terbuka.length > 0) {
+          setPetunjukTerbuka(d.petunjuk_terbuka);
+        } else if (d.tingkat && d.isi) {
+          setPetunjukTerbuka((prev) => {
+            const tanpaDuplikat = prev.filter((p) => p.tingkat !== d.tingkat);
+            return [...tanpaDuplikat, { tingkat: d.tingkat, isi: d.isi }].sort(
+              (a, b) => a.tingkat - b.tingkat
+            );
+          });
+        }
         setDapatDiminta(d.dapat_diminta || []);
 
         if (d.pembahasan) {

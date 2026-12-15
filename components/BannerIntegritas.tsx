@@ -15,7 +15,7 @@ export function BannerIntegritas({ peringatan, onTutup }: BannerIntegritasProps)
   return (
     <div
       role="status"
-      className="p-3.5 rounded-xl border-2 border-[#FE4F2D]/70 bg-[#FDF6EE] text-foreground flex items-start justify-between gap-3 shadow-xs"
+      className="sticky top-[68px] z-30 p-3.5 rounded-xl border-2 border-[#FE4F2D]/70 bg-[#FDF6EE] text-foreground flex items-start justify-between gap-3 shadow-md"
     >
       <div className="flex items-start gap-2.5">
         <AlertTriangle

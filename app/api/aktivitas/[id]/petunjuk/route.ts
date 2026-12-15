@@ -67,41 +67,51 @@ export async function POST(
 
     // 3. Evaluasi Permintaan Petunjuk (lib/engine/petunjuk)
     let transisi;
-    try {
-      transisi = setelahMintaPetunjuk(
-        {
-          jumlahSalah: currentJumlahSalah,
-          tingkatTertinggi: currentTingkat,
-          status: currentStatus,
-        },
-        tingkatReq
-      );
-    } catch (err: any) {
-      if (err.kode === 'PETUNJUK_TERKUNCI') {
-        return NextResponse.json(
+    if (konteks.bypassKunci) {
+      transisi = {
+        jumlahSalah: currentJumlahSalah,
+        tingkatTertinggi: Math.max(currentTingkat, tingkatReq) as 0 | 1 | 2 | 3,
+        status: currentStatus,
+        baru: false,
+        pembahasan: tingkatReq === 3,
+      };
+    } else {
+      try {
+        transisi = setelahMintaPetunjuk(
           {
-            ok: false,
-            error: {
-              kode: 'PETUNJUK_TERKUNCI',
-              pesan: 'Petunjuk tingkat ini terkunci karena kamu belum pernah menjawab salah.',
-            },
+            jumlahSalah: currentJumlahSalah,
+            tingkatTertinggi: currentTingkat,
+            status: currentStatus,
           },
-          { status: 403 }
+          tingkatReq
         );
-      }
-      if (err.kode === 'PETUNJUK_BERURUTAN') {
-        return NextResponse.json(
-          {
-            ok: false,
-            error: {
-              kode: 'PETUNJUK_BERURUTAN',
-              pesan: `Petunjuk harus dibuka secara berurutan. Buka petunjuk T${tingkatReq - 1} terlebih dahulu.`,
+      } catch (err: any) {
+        if (err.kode === 'PETUNJUK_TERKUNCI') {
+          return NextResponse.json(
+            {
+              ok: false,
+              error: {
+                kode: 'PETUNJUK_TERKUNCI',
+                pesan: 'Petunjuk tingkat ini terkunci karena kamu belum pernah menjawab salah.',
+              },
             },
-          },
-          { status: 409 }
-        );
+            { status: 403 }
+          );
+        }
+        if (err.kode === 'PETUNJUK_BERURUTAN') {
+          return NextResponse.json(
+            {
+              ok: false,
+              error: {
+                kode: 'PETUNJUK_BERURUTAN',
+                pesan: `Petunjuk harus dibuka secara berurutan. Buka petunjuk T${tingkatReq - 1} terlebih dahulu.`,
+              },
+            },
+            { status: 409 }
+          );
+        }
+        throw err;
       }
-      throw err;
     }
 
     // 4. Ambil teks petunjuk dari tabel rahasia `petunjuk`
@@ -157,7 +167,14 @@ export async function POST(
       });
     }
 
-    // 7. Hitung `dapat_diminta` baru
+    // 7. Ambil seluruh petunjuk terbuka (<= tingkatTertinggi) & hitung `dapat_diminta` baru
+    const { data: petunjukTerbukaRows } = await supabase
+      .from('petunjuk')
+      .select('tingkat, isi')
+      .eq('aktivitas_id', id)
+      .lte('tingkat', transisi.tingkatTertinggi)
+      .order('tingkat', { ascending: true });
+
     const dapatDiminta: number[] = [];
     if (transisi.status === 'berlangsung') {
       if (transisi.tingkatTertinggi === 0) {
@@ -176,6 +193,7 @@ export async function POST(
         isi: petunjukData.isi,
         status: transisi.status,
         tingkat_tertinggi: transisi.tingkatTertinggi,
+        petunjuk_terbuka: petunjukTerbukaRows || [{ tingkat: tingkatReq, isi: petunjukData.isi }],
         dapat_diminta: dapatDiminta,
         pembahasan,
       },
