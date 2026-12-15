@@ -40,16 +40,59 @@ function renderDiagram(kode: string) {
 
     case 'soal_2':
       return (
-        <svg viewBox="0 0 320 130" className="w-full h-auto" role="img" aria-label="Perbandingan jejak sepatu hak runcing dan sol lebar di pasir">
-          <rect x="10" y="78" width="300" height="40" rx="6" fill="#fde68a" stroke={C.ink} strokeWidth="1.5" />
-          {/* Hak runcing */}
-          <path d="M40,42 L95,42 L105,68 L75,68 L65,55 L52,55 L48,96 L40,96 Z" fill={C.orange} stroke={C.ink} strokeWidth="1.5" />
-          <text x="72" y="28" textAnchor="middle" fontSize="10" fontWeight="bold" fill={C.orange}>Hak Runcing</text>
-          <text x="72" y="110" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.ink}>Jejak dalam</text>
-          {/* Sol lebar */}
-          <rect x="185" y="52" width="90" height="26" rx="8" fill={C.teal} stroke={C.ink} strokeWidth="1.5" />
-          <text x="230" y="28" textAnchor="middle" fontSize="10" fontWeight="bold" fill={C.teal}>Sandal Sol Lebar</text>
-          <text x="230" y="110" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.ink}>Jejak dangkal</text>
+        <svg viewBox="0 0 320 140" className="w-full h-auto" role="img" aria-label="Perbandingan jejak sepatu hak runcing dan sol lebar di pasir">
+          <text x="80" y="20" textAnchor="middle" fontSize="10.5" fontWeight="bold" fill={C.orange}>
+            Hak Runcing
+          </text>
+          <text x="232" y="20" textAnchor="middle" fontSize="10.5" fontWeight="bold" fill={C.teal}>
+            Sandal Sol Lebar
+          </text>
+
+          {/* Lapisan pasir basah */}
+          <rect x="10" y="82" width="300" height="46" rx="8" fill="#fde68a" stroke={C.ink} strokeWidth="1.5" />
+          {/* Lekukan jejak dalam di pasir untuk hak runcing */}
+          <path d="M38,82 L43,104 L53,104 L58,82 Z" fill="#f59e0b" opacity="0.45" />
+          {/* Lekukan jejak dangkal untuk sol lebar */}
+          <rect x="182" y="82" width="96" height="4" rx="2" fill="#f59e0b" opacity="0.35" />
+
+          {/* Sepatu Hak Tinggi (kiri) */}
+          {/* Batang hak runcing menancap ke pasir */}
+          <polygon points="43,66 51,66 49,102 45,102" fill={C.ink} />
+          {/* Bodi sepatu hak tinggi */}
+          <path
+            d="M42,35 C46,48 58,54 78,56 L116,71 C122,73 122,79 115,80 L88,80 C74,79 64,66 52,67 L42,67 Z"
+            fill={C.orange}
+            stroke={C.ink}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {/* Bukaan dalam sepatu */}
+          <path
+            d="M46,38 C52,47 62,51 77,53 C64,53 54,48 46,38 Z"
+            fill={C.bg}
+          />
+
+          {/* Sepatu / Sandal Sol Lebar (kanan) */}
+          {/* Bodi atas */}
+          <path
+            d="M186,73 L188,53 C196,50 206,57 218,57 C228,57 235,49 242,50 L268,64 C274,67 276,70 276,73 Z"
+            fill={C.teal}
+            stroke={C.ink}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {/* Aksen tali/strip */}
+          <line x1="234" y1="54" x2="246" y2="62" stroke={C.aqua} strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="242" y1="52" x2="254" y2="60" stroke={C.aqua} strokeWidth="2.5" strokeLinecap="round" />
+          {/* Sol datar lebar */}
+          <rect x="182" y="73" width="96" height="10" rx="4" fill={C.card} stroke={C.ink} strokeWidth="1.5" />
+
+          <text x="80" y="118" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.ink}>
+            Jejak dalam
+          </text>
+          <text x="232" y="118" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill={C.ink}>
+            Jejak dangkal
+          </text>
         </svg>
       );
 
