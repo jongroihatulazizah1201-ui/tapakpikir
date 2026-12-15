@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
-import { createServiceClient } from '@/lib/supabase/service';
 
 export async function POST() {
   try {
@@ -19,13 +18,9 @@ export async function POST() {
         } = await supabase.auth.getUser();
 
         if (user) {
-          // Kembalikan validation_mode ke false saat keluar (BR-14 / Spesifikasi Bagian 4 & 11.4)
-          const supabaseAdmin = createServiceClient();
-          await supabaseAdmin
-            .from('profiles')
-            .update({ validation_mode: false })
-            .eq('id', user.id);
-
+          // Pertahankan validation_mode di database agar Mode Uji Validasi (A-04)
+          // tetap persisten lintas pergantian akun (peneliti.utama -> validator.ahli)
+          // sampai dimatikan secara eksplisit di Panel Admin.
           await supabase.auth.signOut();
         }
       })();

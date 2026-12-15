@@ -26,7 +26,7 @@ export default function TombolKeluar() {
     setIsLoading(true);
     try {
       await fetch('/api/auth/keluar', { method: 'POST' });
-      router.replace('/masuk');
+      window.location.assign('/masuk');
     } catch {
       setIsLoading(false);
     }
