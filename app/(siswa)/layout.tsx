@@ -37,7 +37,7 @@ export default async function SiswaLayout({
         nama={profil.nama}
         peran={profil.peran}
         kelas={namaKelas}
-        validationMode={profil.validation_mode}
+        validationMode={konteks.bypassKunci}
       />
 
       <main className="flex-1 w-full max-w-[480px] mx-auto px-[20px] py-4 pb-28">
