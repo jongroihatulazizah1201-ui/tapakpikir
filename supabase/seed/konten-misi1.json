@@ -160,11 +160,11 @@
       "terbit": true,
       "isi_md": "Banyak siswa mengira benda yang lebih berat pasti selalu menghasilkan tekanan lebih besar. **Anggapan ini keliru.**\n\n• **Jarum suntik** sangat ringan, tetapi ujungnya sangat sempit sehingga tekanannya tinggi dan mudah menembus kulit.\n• **Truk alat berat** memakai banyak ban lebar agar bobotnya tersebar luas dan tidak amblas.\n\n---\n\nPenerapan tekanan zat padat selalu menyesuaikan tujuan:\n\n• **Memperbesar tekanan (perkecil luas A):** ujung paku, mata kapak, pisau, jarum jahit, dan pul sepatu bola.\n• **Memperkecil tekanan (perbesar luas A):** papan ski salju, tali tas ransel lebar, alas kaki furnitur, dan tapak fondasi gedung.",
       "cek": {
-        "pertanyaan": "Sebuah traktor pertanian berbobot 12.000 N menggunakan ban lebar sehingga tidak terperosok di sawah berlumpur, sedangkan seorang anak berbobot 400 N yang memakai sepatu berhak runcing justru terperosok. Kesimpulan fisika manakah yang paling tepat?",
+        "pertanyaan": "Sebuah traktor memiliki gaya berat 12.000 N dan menggunakan ban lebar sehingga tidak terperosok di tanah lapangan yang basah dan lembek, sedangkan seseorang dengan gaya berat 600 N yang memakai sepatu berhak runcing di tanah yang sama justru terperosok. Kesimpulan fisika manakah yang paling tepat?",
         "opsi": [
           {
             "id": "a",
-            "teks": "Traktor menghasilkan tekanan lebih besar karena bobotnya 30 kali lebih berat daripada anak"
+            "teks": "Traktor menghasilkan tekanan lebih besar karena gaya beratnya 20 kali lebih besar daripada orang tersebut"
           },
           {
             "id": "b",
@@ -172,7 +172,7 @@
           },
           {
             "id": "c",
-            "teks": "Luas ban traktor tidak memengaruhi tekanan di tanah berlumpur"
+            "teks": "Traktor tidak terperosok karena bannya terbuat dari karet, bukan karena pengaruh luas permukaan bidang sentuhnya"
           }
         ],
         "opsi_benar": "b",
@@ -180,12 +180,12 @@
           {
             "opsi_id": "a",
             "miskonsepsi": "Mengira benda lebih berat selalu menghasilkan tekanan lebih besar.",
-            "penjelasan": "Ban lebar pada traktor menyebarkan gaya 12.000 N ke area yang luas sehingga tekanannya kecil. Sebaliknya, hak runcing memusatkan gaya 400 N ke titik sempit."
+            "penjelasan": "Gaya berat memang memengaruhi tekanan, tetapi bukan satu-satunya faktor. Ingat hubungan P = F ÷ A: bandingkan seberapa luas permukaan yang menekan tanah pada ban traktor dan pada hak runcing, lalu pilih kesimpulan yang paling sesuai."
           },
           {
             "opsi_id": "c",
-            "miskonsepsi": "Menganggap luas ban tidak memengaruhi tekanan pada permukaan lunak.",
-            "penjelasan": "Luas bidang sentuh (A) berbanding terbalik dengan tekanan (P = F / A), sehingga ban lebar sangat efektif memperkecil tekanan."
+            "miskonsepsi": "Mengira bahan ban menentukan tekanan tanpa dipengaruhi luas bidang sentuh.",
+            "penjelasan": "Bahan karet tidak memperkecil tekanan secara langsung. Ingat rumus P = F ÷ A: perhatikan bagaimana luas bidang sentuh ban traktor yang lebar dan hak sepatu yang sempit memengaruhi besar tekanan, lalu pilih kesimpulan yang paling tepat."
           }
         ]
       }
