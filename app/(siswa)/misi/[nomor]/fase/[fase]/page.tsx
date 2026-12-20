@@ -20,7 +20,7 @@ import {
   Check,
 } from 'lucide-react';
 import { StatusNode } from '@/lib/engine/penguncian';
-import { StatusAktivitas } from '@/lib/engine/petunjuk';
+import { StatusAktivitas, hitungDapatDiminta } from '@/lib/engine/petunjuk';
 import { RendererAktivitas } from '@/components/misi/RendererAktivitas';
 import { PanelPetunjuk, PetunjukTerbukaItem } from '@/components/misi/PanelPetunjuk';
 import { KartuUmpanBalik, CatatanBelajarData } from '@/components/misi/KartuUmpanBalik';
@@ -460,11 +460,30 @@ export default function AktivitasFasePage({
         const d = res.data;
         const isBenar = Boolean(d.benar);
 
-        // Update status lokal
-        setStatusAktivitas(d.status);
-        setJumlahSalah(d.jumlah_salah);
-        setTingkatTertinggi(d.tingkat_tertinggi);
-        setDapatDiminta(d.dapat_diminta || []);
+        const tingkatMaks = Math.max(
+          tingkatTertinggi,
+          Number(d.tingkat_tertinggi ?? 0)
+        ) as 0 | 1 | 2 | 3;
+        const salahMaks = isBenar
+          ? Math.max(jumlahSalah, Number(d.jumlah_salah ?? 0))
+          : Math.max(jumlahSalah + 1, Number(d.jumlah_salah ?? 0));
+        const statusBaru: StatusAktivitas =
+          d.status === 'selesai'
+            ? 'selesai'
+            : d.status === 'dibantu' || (tingkatMaks === 3 && salahMaks >= 3)
+            ? 'dibantu'
+            : 'berlangsung';
+        const dapatDimintaBaru = hitungDapatDiminta({
+          jumlahSalah: salahMaks,
+          tingkatTertinggi: tingkatMaks,
+          status: statusBaru,
+        });
+
+        // Update status lokal (pertahankan tingkatTertinggi agar tidak ter-reset saat Mode Validasi)
+        setStatusAktivitas(statusBaru);
+        setJumlahSalah(salahMaks);
+        setTingkatTertinggi(tingkatMaks);
+        setDapatDiminta(dapatDimintaBaru);
         if (d.pembahasan) setPembahasan(d.pembahasan);
 
         setDetailItem(d.detail_item || null);
@@ -488,7 +507,7 @@ export default function AktivitasFasePage({
         aktivitasCacheRef.current.delete(aktivitas.id);
 
         // Jika berhasil, perbarui status fase & buka aktivitas berikutnya di navigasi
-        if (d.status === 'selesai' || d.status === 'dibantu') {
+        if (statusBaru === 'selesai' || statusBaru === 'dibantu') {
           if (typeof window !== 'undefined') {
             try {
               window.localStorage.removeItem(`tp_aktivitas_draf_${aktivitas.id}`);
@@ -500,7 +519,7 @@ export default function AktivitasFasePage({
             return {
               ...prev,
               aktivitas: prev.aktivitas.map((a, idx) => {
-                if (a.id === aktivitas.id) return { ...a, status: d.status };
+                if (a.id === aktivitas.id) return { ...a, status: statusBaru };
                 if (idx === idxAkt + 1 && a.status === 'terkunci') {
                   return { ...a, status: 'terbuka' };
                 }
@@ -539,26 +558,44 @@ export default function AktivitasFasePage({
       if (json.ok && json.data) {
         aktivitasCacheRef.current.delete(aktivitas.id);
         const d = json.data;
-        setStatusAktivitas(d.status);
-        setTingkatTertinggi(d.tingkat_tertinggi);
-        if (Array.isArray(d.petunjuk_terbuka) && d.petunjuk_terbuka.length > 0) {
-          setPetunjukTerbuka(d.petunjuk_terbuka);
-        } else if (d.tingkat && d.isi) {
-          setPetunjukTerbuka((prev) => {
-            const tanpaDuplikat = prev.filter((p) => p.tingkat !== d.tingkat);
-            return [...tanpaDuplikat, { tingkat: d.tingkat, isi: d.isi }].sort(
-              (a, b) => a.tingkat - b.tingkat
-            );
-          });
-        }
-        setDapatDiminta(d.dapat_diminta || []);
+        const tingkatMaks = Math.max(
+          tingkatTertinggi,
+          Number(d.tingkat_tertinggi ?? 0),
+          tingkat
+        ) as 0 | 1 | 2 | 3;
+        const statusBaru: StatusAktivitas =
+          d.status === 'selesai'
+            ? 'selesai'
+            : d.status === 'dibantu' || (tingkatMaks === 3 && jumlahSalah >= 3)
+            ? 'dibantu'
+            : 'berlangsung';
+        const dapatDimintaBaru = hitungDapatDiminta({
+          jumlahSalah,
+          tingkatTertinggi: tingkatMaks,
+          status: statusBaru,
+        });
+
+        setStatusAktivitas(statusBaru);
+        setTingkatTertinggi(tingkatMaks);
+        setPetunjukTerbuka((prev) => {
+          const peta = new Map<number, PetunjukTerbukaItem>();
+          prev.forEach((p) => peta.set(p.tingkat, p));
+          if (Array.isArray(d.petunjuk_terbuka)) {
+            d.petunjuk_terbuka.forEach((p: PetunjukTerbukaItem) => peta.set(p.tingkat, p));
+          }
+          if (d.tingkat && d.isi) {
+            peta.set(d.tingkat, { tingkat: d.tingkat, isi: d.isi });
+          }
+          return Array.from(peta.values()).sort((a, b) => a.tingkat - b.tingkat);
+        });
+        setDapatDiminta(dapatDimintaBaru);
 
         if (d.pembahasan) {
           setPembahasan(d.pembahasan);
         }
 
         // Jika status beralih ke dibantu, tutup panel petunjuk agar pembahasan S-17 terlihat
-        if (d.status === 'dibantu') {
+        if (statusBaru === 'dibantu') {
           setPanelPetunjukBuka(false);
         }
       } else {

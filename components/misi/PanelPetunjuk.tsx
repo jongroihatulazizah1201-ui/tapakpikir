@@ -151,13 +151,31 @@ export function PanelPetunjuk({
         <div className="p-4 rounded-md bg-muted border-2 border-border space-y-3">
           <div className="p-4 rounded-sm bg-card border-2 border-border space-y-3">
             {sudahBuka && isiAktif ? (
-              <div className="space-y-2">
-                <p className="text-[14px] font-extrabold text-foreground">
-                  {infoAktif.nama}
-                </p>
-                <p className="text-[16px] leading-[25px] font-semibold text-foreground">
-                  {isiAktif}
-                </p>
+              <div className="space-y-3">
+                <div className="space-y-2">
+                  <p className="text-[14px] font-extrabold text-foreground">
+                    {infoAktif.nama}
+                  </p>
+                  <p className="text-[16px] leading-[25px] font-semibold text-foreground">
+                    {isiAktif}
+                  </p>
+                </div>
+                {tabAktif < 3 && dapatDiminta.includes(tabAktif + 1) && (
+                  <Button
+                    type="button"
+                    variant="tersier"
+                    size="ringkas"
+                    disabled={loadingRequest}
+                    onClick={() => {
+                      const nextT = tabAktif + 1;
+                      setTabAktif(nextT);
+                      setKonfirmasiT3(false);
+                    }}
+                    className="w-full"
+                  >
+                    <span>Minta Petunjuk {tabAktif + 1}</span>
+                  </Button>
+                )}
               </div>
             ) : bisaDiminta ? (
               <div className="space-y-3">
