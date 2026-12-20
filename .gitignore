@@ -26,3 +26,13 @@ yarn-error.log*
 .env*.local
 .env
 
+# dokumen pribadi penelitian / lampiran skripsi (tetap di lokal, tidak di-push)
+ERD Aplikasi PBL + Scaffolding CT.md
+Lampiran 1 - Bank Materi Interaktif & Kelengkapan Media Tapak Pikir (IPA Kelas IX).md
+Lampiran 1 - Bank Materi Interaktif & Kelengkapan Media Tapak Pikir (IPA Kelas IX) (1).md
+Lampiran 2 - Kisi-Kisi & Bank Soal Evaluasi Akhir Tapak Pikir (IPA Kelas IX).md
+NEW PRD – Aplikasi Pembelajaran PBL dengan Scaffolding untuk Computational Thinking.docx (1).md
+Rancangan User Flow dan Flowchart Aplikasi PBL Tekanan Zat Padat.docx.md
+Real Spesifikasi Teknis Aplikasi dan Database.docx.md
+Spesifikasi Nyata Teknis Aplikasi dan Database.docx.md
+
