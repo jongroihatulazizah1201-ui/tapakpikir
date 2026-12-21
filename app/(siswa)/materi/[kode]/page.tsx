@@ -23,6 +23,11 @@ import SimulasiGayaLuas from '@/components/SimulasiGayaLuas';
 import IlustrasiMateri from '@/components/materi/IlustrasiMateri';
 import KontenMateriMarkdown from '@/components/materi/KontenMateriMarkdown';
 import PopUpP01Terkunci from '@/components/PopUpP01Terkunci';
+import {
+  playCorrectSound,
+  playWrongSound,
+  siapkanAudio,
+} from '@/lib/sound-feedback';
 import PopUpP03SesiDitutup from '@/components/PopUpP03SesiDitutup';
 
 interface OpsiSoal {
@@ -140,6 +145,7 @@ export default function MateriBagianPage({
   // Handler kirim soal cek ke server (UI TIDAK MENILAI SENDIRI)
   async function handleKirimCek() {
     if (!opsiTerpilih || submittingCek) return;
+    siapkanAudio();
 
     try {
       setSubmittingCek(true);
@@ -152,6 +158,11 @@ export default function MateriBagianPage({
 
       if (json.ok && json.data) {
         setHasilCek(json.data);
+        if (json.data.benar) {
+          void playCorrectSound();
+        } else {
+          void playWrongSound();
+        }
         if (json.data.benar && data) {
           setData({
             ...data,

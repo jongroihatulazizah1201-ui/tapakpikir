@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import AppLogo from './AppLogo';
-import { HelpCircle } from 'lucide-react';
+import { HelpCircle, Volume2, VolumeX } from 'lucide-react';
+import { useSoundSettings } from '@/lib/sound-feedback';
 
 interface TopAppBarProps {
   nama: string;
@@ -20,6 +21,7 @@ export default function TopAppBar({
   onBukaOrientasi,
 }: TopAppBarProps) {
   const inisial = nama ? nama.trim().charAt(0).toUpperCase() : 'S';
+  const { isMuted, toggleMute } = useSoundSettings();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-card border-b-2 border-border">
@@ -37,6 +39,23 @@ export default function TopAppBar({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleMute}
+            className={`w-11 h-11 rounded-full bg-muted hover:bg-muted/80 border-2 border-border flex items-center justify-center transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              isMuted ? 'text-muted-foreground' : 'text-[#015551]'
+            }`}
+            title={isMuted ? 'Aktifkan suara umpan balik' : 'Bisukan suara umpan balik'}
+            aria-label={isMuted ? 'Aktifkan suara umpan balik' : 'Bisukan suara umpan balik'}
+            aria-pressed={isMuted}
+          >
+            {isMuted ? (
+              <VolumeX className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+
           <Link
             href="/profil"
             prefetch={false}

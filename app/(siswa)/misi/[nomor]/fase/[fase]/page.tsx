@@ -23,6 +23,11 @@ import { StatusNode } from '@/lib/engine/penguncian';
 import { StatusAktivitas, hitungDapatDiminta } from '@/lib/engine/petunjuk';
 import { RendererAktivitas } from '@/components/misi/RendererAktivitas';
 import { PanelPetunjuk, PetunjukTerbukaItem } from '@/components/misi/PanelPetunjuk';
+import {
+  playCorrectSound,
+  playWrongSound,
+  siapkanAudio,
+} from '@/lib/sound-feedback';
 import { KartuUmpanBalik, CatatanBelajarData } from '@/components/misi/KartuUmpanBalik';
 import { PembahasanDibantu } from '@/components/misi/PembahasanDibantu';
 import { HalamanTerkunci } from '@/components/misi/HalamanTerkunci';
@@ -462,6 +467,7 @@ export default function AktivitasFasePage({
   async function handlePeriksaJawaban() {
     if (!aktivitas || submitting) return;
     if (!isJawabanTerisi() || samaDenganSalahTerakhir) return;
+    siapkanAudio();
 
     try {
       setSubmitting(true);
@@ -482,6 +488,11 @@ export default function AktivitasFasePage({
       if (res.ok && res.data) {
         const d = res.data;
         const isBenar = Boolean(d.benar);
+        if (isBenar) {
+          void playCorrectSound();
+        } else {
+          void playWrongSound();
+        }
 
         const tingkatMaks = Math.max(
           tingkatTertinggi,
