@@ -14,9 +14,9 @@ interface NavDestination {
 
 const DESTINATIONS: (NavDestination & { matchPrefixes?: string[] })[] = [
   { label: 'Beranda', href: '/beranda' },
-  { label: 'Misi', href: '/peta', matchPrefixes: ['/peta', '/misi', '/kuis'] },
+  { label: 'Misi', href: '/peta', matchPrefixes: ['/peta', '/misi', '/materi', '/kuis'] },
   { label: 'Progres', href: '/progres', matchPrefixes: ['/progres'] },
-  { label: 'Materi', href: '/tambahan', matchPrefixes: ['/tambahan', '/materi'] },
+  { label: 'Materi', href: '/tambahan', matchPrefixes: ['/tambahan'] },
 ].map((d, idx) => ({
   ...d,
   icon: [Home, Compass, BarChart3, BookOpen][idx],
