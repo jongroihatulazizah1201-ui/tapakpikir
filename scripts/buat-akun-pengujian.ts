@@ -497,7 +497,7 @@ async function main() {
       jenis: 'video',
       judul: 'Video Eksperimen: Tekanan Zat Padat pada Paku & Balon',
       keterangan: 'Materi pengayaan video YouTube untuk Kelas IX-E.',
-      video_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      video_url: 'https://www.youtube.com/watch?v=oEOtXzqwwAs',
       status: 'terbit',
       dibuat_oleh: guruId,
     })
@@ -511,7 +511,7 @@ async function main() {
       jenis: 'video',
       judul: '[DRAF] Pembahasan Lanjutan Tekanan Zat Padat',
       keterangan: 'Belum diterbitkan — hanya terlihat di panel guru.',
-      video_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      video_url: 'https://www.youtube.com/watch?v=oEOtXzqwwAs',
       status: 'draf',
       dibuat_oleh: guruId,
     })
