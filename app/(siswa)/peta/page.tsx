@@ -26,13 +26,16 @@ import LottieIcon, {
   preloadLottieAssets,
 } from '@/components/LottieIcon';
 import type { PetaBelajarData } from '@/lib/engine/penguncian';
+import { bacaCache, simpanCache } from '@/lib/client-cache';
 import { Button } from '@/components/ui/button';
 import { TpCard, TpProgressBar } from '@/components/ui/tp-components';
 import { PetaMisiSkeleton } from '@/components/ui/skeleton';
 
 export default function PetaBelajarPage() {
-  const [data, setData] = useState<PetaBelajarData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<PetaBelajarData | null>(() =>
+    bacaCache<PetaBelajarData>('/api/peta')
+  );
+  const [loading, setLoading] = useState<boolean>(() => !bacaCache('/api/peta'));
   const [asetSiap, setAsetSiap] = useState<boolean>(() =>
     areAllLottiesCached(ALL_PETA_LOTTIE_PATHS)
   );
@@ -49,16 +52,16 @@ export default function PetaBelajarPage() {
   });
 
   async function muatPeta() {
+    const cached = bacaCache<PetaBelajarData>('/api/peta');
     try {
-      setLoading(true);
-      const [res] = await Promise.all([
-        fetch('/api/peta'),
-        preloadLottieAssets(ALL_PETA_LOTTIE_PATHS),
-      ]);
-      setAsetSiap(true);
+      if (!cached) setLoading(true);
+      // Preload Lottie di latar belakang agar tidak memblokir render peta
+      void preloadLottieAssets(ALL_PETA_LOTTIE_PATHS).then(() => setAsetSiap(true));
+      const res = await fetch('/api/peta');
       const json = await res.json();
       if (json.ok) {
         setData(json.data);
+        simpanCache('/api/peta', json.data);
       }
     } catch (e) {
       console.error('Gagal memuat peta belajar:', e);

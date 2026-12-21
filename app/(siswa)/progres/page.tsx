@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TpBadge, TpCard, TpProgressBar } from '@/components/ui/tp-components';
+import { bacaCache, simpanCache } from '@/lib/client-cache';
 
 interface CTItem {
   komponen: 'dekomposisi' | 'pengenalan_pola' | 'abstraksi' | 'desain_algoritma' | 'debugging';
@@ -118,19 +119,23 @@ const META_CT: Record<
 };
 
 export default function ProgresSayaPage() {
-  const [data, setData] = useState<ProgresData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<ProgresData | null>(() =>
+    bacaCache<ProgresData>('/api/progres')
+  );
+  const [loading, setLoading] = useState<boolean>(() => !bacaCache('/api/progres'));
   const [error, setError] = useState<string | null>(null);
 
   async function muatProgres() {
+    const cached = bacaCache<ProgresData>('/api/progres');
     try {
-      setLoading(true);
+      if (!cached) setLoading(true);
       setError(null);
       const res = await fetch('/api/progres');
       const json = await res.json();
       if (json.ok && json.data) {
         setData(json.data);
-      } else {
+        simpanCache('/api/progres', json.data);
+      } else if (!cached) {
         setError(json.error?.pesan || 'Gagal memuat ringkasan progres belajar.');
       }
     } catch (e: any) {

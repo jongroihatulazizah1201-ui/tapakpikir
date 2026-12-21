@@ -109,7 +109,9 @@ export async function middleware(request: NextRequest) {
   }
 
   // 3. Proteksi Akses Berdasarkan Peran (Route Guard Tiga Lapis - Spesifikasi Bagian 4)
-  if (user) {
+  // Untuk rute /api/*, setiap route handler sudah memvalidasi sesi & peran via ambilKonteks()/wajibPeran(),
+  // sehingga middleware tidak perlu mengulang query profiles ke Supabase.
+  if (user && !path.startsWith('/api')) {
     let profil = mockProfil;
     let profilTimeout = false;
     if (!profil) {

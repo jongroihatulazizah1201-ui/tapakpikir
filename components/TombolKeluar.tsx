@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { LogOut, RefreshCw, X } from 'lucide-react';
+import { hapusSemuaCache } from '@/lib/client-cache';
 
 export default function TombolKeluar() {
   const router = useRouter();
@@ -25,6 +26,7 @@ export default function TombolKeluar() {
     if (isLoading) return;
     setIsLoading(true);
     try {
+      hapusSemuaCache();
       await fetch('/api/auth/keluar', { method: 'POST' });
       window.location.assign('/masuk');
     } catch {

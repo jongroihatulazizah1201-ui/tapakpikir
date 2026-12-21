@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
 import { createServiceClient } from '@/lib/supabase/service';
 import { cookies } from 'next/headers';
@@ -29,7 +30,7 @@ export interface KonteksPengguna {
  * - bypassKunci = true (semua penguncian BR-02, BR-06, FR-30 dilewati)
  * - simpan = false (semua fungsi repo penulis menjadi no-op untuk menjaga kemurnian data penelitian)
  */
-export async function ambilKonteks(): Promise<KonteksPengguna | null> {
+export const ambilKonteks = cache(async function ambilKonteks(): Promise<KonteksPengguna | null> {
   try {
     // Sesi pengujian / pengembangan offline jika Supabase Cloud tidak terjangkau
     if (process.env.NODE_ENV !== 'production') {
@@ -118,4 +119,4 @@ export async function ambilKonteks(): Promise<KonteksPengguna | null> {
     console.error('Galat saat mengambil konteks pengguna:', err);
     return null;
   }
-}
+});

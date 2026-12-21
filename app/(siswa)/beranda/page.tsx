@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import ModalOrientasi from '@/components/ModalOrientasi';
 import { Button } from '@/components/ui/button';
+import { bacaCache, simpanCache } from '@/lib/client-cache';
 import { TpCard, TpProgressBar } from '@/components/ui/tp-components';
 import { WelcomeHeroBanner } from '@/components/ui/WelcomeHeroBanner';
 import { BerandaSkeleton } from '@/components/ui/skeleton';
@@ -43,17 +44,21 @@ interface BerandaData {
 }
 
 export default function BerandaPage() {
-  const [data, setData] = useState<BerandaData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<BerandaData | null>(() =>
+    bacaCache<BerandaData>('/api/beranda')
+  );
+  const [loading, setLoading] = useState<boolean>(() => !bacaCache('/api/beranda'));
   const [modalOrientasiBuka, setModalOrientasiBuka] = useState(false);
 
   async function muatData() {
+    const cached = bacaCache<BerandaData>('/api/beranda');
     try {
-      setLoading(true);
+      if (!cached) setLoading(true);
       const res = await fetch('/api/beranda');
       const json = await res.json();
       if (json.ok) {
         setData(json.data);
+        simpanCache('/api/beranda', json.data);
         let sudahBacaLokal = false;
         try {
           sudahBacaLokal =
