@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ambilKonteks } from '@/lib/konteks';
 import { createServiceClient } from '@/lib/supabase/service';
 import { evaluasiJawaban } from '@/lib/engine/evaluasi';
-import { setelahJawaban, StatusAktivitas } from '@/lib/engine/petunjuk';
+import { setelahJawaban, hitungDapatDiminta, StatusAktivitas } from '@/lib/engine/petunjuk';
 
 export async function POST(
   request: NextRequest,
@@ -261,16 +261,11 @@ export async function POST(
           : kunciData.pembahasan?.penjelasan || JSON.stringify(kunciData.pembahasan);
     }
 
-    const dapatDiminta: number[] = [];
-    if (transisi.status === 'berlangsung') {
-      if (transisi.tingkatTertinggi === 0) {
-        dapatDiminta.push(1);
-      } else if (transisi.tingkatTertinggi === 1 && transisi.jumlahSalah >= 1) {
-        dapatDiminta.push(2);
-      } else if (transisi.tingkatTertinggi === 2 && transisi.jumlahSalah >= 1) {
-        dapatDiminta.push(3);
-      }
-    }
+    const dapatDiminta: number[] = hitungDapatDiminta({
+      jumlahSalah: transisi.jumlahSalah,
+      tingkatTertinggi: transisi.tingkatTertinggi,
+      status: transisi.status,
+    });
 
     // 4. Simpan perubahan progres: respons_siswa wajib lebih dulu sebelum aktivitas_progres
     // agar trigger trg_fn_validasi_progres_aktivitas (BR-04) melihat rekaman benar=true

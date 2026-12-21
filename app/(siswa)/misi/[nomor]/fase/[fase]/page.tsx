@@ -115,6 +115,7 @@ export default function AktivitasFasePage({
 
   // State Jawaban Siswa
   const [jawaban, setJawaban] = useState<any>(null);
+  const [jawabanSalahTerakhir, setJawabanSalahTerakhir] = useState<string | null>(null);
   const [detailItem, setDetailItem] = useState<Record<string, boolean> | null>(null);
   const [umpanBalik, setUmpanBalik] = useState<{
     benar: boolean;
@@ -193,6 +194,7 @@ export default function AktivitasFasePage({
       } catch {}
     }
     setJawaban(drafLokal);
+    setJawabanSalahTerakhir(null);
     setDetailItem(null);
     setUmpanBalik(null);
     waktuMulaiRef.current = Date.now();
@@ -435,10 +437,31 @@ export default function AktivitasFasePage({
     }
   }
 
+  function normalisasiKunciJawaban(val: unknown): string {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'string') return val.trim().toLowerCase();
+    if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+    if (Array.isArray(val)) {
+      return JSON.stringify(val.map((item) => normalisasiKunciJawaban(item)));
+    }
+    if (typeof val === 'object') {
+      const obj = val as Record<string, unknown>;
+      const entries = Object.keys(obj)
+        .sort()
+        .map((k) => [k, normalisasiKunciJawaban(obj[k])]);
+      return JSON.stringify(entries);
+    }
+    return String(val);
+  }
+
+  const kunciJawabanAktif = normalisasiKunciJawaban(jawaban);
+  const samaDenganSalahTerakhir =
+    jawabanSalahTerakhir !== null && kunciJawabanAktif === jawabanSalahTerakhir;
+
   // Kirim Jawaban (dengan ketahanan koneksi NFR-08)
   async function handlePeriksaJawaban() {
     if (!aktivitas || submitting) return;
-    if (!isJawabanTerisi()) return;
+    if (!isJawabanTerisi() || samaDenganSalahTerakhir) return;
 
     try {
       setSubmitting(true);
@@ -468,10 +491,12 @@ export default function AktivitasFasePage({
           ? Math.max(jumlahSalah, Number(d.jumlah_salah ?? 0))
           : Math.max(jumlahSalah + 1, Number(d.jumlah_salah ?? 0));
         const statusBaru: StatusAktivitas =
-          d.status === 'selesai'
-            ? 'selesai'
-            : d.status === 'dibantu' || (tingkatMaks === 3 && salahMaks >= 3)
+          statusAktivitas === 'dibantu' ||
+          d.status === 'dibantu' ||
+          (tingkatMaks === 3 && salahMaks >= 3)
             ? 'dibantu'
+            : d.status === 'selesai'
+            ? 'selesai'
             : 'berlangsung';
         const dapatDimintaBaru = hitungDapatDiminta({
           jumlahSalah: salahMaks,
@@ -484,6 +509,7 @@ export default function AktivitasFasePage({
         setJumlahSalah(salahMaks);
         setTingkatTertinggi(tingkatMaks);
         setDapatDiminta(dapatDimintaBaru);
+        setJawabanSalahTerakhir(isBenar ? null : normalisasiKunciJawaban(jawaban));
         if (d.pembahasan) setPembahasan(d.pembahasan);
 
         setDetailItem(d.detail_item || null);
@@ -865,36 +891,48 @@ export default function AktivitasFasePage({
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </button>
         ) : (
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setPanelPetunjukBuka(true)}
-              className="min-h-[56px] px-5 py-3 bg-card text-foreground border-2 border-border rounded-full font-extrabold text-[18px] leading-[24px] flex items-center justify-center gap-2 relative"
-            >
-              <Lightbulb className="w-5 h-5 text-foreground" aria-hidden="true" />
-              <span>
-                {tingkatTertinggi > 0 ? `Petunjuk ${tingkatTertinggi}` : 'Lihat Petunjuk'}
-              </span>
-            </button>
+          <div className="space-y-2">
+            {(jumlahSalah > 0 || samaDenganSalahTerakhir) && (
+              <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold text-muted-foreground">
+                <span>Percobaan salah: {jumlahSalah}×</span>
+                {samaDenganSalahTerakhir && (
+                  <span className="text-[#fe4f2d]">
+                    Ubah jawabanmu dulu sebelum cek ulang.
+                  </span>
+                )}
+              </div>
+            )}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPanelPetunjukBuka(true)}
+                className="min-h-[56px] px-5 py-3 bg-card text-foreground border-2 border-border rounded-full font-extrabold text-[18px] leading-[24px] flex items-center justify-center gap-2 relative"
+              >
+                <Lightbulb className="w-5 h-5 text-foreground" aria-hidden="true" />
+                <span>
+                  {tingkatTertinggi > 0 ? `Petunjuk ${tingkatTertinggi}` : 'Lihat Petunjuk'}
+                </span>
+              </button>
 
-            <button
-              type="button"
-              onClick={handlePeriksaJawaban}
-              disabled={submitting || !isJawabanTerisi()}
-              className="flex-1 min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-border disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {submitting ? (
-                <>
-                  <RefreshCw className="w-5 h-5 animate-spin" aria-hidden="true" />
-                  <span>Mengecek...</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-5 h-5" aria-hidden="true" />
-                  <span>Cek Jawaban</span>
-                </>
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={handlePeriksaJawaban}
+                disabled={submitting || !isJawabanTerisi() || samaDenganSalahTerakhir}
+                className="flex-1 min-h-[56px] px-6 py-3 bg-primary text-surface border-2 border-border disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none rounded-full font-extrabold text-[19px] leading-[24px] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {submitting ? (
+                  <>
+                    <RefreshCw className="w-5 h-5 animate-spin" aria-hidden="true" />
+                    <span>Mengecek...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-5 h-5" aria-hidden="true" />
+                    <span>Cek Jawaban</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         )}
       </div>

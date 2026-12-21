@@ -23,16 +23,16 @@ export async function GET(request: Request) {
 
     let { data: profil } = await supabaseAdmin
       .from('profiles')
-      .select('id, peran, is_active')
+      .select('id, peran, is_active, profil_lengkap')
       .eq('id', user.id)
       .maybeSingle();
 
     if (!profil) {
-      // Cari kelas default (IX-A atau kelas pertama yang tersedia)
+      // Cari kelas default (IX-E atau kelas pertama yang tersedia)
       let { data: kelasDefault } = await supabaseAdmin
         .from('kelas')
         .select('id')
-        .eq('nama', 'IX-A')
+        .eq('nama', 'IX-E')
         .maybeSingle();
 
       if (!kelasDefault) {
@@ -72,10 +72,13 @@ export async function GET(request: Request) {
           nama: namaLengkap,
           peran: 'siswa',
           kelas_id: kelasDefault?.id ?? null,
+          no_absen: null,
+          email: user.email ?? null,
+          profil_lengkap: false,
           is_active: true,
           validation_mode: false,
         })
-        .select('id, peran, is_active')
+        .select('id, peran, is_active, profil_lengkap')
         .single();
 
       if (insertError || !profilBaru) {
@@ -96,6 +99,8 @@ export async function GET(request: Request) {
       tujuan = '/guru';
     } else if (profil.peran === 'peneliti_validator') {
       tujuan = '/admin';
+    } else if (profil.peran === 'siswa' && profil.profil_lengkap === false) {
+      tujuan = '/lengkapi-profil';
     }
 
     return NextResponse.redirect(`${origin}${tujuan}`);

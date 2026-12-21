@@ -13,6 +13,8 @@ export interface RingkasanSiswaRow {
   siswa_id: string;
   nama: string;
   username: string;
+  no_absen: number | null;
+  email?: string | null;
   is_active: boolean;
   misi1_status: 'belum_mulai' | 'berlangsung' | 'selesai';
   misi2_status: 'belum_mulai' | 'berlangsung' | 'selesai';
@@ -98,9 +100,10 @@ async function ambilRingkasanKelasFallback(
 ): Promise<RingkasanSiswaRow[]> {
   const { data: siswaRows, error: errSiswa } = await supabase
     .from('profiles')
-    .select('id, nama, username, is_active')
+    .select('id, nama, username, no_absen, email, is_active')
     .eq('peran', 'siswa')
     .eq('kelas_id', kelasId)
+    .order('no_absen', { ascending: true, nullsFirst: false })
     .order('nama', { ascending: true });
 
   if (errSiswa) {
@@ -187,6 +190,8 @@ async function ambilRingkasanKelasFallback(
       siswa_id: s.id,
       nama: s.nama,
       username: s.username,
+      no_absen: (s as any).no_absen ?? null,
+      email: (s as any).email ?? null,
       is_active: Boolean(s.is_active),
       misi1_status: statusMisi(1),
       misi2_status: statusMisi(2),
@@ -225,25 +230,34 @@ export async function ambilRingkasanKelas(
     throw new Error(msg || 'Gagal memuat ringkasan kelas.');
   }
 
-  return (data || []).map((row: any) => ({
-    siswa_id: row.siswa_id,
-    nama: row.nama,
-    username: row.username,
-    is_active: Boolean(row.is_active),
-    misi1_status: row.misi1_status,
-    misi2_status: row.misi2_status,
-    misi3_status: row.misi3_status,
-    nilai_kuis_resmi: row.nilai_kuis_resmi ?? null,
-    nilai_kuis_terbaik: row.nilai_kuis_terbaik ?? null,
-    total_petunjuk: Number(row.total_petunjuk || 0),
-    petunjuk_t1: Number(row.petunjuk_t1 || 0),
-    petunjuk_t2: Number(row.petunjuk_t2 || 0),
-    petunjuk_t3: Number(row.petunjuk_t3 || 0),
-    jumlah_dibantu: Number(row.jumlah_dibantu || 0),
-    materi_dibaca: Number(row.materi_dibaca || 0),
-    materi_total: Number(row.materi_total || 0),
-    macet: Boolean(row.macet),
-  }));
+  return (data || [])
+    .map((row: any) => ({
+      siswa_id: row.siswa_id,
+      nama: row.nama,
+      username: row.username,
+      no_absen: row.no_absen ?? null,
+      email: row.email ?? null,
+      is_active: Boolean(row.is_active),
+      misi1_status: row.misi1_status,
+      misi2_status: row.misi2_status,
+      misi3_status: row.misi3_status,
+      nilai_kuis_resmi: row.nilai_kuis_resmi ?? null,
+      nilai_kuis_terbaik: row.nilai_kuis_terbaik ?? null,
+      total_petunjuk: Number(row.total_petunjuk || 0),
+      petunjuk_t1: Number(row.petunjuk_t1 || 0),
+      petunjuk_t2: Number(row.petunjuk_t2 || 0),
+      petunjuk_t3: Number(row.petunjuk_t3 || 0),
+      jumlah_dibantu: Number(row.jumlah_dibantu || 0),
+      materi_dibaca: Number(row.materi_dibaca || 0),
+      materi_total: Number(row.materi_total || 0),
+      macet: Boolean(row.macet),
+    }))
+    .sort((a: RingkasanSiswaRow, b: RingkasanSiswaRow) => {
+      const absA = a.no_absen ?? 9999;
+      const absB = b.no_absen ?? 9999;
+      if (absA !== absB) return absA - absB;
+      return a.nama.localeCompare(b.nama, 'id');
+    });
 }
 
 /**
@@ -257,7 +271,7 @@ export async function ambilDetailSiswaUntukGuru(
 
   const { data: siswa, error: errSiswa } = await supabase
     .from('profiles')
-    .select('id, nama, username, peran, kelas_id, is_active, kelas:kelas_id(id, nama)')
+    .select('id, nama, username, no_absen, email, peran, kelas_id, is_active, kelas:kelas_id(id, nama)')
     .eq('id', siswaId)
     .eq('peran', 'siswa')
     .maybeSingle();
@@ -397,6 +411,8 @@ export async function ambilDetailSiswaUntukGuru(
       id: siswa.id,
       nama: siswa.nama,
       username: siswa.username,
+      no_absen: (siswa as any).no_absen ?? null,
+      email: (siswa as any).email ?? null,
       is_active: siswa.is_active,
       kelas_id: siswa.kelas_id,
       kelas_nama: kelasObj?.nama ?? '-',

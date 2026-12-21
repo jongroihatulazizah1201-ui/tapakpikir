@@ -492,7 +492,11 @@ export default function PanelGuruClient({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted-foreground">@{s.username}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {s.no_absen !== null && s.no_absen !== undefined
+                        ? `Absen ${String(s.no_absen).padStart(2, '0')} · @${s.username}`
+                        : `@${s.username}`}
+                    </div>
                   </div>
                   <div className="text-right shrink-0">
                     <div className="text-[11px] uppercase text-muted-foreground font-semibold">
@@ -589,7 +593,11 @@ export default function PanelGuruClient({
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-muted-foreground">@{s.username}</div>
+                      <div className="text-xs text-muted-foreground">
+                      {s.no_absen !== null && s.no_absen !== undefined
+                        ? `Absen ${String(s.no_absen).padStart(2, '0')} · @${s.username}`
+                        : `@${s.username}`}
+                    </div>
                     </td>
                     <td className="py-3 px-2">{labelStatusMisi(s.misi1_status)}</td>
                     <td className="py-3 px-2">{labelStatusMisi(s.misi2_status)}</td>

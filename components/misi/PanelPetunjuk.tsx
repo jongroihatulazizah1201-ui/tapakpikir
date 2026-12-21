@@ -51,19 +51,19 @@ export function PanelPetunjuk({
       tingkat: 1,
       nama: 'Petunjuk 1',
       deskripsi: 'Arah berpikir awal untuk memahami masalah.',
-      alasanKunci: 'Bisa kamu buka kapan saja saat butuh bantuan awal.',
+      alasanKunci: 'Terkunci. Pilih jawaban lalu tekan Cek Jawaban minimal 1 kali dulu.',
     },
     {
       tingkat: 2,
       nama: 'Petunjuk 2',
       deskripsi: 'Panduan langkah tanpa memberi tahu jawaban akhir.',
-      alasanKunci: 'Terbuka berurutan setelah Petunjuk 1 dibuka dan kamu minimal 1 kali mencoba menjawab.',
+      alasanKunci: 'Terkunci. Buka Petunjuk 1 dan coba jawab salah minimal 2 kali.',
     },
     {
       tingkat: 3,
       nama: 'Petunjuk 3',
       deskripsi: 'Strategi lebih rinci untuk membantumu menemukan pola.',
-      alasanKunci: 'Terbuka berurutan setelah Petunjuk 2 dibuka dan kamu minimal 1 kali mencoba menjawab.',
+      alasanKunci: 'Terkunci. Buka Petunjuk 2 dan coba jawab salah minimal 3 kali.',
     },
   ];
 

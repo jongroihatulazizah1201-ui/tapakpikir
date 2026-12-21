@@ -62,6 +62,8 @@ export async function middleware(request: NextRequest) {
   // Rute publik dan API otentikasi yang boleh diakses tanpa login
   const isPublicRoute =
     path === '/masuk' ||
+    path === '/lupa-sandi' ||
+    path === '/atur-ulang-sandi' ||
     path === '/frutiger' ||
     path === '/splash' ||
     path.startsWith('/api/auth');
@@ -87,18 +89,21 @@ export async function middleware(request: NextRequest) {
   // 2. Sudah login tetapi membuka halaman /masuk atau akar (/) -> Redirect ke halaman awal sesuai peran
   if (user && (path === '/masuk' || path === '/')) {
     let peranUser = mockProfil?.peran;
+    let profilLengkap = mockProfil?.profil_lengkap ?? true;
     if (!peranUser) {
       const { data: profil } = await supabase
         .from('profiles')
-        .select('peran')
+        .select('peran, profil_lengkap')
         .eq('id', user.id)
         .single();
       peranUser = profil?.peran;
+      profilLengkap = profil?.profil_lengkap ?? true;
     }
 
     let target = '/beranda';
     if (peranUser === 'guru') target = '/guru';
-    if (peranUser === 'peneliti_validator') target = '/admin';
+    else if (peranUser === 'peneliti_validator') target = '/admin';
+    else if (peranUser === 'siswa' && profilLengkap === false) target = '/lengkapi-profil';
 
     return NextResponse.redirect(new URL(target, request.url));
   }
@@ -111,7 +116,7 @@ export async function middleware(request: NextRequest) {
       try {
         const profilPromise = supabase
           .from('profiles')
-          .select('peran, is_active')
+          .select('peran, is_active, profil_lengkap')
           .eq('id', user.id)
           .single();
         const timeoutPromise = new Promise<any>((resolve) =>
@@ -169,6 +174,13 @@ export async function middleware(request: NextRequest) {
       // Siswa dilarang mengakses grup rute /guru/* dan /admin/*
       if (peran === 'siswa') {
         if (path.startsWith('/guru') || path.startsWith('/admin')) {
+          return NextResponse.redirect(new URL('/beranda', request.url));
+        }
+        // Gerbang lengkapi profil hanya jika profil_lengkap === false (akun demo tetap aman)
+        if (profil.profil_lengkap === false && path !== '/lengkapi-profil') {
+          return NextResponse.redirect(new URL('/lengkapi-profil', request.url));
+        }
+        if (profil.profil_lengkap !== false && path === '/lengkapi-profil') {
           return NextResponse.redirect(new URL('/beranda', request.url));
         }
       }

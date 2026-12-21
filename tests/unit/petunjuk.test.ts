@@ -15,16 +15,30 @@ describe('Spesifikasi Bagian 7.3: Mesin Petunjuk (Fading, Scaffolding, Dibantu)'
   };
 
   describe('Aturan Dasar Minta Petunjuk', () => {
-    it('T1 dapat diminta kapan saja meski belum pernah salah', () => {
-      const hasil = setelahMintaPetunjuk(keadaanAwal, 1);
+    it('T1 ditolak jika belum pernah salah (wrongAttempts = 0)', () => {
+      expect(() => setelahMintaPetunjuk(keadaanAwal, 1)).toThrowError(GalatEngine);
+      try {
+        setelahMintaPetunjuk(keadaanAwal, 1);
+      } catch (e: any) {
+        expect(e.kode).toBe('PETUNJUK_TERKUNCI');
+      }
+    });
+
+    it('T1 dapat diminta setelah 1 kali salah', () => {
+      const kSalah1: KeadaanPetunjuk = {
+        jumlahSalah: 1,
+        tingkatTertinggi: 0,
+        status: 'berlangsung',
+      };
+      const hasil = setelahMintaPetunjuk(kSalah1, 1);
       expect(hasil.tingkatTertinggi).toBe(1);
       expect(hasil.baru).toBe(true);
       expect(hasil.status).toBe('berlangsung');
     });
 
-    it('T2 ditolak jika belum pernah salah (BR-06)', () => {
+    it('T2 ditolak jika salah masih < 2 meski T1 terbuka', () => {
       const kT1: KeadaanPetunjuk = {
-        jumlahSalah: 0,
+        jumlahSalah: 1,
         tingkatTertinggi: 1,
         status: 'berlangsung',
       };
@@ -70,6 +84,17 @@ describe('Spesifikasi Bagian 7.3: Mesin Petunjuk (Fading, Scaffolding, Dibantu)'
       expect(hasil.pembahasan).toBe(false);
     });
 
+    it('jawaban benar tetap mempertahankan status dibantu jika T3 sudah dibuka dengan >= 3 salah', () => {
+      const kDibantu: KeadaanPetunjuk = {
+        jumlahSalah: 3,
+        tingkatTertinggi: 3,
+        status: 'berlangsung',
+      };
+      const hasil = setelahJawaban(kDibantu, true, { autoT1Setelah: 1 });
+      expect(hasil.status).toBe('dibantu');
+      expect(hasil.pembahasan).toBe(true);
+    });
+
     it('jawaban pada aktivitas yang sudah selesai/dibantu menolak dengan SUDAH_SELESAI', () => {
       const kSelesai: KeadaanPetunjuk = {
         jumlahSalah: 1,
@@ -103,7 +128,7 @@ describe('Spesifikasi Bagian 7.3: Mesin Petunjuk (Fading, Scaffolding, Dibantu)'
         expect(k1.pembahasan).toBe(false);
       });
 
-      it('Salah ke-2: T2 dan T3 dapat dibuka berurutan', () => {
+      it('Salah ke-2: T2 terbuka jika T1 sudah dibuka, namun T3 masih terkunci sampai salah ke-3', () => {
         const k1 = setelahJawaban(keadaanAwal, false, misi1);
         const k2 = setelahJawaban(k1, false, misi1);
         expect(k2.jumlahSalah).toBe(2);
@@ -112,24 +137,20 @@ describe('Spesifikasi Bagian 7.3: Mesin Petunjuk (Fading, Scaffolding, Dibantu)'
         // Siswa minta T2
         const kT2 = setelahMintaPetunjuk(k2, 2);
         expect(kT2.tingkatTertinggi).toBe(2);
+        expect(kT2.status).toBe('berlangsung');
 
-        // Siswa minta T3
-        const kT3 = setelahMintaPetunjuk(kT2, 3);
-        expect(kT3.tingkatTertinggi).toBe(3);
-        // Belum dibantu karena salah masih 2
-        expect(kT3.status).toBe('berlangsung');
-        expect(kT3.pembahasan).toBe(false);
+        // T3 masih terkunci karena salah baru 2
+        expect(() => setelahMintaPetunjuk(kT2, 3)).toThrowError(GalatEngine);
       });
 
-      it('Salah ke-3 dengan T3 sudah terbuka: memicu status DIBANTU dan pembahasan', () => {
+      it('Salah ke-3 setelah T2 terbuka: T3 terbuka dan langsung memicu status DIBANTU', () => {
         let k = keadaanAwal;
         k = setelahJawaban(k, false, misi1); // salah 1 (tingkat 1 otomatis)
-        k = setelahMintaPetunjuk(k, 2); // minta T2
-        k = setelahMintaPetunjuk(k, 3); // minta T3
         k = setelahJawaban(k, false, misi1); // salah 2
+        k = setelahMintaPetunjuk(k, 2); // minta T2
+        k = setelahJawaban(k, false, misi1); // salah 3
 
-        // Jawaban salah ke-3
-        const kFinal = setelahJawaban(k, false, misi1);
+        const kFinal = setelahMintaPetunjuk(k, 3);
         expect(kFinal.jumlahSalah).toBe(3);
         expect(kFinal.tingkatTertinggi).toBe(3);
         expect(kFinal.status).toBe('dibantu');
@@ -181,13 +202,13 @@ describe('Spesifikasi Bagian 7.3: Mesin Petunjuk (Fading, Scaffolding, Dibantu)'
         expect(k.tingkatTertinggi).toBe(1);
       });
 
-      it('Salah ke-3 dan T3 terbuka memicu dibantu', () => {
+      it('Salah ke-3 dan T3 dibuka memicu dibantu', () => {
         let k: KeadaanPetunjuk = setelahJawaban(keadaanAwal, false, misi2); // salah 1
         k = setelahMintaPetunjuk(k, 1); // siswa minta T1 manual
-        k = setelahMintaPetunjuk(k, 2); // siswa minta T2
-        k = setelahMintaPetunjuk(k, 3); // siswa minta T3
         k = setelahJawaban(k, false, misi2); // salah 2
-        const res = setelahJawaban(k, false, misi2); // salah 3
+        k = setelahMintaPetunjuk(k, 2); // siswa minta T2
+        k = setelahJawaban(k, false, misi2); // salah 3
+        const res = setelahMintaPetunjuk(k, 3); // siswa minta T3 -> dibantu
         expect(res.status).toBe('dibantu');
         expect(res.pembahasan).toBe(true);
       });
@@ -207,35 +228,48 @@ describe('Spesifikasi Bagian 7.3: Mesin Petunjuk (Fading, Scaffolding, Dibantu)'
         }
       });
 
-      it('Siswa tetap dapat membuka T1, T2, T3 secara mandiri jika diminta', () => {
+      it('Siswa dapat membuka T1, T2, T3 berjenjang sesuai jumlah salah (1, 2, 3)', () => {
         let k: KeadaanPetunjuk = setelahJawaban(keadaanAwal, false, misi3); // salah 1
         k = setelahMintaPetunjuk(k, 1);
         expect(k.tingkatTertinggi).toBe(1);
+        k = setelahJawaban(k, false, misi3); // salah 2
         k = setelahMintaPetunjuk(k, 2);
         expect(k.tingkatTertinggi).toBe(2);
+        k = setelahJawaban(k, false, misi3); // salah 3
         k = setelahMintaPetunjuk(k, 3);
         expect(k.tingkatTertinggi).toBe(3);
+        expect(k.status).toBe('dibantu');
       });
     });
   });
 
   describe('hitungDapatDiminta()', () => {
-    it('mengembalikan [1] pada awal aktivitas', () => {
-      expect(hitungDapatDiminta(keadaanAwal)).toEqual([1]);
+    it('mengembalikan [] pada awal aktivitas (wrongAttempts = 0)', () => {
+      expect(hitungDapatDiminta(keadaanAwal)).toEqual([]);
     });
 
-    it('mengembalikan [] jika T1 terbuka namun belum pernah salah (T2 belum bisa diminta)', () => {
-      const k = { jumlahSalah: 0, tingkatTertinggi: 1 as const, status: 'berlangsung' as const };
+    it('mengembalikan [1] setelah 1 kali salah dan T1 belum terbuka', () => {
+      const k = { jumlahSalah: 1, tingkatTertinggi: 0 as const, status: 'berlangsung' as const };
+      expect(hitungDapatDiminta(k)).toEqual([1]);
+    });
+
+    it('mengembalikan [] jika T1 terbuka namun salah masih 1 (T2 butuh 2 salah)', () => {
+      const k = { jumlahSalah: 1, tingkatTertinggi: 1 as const, status: 'berlangsung' as const };
       expect(hitungDapatDiminta(k)).toEqual([]);
     });
 
-    it('mengembalikan [2] jika T1 terbuka dan sudah pernah salah', () => {
-      const k = { jumlahSalah: 1, tingkatTertinggi: 1 as const, status: 'berlangsung' as const };
+    it('mengembalikan [2] jika T1 terbuka dan salah >= 2', () => {
+      const k = { jumlahSalah: 2, tingkatTertinggi: 1 as const, status: 'berlangsung' as const };
       expect(hitungDapatDiminta(k)).toEqual([2]);
     });
 
-    it('mengembalikan [3] jika T2 terbuka dan sudah pernah salah', () => {
-      const k = { jumlahSalah: 1, tingkatTertinggi: 2 as const, status: 'berlangsung' as const };
+    it('mengembalikan [] jika T2 terbuka namun salah masih 2 (T3 butuh 3 salah)', () => {
+      const k = { jumlahSalah: 2, tingkatTertinggi: 2 as const, status: 'berlangsung' as const };
+      expect(hitungDapatDiminta(k)).toEqual([]);
+    });
+
+    it('mengembalikan [3] jika T2 terbuka dan salah >= 3', () => {
+      const k = { jumlahSalah: 3, tingkatTertinggi: 2 as const, status: 'berlangsung' as const };
       expect(hitungDapatDiminta(k)).toEqual([3]);
     });
 

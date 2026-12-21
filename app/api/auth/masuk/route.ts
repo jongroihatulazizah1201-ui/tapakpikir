@@ -5,7 +5,7 @@ import { usernameKeEmail } from '@/lib/auth/username';
 import { z } from 'zod';
 
 const SkemaMasuk = z.object({
-  username: z.string().min(3).max(32).regex(/^[a-z0-9._-]+$/),
+  username: z.string().trim().min(3).max(120),
   password: z.string().min(6),
 });
 
@@ -27,11 +27,42 @@ export async function POST(request: Request) {
       );
     }
 
-    const { username, password } = parsed.data;
+    const rawInput = parsed.data.username.trim().toLowerCase();
+    const isEmail = rawInput.includes('@');
+
+    if (isEmail) {
+      const emailCheck = z.string().email().safeParse(rawInput);
+      if (!emailCheck.success) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: {
+              kode: 'VALIDASI',
+              pesan: 'Format alamat email tidak valid.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+    } else if (!/^[a-z0-9._-]{3,32}$/.test(rawInput)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: {
+            kode: 'VALIDASI',
+            pesan: 'Format nama pengguna atau email tidak valid.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const username = rawInput;
+    const password = parsed.data.password;
     const supabase = await createClient();
 
-    // Pemetaan username ke email semu internal (NFR-07 privasi data, Spesifikasi Bagian 4)
-    const emailSemu = usernameKeEmail(username);
+    // Jika berisi '@', gunakan langsung sebagai email; selain itu petakan ke email semu internal
+    const emailSemu = isEmail ? rawInput : usernameKeEmail(username);
 
     const authPromise = supabase.auth.signInWithPassword({
       email: emailSemu,

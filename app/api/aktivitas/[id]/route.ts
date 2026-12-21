@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ambilKonteks } from '@/lib/konteks';
 import { createServiceClient } from '@/lib/supabase/service';
-import { StatusAktivitas } from '@/lib/engine/petunjuk';
+import { StatusAktivitas, hitungDapatDiminta } from '@/lib/engine/petunjuk';
 
 export async function GET(
   request: NextRequest,
@@ -215,16 +215,11 @@ export async function GET(
     const tingkatTertinggi = progresDb?.tingkat_tertinggi || 0;
 
     // 5. Hitung `dapat_diminta`
-    const dapatDiminta: number[] = [];
-    if (status === 'berlangsung') {
-      if (tingkatTertinggi === 0) {
-        dapatDiminta.push(1);
-      } else if (tingkatTertinggi === 1 && jumlahSalah >= 1) {
-        dapatDiminta.push(2);
-      } else if (tingkatTertinggi === 2 && jumlahSalah >= 1) {
-        dapatDiminta.push(3);
-      }
-    }
+    const dapatDiminta: number[] = hitungDapatDiminta({
+      jumlahSalah,
+      tingkatTertinggi: tingkatTertinggi as 0 | 1 | 2 | 3,
+      status,
+    });
 
     // 6. Filter Petunjuk yang Sudah Sah Terbuka
     const petunjukTerbuka = (semuaPetunjuk || []).filter(

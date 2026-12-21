@@ -52,14 +52,15 @@ export function setelahJawaban(
     );
   }
 
-  // Jika jawaban benar, aktivitas selesai
+  // Jika jawaban benar, aktivitas selesai (tetap 'dibantu' jika sebelumnya sudah membuka T3 dengan >= 3 salah)
   if (benar) {
+    const tetapDibantu = k.tingkatTertinggi === 3 && k.jumlahSalah >= 3;
     return {
       jumlahSalah: k.jumlahSalah,
       tingkatTertinggi: k.tingkatTertinggi,
-      status: 'selesai',
+      status: tetapDibantu ? 'dibantu' : 'selesai',
       bukaOtomatis: null,
-      pembahasan: false,
+      pembahasan: tetapDibantu,
     };
   }
 
@@ -127,11 +128,11 @@ export function setelahMintaPetunjuk(
     );
   }
 
-  // T2 dan T3 terkunci bila siswa belum pernah salah menjawab (BR-06)
-  if (t >= 2 && k.jumlahSalah < 1) {
+  // Petunjuk N hanya boleh dibuka jika jumlahSalah >= N dan berurutan (T1->T2->T3)
+  if (k.jumlahSalah < t) {
     throw new GalatEngine(
       'PETUNJUK_TERKUNCI',
-      'Petunjuk T2 dan T3 hanya dapat dibuka setelah Anda pernah menjawab salah.'
+      `Petunjuk T${t} baru dapat dibuka setelah minimal ${t} kali jawaban salah.`
     );
   }
 
@@ -157,13 +158,6 @@ export function hitungDapatDiminta(k: KeadaanPetunjuk): Array<1 | 2 | 3> {
   const berikutnya = (k.tingkatTertinggi + 1) as 1 | 2 | 3;
   if (berikutnya > 3) return [];
 
-  // T1 selalu dapat diminta
-  if (berikutnya === 1) return [1];
-
-  // T2 dan T3 hanya bila jumlahSalah >= 1
-  if (berikutnya >= 2) {
-    return k.jumlahSalah >= 1 ? [berikutnya] : [];
-  }
-
-  return [];
+  // Petunjuk N hanya terbuka bila jumlahSalah >= N (dan N-1 sudah dibuka)
+  return k.jumlahSalah >= berikutnya ? [berikutnya] : [];
 }

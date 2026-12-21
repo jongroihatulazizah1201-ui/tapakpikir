@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ambilKonteks } from '@/lib/konteks';
 import { ambilDetailSiswaUntukGuru } from '@/lib/repo/guru';
+import EditBiodataSiswaModal from '@/components/guru/EditBiodataSiswaModal';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -56,10 +57,19 @@ export default async function DetailSiswaPage({
           <div>
             <h2 className="text-xl font-extrabold text-foreground">{siswa.nama}</h2>
             <p className="text-xs text-muted-foreground">
-              @{siswa.username} · Kelas {siswa.kelas_nama}
+              {siswa.no_absen !== null && siswa.no_absen !== undefined
+                ? `Absen ${String(siswa.no_absen).padStart(2, '0')} · Kelas ${siswa.kelas_nama}`
+                : `@${siswa.username} · Kelas ${siswa.kelas_nama}`}
+              {siswa.email ? ` · ${siswa.email}` : ''}
             </p>
           </div>
         </div>
+        <EditBiodataSiswaModal
+          siswaId={siswa.id}
+          namaAwal={siswa.nama}
+          kelasAwal={siswa.kelas_nama}
+          noAbsenAwal={siswa.no_absen ?? null}
+        />
       </div>
 
       {/* G-03: Ringkasan Pemakaian Petunjuk */}

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ambilKonteks } from '@/lib/konteks';
 import { createServiceClient } from '@/lib/supabase/service';
-import { setelahMintaPetunjuk, StatusAktivitas } from '@/lib/engine/petunjuk';
+import { setelahMintaPetunjuk, hitungDapatDiminta, StatusAktivitas } from '@/lib/engine/petunjuk';
 
 export async function POST(
   request: NextRequest,
@@ -175,16 +175,11 @@ export async function POST(
       .lte('tingkat', transisi.tingkatTertinggi)
       .order('tingkat', { ascending: true });
 
-    const dapatDiminta: number[] = [];
-    if (transisi.status === 'berlangsung') {
-      if (transisi.tingkatTertinggi === 0) {
-        dapatDiminta.push(1);
-      } else if (transisi.tingkatTertinggi === 1 && transisi.jumlahSalah >= 1) {
-        dapatDiminta.push(2);
-      } else if (transisi.tingkatTertinggi === 2 && transisi.jumlahSalah >= 1) {
-        dapatDiminta.push(3);
-      }
-    }
+    const dapatDiminta: number[] = hitungDapatDiminta({
+      jumlahSalah: transisi.jumlahSalah,
+      tingkatTertinggi: transisi.tingkatTertinggi,
+      status: transisi.status,
+    });
 
     return NextResponse.json({
       ok: true,
