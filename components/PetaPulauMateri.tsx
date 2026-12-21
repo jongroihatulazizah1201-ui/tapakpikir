@@ -447,11 +447,8 @@ export default function PetaPulauMateri({
                       : 'bg-muted/95 border-border text-muted-foreground'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1.5 mb-0.5">
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#015551]/10 text-[#015551] text-[10px] font-extrabold whitespace-nowrap shrink-0">
-                      {bagian.kode}
-                    </span>
-                    <span className="text-[9.5px] font-extrabold uppercase tracking-wide text-[#015551] text-right leading-tight">
+                  <div className="flex items-center justify-center mb-0.5">
+                    <span className="text-[9.5px] font-extrabold uppercase tracking-wide text-[#015551] text-center leading-tight">
                       {tema.namaPulau}
                     </span>
                   </div>
