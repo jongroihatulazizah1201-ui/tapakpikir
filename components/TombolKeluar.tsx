@@ -6,7 +6,11 @@ import { useRouter } from 'next/navigation';
 import { LogOut, RefreshCw, X } from 'lucide-react';
 import { hapusSemuaCache } from '@/lib/client-cache';
 
-export default function TombolKeluar() {
+interface TombolKeluarProps {
+  varian?: 'ikon' | 'penuh';
+}
+
+export default function TombolKeluar({ varian = 'ikon' }: TombolKeluarProps) {
   const router = useRouter();
   const [modalBuka, setModalBuka] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -121,10 +125,16 @@ export default function TombolKeluar() {
         disabled={isLoading}
         aria-label="Keluar dari akun"
         title="Keluar dari akun"
-        className="min-h-[48px] min-w-[48px] px-3 rounded-full bg-card border-2 border-border text-foreground inline-flex items-center justify-center gap-1.5 text-[14px] font-extrabold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={
+          varian === 'penuh'
+            ? 'w-full min-h-[48px] px-4 py-3 rounded-full bg-destructive hover:bg-destructive/90 text-destructive-foreground border-2 border-border inline-flex items-center justify-center gap-2 text-[15px] font-extrabold transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+            : 'min-h-[48px] min-w-[48px] px-3 rounded-full bg-card border-2 border-border text-foreground inline-flex items-center justify-center gap-1.5 text-[14px] font-extrabold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+        }
       >
         <LogOut className="w-5 h-5" aria-hidden="true" />
-        <span className="hidden sm:inline">Keluar</span>
+        <span className={varian === 'penuh' ? 'inline' : 'hidden sm:inline'}>
+          {varian === 'penuh' ? 'Keluar dari Akun' : 'Keluar'}
+        </span>
       </button>
 
       {modalKonfirmasi}

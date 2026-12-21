@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import TombolKeluar from './TombolKeluar';
+import Link from 'next/link';
 import AppLogo from './AppLogo';
 import { HelpCircle } from 'lucide-react';
 
@@ -37,13 +37,15 @@ export default function TopAppBar({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div
-            className="w-12 h-12 rounded-full bg-muted border-2 border-border text-foreground font-extrabold text-[18px] flex items-center justify-center select-none"
-            title={`${nama} (${peran})`}
-            aria-label={`Profil ${nama}`}
+          <Link
+            href="/profil"
+            prefetch={false}
+            className="w-12 h-12 rounded-full bg-muted hover:bg-muted/80 border-2 border-border text-foreground font-extrabold text-[18px] flex items-center justify-center select-none transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            title={`Profil ${nama}`}
+            aria-label={`Buka profil ${nama}`}
           >
             {inisial}
-          </div>
+          </Link>
 
           {onBukaOrientasi && (
             <button
@@ -56,8 +58,6 @@ export default function TopAppBar({
               <HelpCircle className="w-5 h-5" aria-hidden="true" />
             </button>
           )}
-
-          <TombolKeluar />
         </div>
       </div>
     </header>
