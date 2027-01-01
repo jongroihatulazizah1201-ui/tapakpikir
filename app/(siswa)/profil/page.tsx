@@ -14,6 +14,7 @@ import {
 import { ambilKonteks } from '@/lib/konteks';
 import { createServiceClient } from '@/lib/supabase/service';
 import TombolKeluar from '@/components/TombolKeluar';
+import TombolInstalPwa from '@/components/TombolInstalPwa';
 import { TpCard } from '@/components/ui/tp-components';
 
 export const dynamic = 'force-dynamic';
@@ -205,6 +206,8 @@ export default async function HalamanProfilSiswa() {
 
         <TombolKeluar varian="penuh" />
       </TpCard>
+
+      <TombolInstalPwa />
     </div>
   );
 }

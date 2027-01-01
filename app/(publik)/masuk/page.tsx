@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff, LogIn, UserPlus, AlertCircle, CheckCircle2 } from 'lucide-react';
 import AppLogo from '@/components/AppLogo';
+import TombolInstalPwa from '@/components/TombolInstalPwa';
 import { Button } from '@/components/ui/button';
 import { TpCard } from '@/components/ui/tp-components';
 import { createClient } from '@/lib/supabase/client';
@@ -538,6 +539,8 @@ export default function HalamanMasuk() {
             <span>{isGoogleLoading ? 'Mengarahkan ke Google...' : 'Masuk dengan Google'}</span>
           </Button>
         </TpCard>
+
+        <TombolInstalPwa />
       </div>
     </main>
   );
