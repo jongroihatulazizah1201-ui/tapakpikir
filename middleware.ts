@@ -66,6 +66,8 @@ export async function middleware(request: NextRequest) {
     path === '/atur-ulang-sandi' ||
     path === '/frutiger' ||
     path === '/splash' ||
+    path === '/manifest.webmanifest' ||
+    path === '/sw.js' ||
     path.startsWith('/api/auth');
 
   // 1. Belum login mencoba membuka halaman selain /masuk -> Redirect ke /masuk (Spesifikasi Bagian 4)
@@ -234,6 +236,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest|sw\\.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|webmanifest|lottie|json)$).*)',
   ],
 };

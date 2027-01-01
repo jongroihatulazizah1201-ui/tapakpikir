@@ -5,6 +5,7 @@ import { ambilKonteks } from '@/lib/konteks';
 import BannerKoneksi from '@/components/BannerKoneksi';
 import BannerModeValidasi from '@/components/BannerModeValidasi';
 import SplashScreen from '@/components/SplashScreen';
+import PwaRegister from '@/components/PwaRegister';
 import { AmbientBackground } from '@/components/ui/AmbientBackground';
 import { Roboto } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -64,6 +65,7 @@ export default async function RootLayout({
     <html lang="id" className={cn("font-sans", roboto.variable)}>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <AmbientBackground />
+        <PwaRegister />
         <SplashScreen />
         <BannerKoneksi />
         <BannerModeValidasi aktif={modeValidasiAktif} peran={peranAktif} />
