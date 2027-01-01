@@ -28,8 +28,23 @@ export default function TombolInstalPwa() {
       return;
     }
 
+    const win = window as Window & {
+      __tpDeferredInstallPrompt?: BeforeInstallPromptEvent | null;
+    };
+
+    if (win.__tpDeferredInstallPrompt) {
+      setDeferredPrompt(win.__tpDeferredInstallPrompt);
+    }
+
+    const handleReady = () => {
+      if (win.__tpDeferredInstallPrompt) {
+        setDeferredPrompt(win.__tpDeferredInstallPrompt);
+      }
+    };
+
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
+      win.__tpDeferredInstallPrompt = e as BeforeInstallPromptEvent;
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
 
@@ -38,11 +53,15 @@ export default function TombolInstalPwa() {
       setDeferredPrompt(null);
     };
 
+    window.addEventListener('tp-pwa-install-ready', handleReady);
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('tp-pwa-installed', handleInstalled);
     window.addEventListener('appinstalled', handleInstalled);
 
     return () => {
+      window.removeEventListener('tp-pwa-install-ready', handleReady);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('tp-pwa-installed', handleInstalled);
       window.removeEventListener('appinstalled', handleInstalled);
     };
   }, []);

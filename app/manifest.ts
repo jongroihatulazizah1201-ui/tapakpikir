@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Tapak Pikir',
     description:
       'Aplikasi Pembelajaran IPA Berbasis Problem Based Learning (PBL) dengan Strategi Scaffolding untuk Memfasilitasi Computational Thinking Siswa SMP Kelas IX.',
-    start_url: '/',
+    start_url: '/masuk',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
