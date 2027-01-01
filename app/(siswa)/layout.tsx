@@ -32,7 +32,7 @@ export default async function SiswaLayout({
   }
 
   return (
-    <div className="h-[100dvh] overflow-hidden flex flex-col text-foreground antialiased overscroll-none">
+    <div className="min-h-[100dvh] flex flex-col text-foreground antialiased overscroll-none">
       <TopAppBar
         nama={profil.nama}
         peran={profil.peran}
@@ -40,7 +40,7 @@ export default async function SiswaLayout({
         validationMode={konteks.bypassKunci}
       />
 
-      <main className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain w-full max-w-[480px] mx-auto px-[20px] py-4 pb-6">
+      <main className="flex-1 w-full max-w-[480px] mx-auto px-[20px] py-4 pb-28">
         {children}
       </main>
 

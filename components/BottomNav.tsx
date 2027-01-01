@@ -41,7 +41,7 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Navigasi Utama"
-      className="relative shrink-0 z-30 w-full bg-card border-t-2 border-border"
+      className="fixed bottom-0 left-0 right-0 z-50 w-full bg-card border-t-2 border-border"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}

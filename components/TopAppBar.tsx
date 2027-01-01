@@ -24,7 +24,7 @@ export default function TopAppBar({
   const { isMuted, toggleMute } = useSoundSettings();
 
   return (
-    <header className="relative shrink-0 z-30 w-full bg-card border-b-2 border-border">
+    <header className="sticky top-0 z-40 w-full bg-card border-b-2 border-border">
       <div className="max-w-[480px] mx-auto px-[20px] h-16 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <AppLogo size={42} animated={false} />
